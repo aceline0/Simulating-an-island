@@ -9,12 +9,16 @@ import random
 # __email__ = '@nmbu.no'
 
 
-class Herbivores(object):
+class Herbivores(object): # does it have to say object inside paranthesis?
     """
     Implements a herbivore indivdual.
     """
 
-    def __init__(self):
+    def __init__(self, age, weight):
+        self.age = age
+        self.weight = weight
+        self.w_birth= 8
+
+
+    def eat(self):
         pass
-
-
