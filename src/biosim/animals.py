@@ -14,7 +14,7 @@ class Herbivores: # does it have to say object inside paranthesis?
     Implements a herbivore indivdual.
     """
 
-    params = {"w_birth": 8.0,
+    animal_params = {"w_birth": 8.0,
               "sigma_birth": 1.5,
               "beta": 0.9,
               "eta": 0.05,
@@ -25,36 +25,40 @@ class Herbivores: # does it have to say object inside paranthesis?
               "mu": 0.25,
               "gamma": 0.2,
               "zeta": 3.5,
-              "xi": 1.2,
-              "omega": 0.4,
-              "F": 10.0,
-              "DeltaPhiMax": None,
-              }
+                     "xi": 1.2,
+                     "omega": 0.4,
+                     "F": 10.0,
+                     "DeltaPhiMax": None,
+                     }
 
     def __init__(self, age=0, weight=None, fitness=None):
         self.age = age
         self.weight = weight
         self.fitness = fitness
 
+
     def ageing(self):
         """Herbivore ages by one year."""
         self.age += 1
 
+
     def gain_weight(self, amount_of_fodder_eaten): # Where does this amount of fodder go?
         """Eating makes the weight increase by beta*amount of fodder"""
-        self.weight += self.params['beta'] * amount_of_fodder_eaten # Method to substract the F form f_max
+        self.weight += self.animal_params['beta'] * amount_of_fodder_eaten # Method to substract the F form f_max
+
 
     def lose_weight(self):
         """Every year, the weight of an animal decreases by eta*weight"""
-        self.weight = self.params['eta'] * self.weight
+        self.weight = self.animal_params['eta'] * self.weight
+
 
     def gain_fitness(self):
         """Fitness is calculated based on age and weight using formula from task description."""
 
-        a_half = self.params["a_half"]
-        phi_age = self.params["phi_age"]
-        w_half = self.params["w_half"]
-        phi_weight = self.params["phi_weight"]
+        a_half = self.animal_params["a_half"]
+        phi_age = self.animal_params["phi_age"]
+        w_half = self.animal_params["w_half"]
+        phi_weight = self.animal_params["phi_weight"]
 
         q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half) ) )
         q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half) ) )
@@ -66,20 +70,23 @@ class Herbivores: # does it have to say object inside paranthesis?
 
         return self.fitness
 
+
     def migrate(self):
         pass
 
+
     def calc_birth_weight(self):
         """Calculating birth weight Gaussian distribution"""
-        weight = random.gauss(self.params['w_birth'], self.params['sigma_birth'])
+        weight = random.gauss(self.animal_params['w_birth'], self.animal_params['sigma_birth'])
         return weight
+
 
     def give_birth(self, number_of_animals):
         """Animals can mate under following contidions:
         If an animal gives birth, weight is reduced"""
 
 
-        prob_birth = min(1, self.params['gamma'] * self.fitness * (number_of_animals - 1))
+        prob_birth = min(1, self.animal_params['gamma'] * self.fitness * (number_of_animals - 1))
 
         if not 0 <= prob_birth <= 1:
             raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
@@ -90,13 +97,13 @@ class Herbivores: # does it have to say object inside paranthesis?
         if not 0 <= prob_birth <= 1:
             raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
 
-        if number_of_animals <= 1 and self.weight < (self.params['zeta'] * (self.params['w_birth'] + self.params['sigma_birth'])):
+        if number_of_animals <= 1 and self.weight < (self.animal_params['zeta'] * (self.animal_params['w_birth'] + self.animal_params['sigma_birth'])):
             pass  # no birth
             # return None or break?
         else:
-            if self.weight > self.params['xi'] * new_animal_weight:
+            if self.weight > self.animal_params['xi'] * new_animal_weight:
                 new_animal = ??
-                self.weight = self.params['xi'] * new_animal_weight
+                self.weight = self.animal_params['xi'] * new_animal_weight
             else:
                 pass
 
@@ -105,4 +112,4 @@ class Herbivores: # does it have to say object inside paranthesis?
         if self.weight == 0:
             return True
         else:
-            return random.random() < self.params["omega"] * (1 - self.fitness)
+            return random.random() < self.animal_params["omega"] * (1 - self.fitness)
