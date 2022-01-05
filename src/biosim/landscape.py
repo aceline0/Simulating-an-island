@@ -31,7 +31,12 @@ class Lowland:
     def ages(self):
         """Age all herbivores in dish by one cycle."""
 
-        for bact in itertools(self.animals):
-            Herbivores.ageing()
+    def dies(self):
+        """Remove dying bacteria."""
 
+        def survivors(pop):
+            return [herbi for herbi in pop if not herbi.death()]
+
+        self.a_pop = survivors(self.a_pop)
+        self.b_pop = survivors(self.b_pop)
 
