@@ -37,7 +37,7 @@ class Herbivores: # does it have to say object inside paranthesis?
         self.fitness = fitness
 
 
-    def ageing(self):
+    def ages(self):
         """Herbivore ages by one year."""
         self.age += 1
 
@@ -107,7 +107,7 @@ class Herbivores: # does it have to say object inside paranthesis?
             else:
                 pass
 
-    def death(self):
+    def dies(self):
 
         if self.weight == 0:
             return True
