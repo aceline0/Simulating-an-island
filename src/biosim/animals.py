@@ -45,16 +45,29 @@ class Herbivores(object): # does it have to say object inside paranthesis?
         """Eating makes the weight increase by beta*amount of fodder"""
         self.weight += self.params['beta'] * amount_of_fodder_eaten
 
+
     def give_birth(self, number_of_animals):
-        prob_birth = min(1, self.parameters['gamma'] * self.fitness * (number_of_animals - 1))
-        random_number_check = random.random()
+        """Animals can mate under following contidions:
+        If an animal gives birth, weight is reduced"""
 
-        if number_of_animals == 0 and self.weight < (self.params['zeta'] *
-                                                     (self.params['w_birth']+self.params['sigma_birth'])):
-            pass # no birth
+        prob_birth = min(1, self.params['gamma'] * self.fitness * (number_of_animals - 1))
+        if not 0 <= prob_birth <= 1:
+            raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
+
+        # random_number_check = random.random()
+
+        if number_of_animals <= 1 and self.weight < (self.params['zeta'] * (self.params['w_birth'] + self.params['sigma_birth'])):
+            pass  # no birth
+            # return None or break?
+        else:
+            if self.weight > self.params['xi'] * new_animal_weight:
+                new_animal = ??
+                self.weight = self.params['xi'] * new_animal_weight
+            else:
+                pass
 
 
-    def migrate(self):
+        def migrate(self):
             pass
 
     def ageing(self):
