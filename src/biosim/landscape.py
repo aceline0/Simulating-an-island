@@ -31,15 +31,49 @@ class Lowland:
     def herbivore_feeding(self):
         pass
 
+
+
     def giving_birth(self):
-        pass
+        """ Animals can mate under following conditions
+        -
+        -
+        - New animals are appended to the list"""
+        # call on give_birth, but how??
+        # method runs if give_birth in Herbivores class returns True
+
+        # implement that each animal can only give birthonce pr year/cycle --> create Island.py
+        def newborns(pop): # is pop herbi??
+            return [Bacteria() for parent in pop if parent.divides()]#where is parent
+
+        self.a_pop.extend(newborns(self.a_pop)) #self.herbi.extend(newborns(self.herbi))
+        self.b_pop.extend(newborns(self.b_pop))
+
+
+        #what i wrote eralier in the day (5.jan)
+        if self.weight > self.animal_params['xi'] * new_animal_weight:
+            new_animal = ??
+            self.weight = self.animal_params['xi'] * new_animal_weight
+        else:
+            pass
+
+        ###############################################################
+        # last code 05.01.2022, kl 19.19
+        # if self.weight > self.animal_params['xi'] * new_animal_weight:
+        #   new_animal = Herbivores()
+        #   self.animals.append(new_animal)
+
+        #set new weight for the animal that gave birth:
+        #self.weight = self.animal_params['xi'] * new_animal_weight
+        # does only one of the two mating animals lose weight after giving birt??
+
+
 
     def migration(self):
         pass
 
     def aging(self):
         """Age all herbivores in dish by one cycle."""
-        for herbi in self.animals
+        for herbi in self.animals:
             herbi.ages()
 
     def weight_loss(self):
