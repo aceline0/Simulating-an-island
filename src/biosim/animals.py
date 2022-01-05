@@ -109,7 +109,7 @@ class Herbivores(object): # does it have to say object inside paranthesis?
 
         return self.fitness
 
-    def dies(self):
+    def death(self):
 
         if self.weight == 0:
             return True
