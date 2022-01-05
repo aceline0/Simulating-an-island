@@ -1,3 +1,4 @@
+from .animals import Herbivores
 
 class Lowland(object):
     """
@@ -17,7 +18,14 @@ class Lowland(object):
                    Number of animals in the cell
                """
         self.fodder = 0
-        self.animals = []
+        self.animals = [[Herbivores() for _ in range(animals)]]
+
+    def get_num_animals(self):
+        """Return number of animals in one cell."""
+
+        return len(self.animals)
 
     def growth_of_fodder(self): # New fodder for every year
         self.fodder = self.parameters["f_max"]
+
+
