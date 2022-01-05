@@ -92,6 +92,8 @@ class Herbivores: # does it have to say object inside paranthesis?
         #   birth_ = random.random() < prob_birth
         if random.random() < prob_birth
             return True
+        #must be more that one and animal must weight enough:
+        #if number_of_animals <= 1 and self.weight < (self.animal_params['zeta'] * (self.animal_params['w_birth'] + self.animal_params['sigma_birth'])):
 
 
     def dies(self):
