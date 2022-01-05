@@ -10,7 +10,7 @@ import math
 # __email__ = '@nmbu.no'
 
 
-class Herbivores(object): # does it have to say object inside paranthesis?
+class Herbivores: # does it have to say object inside paranthesis?
     """
     Implements a herbivore indivdual.
     """
@@ -37,12 +37,10 @@ class Herbivores(object): # does it have to say object inside paranthesis?
         self.weight = weight
         self.fitness = fitness
 
-
     def calc_birth_weight(self):
         """Calculating birth weight Gaussian distribution"""
         weight = random.gauss(self.params['w_birth'], self.params['sigma_birth'])
         return weight
-
 
     def eat(self, amount_of_fodder_eaten):
         """Eating makes the weight increase by beta*amount of fodder"""
