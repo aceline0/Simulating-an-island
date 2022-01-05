@@ -4,6 +4,7 @@ Parameters are identical for animal of the same species.
 """
 
 import random
+import math
 
 # __author__ = ''
 # __email__ = '@nmbu.no'
@@ -67,8 +68,21 @@ class Herbivores(object): # does it have to say object inside paranthesis?
         """Every year, the weight of an animal decreases by eta*weight"""
         self.weight = self.params['eta'] * self.weight
 
-    def fitness(self):
-        pass
+    def gain_fitness(self):
+        """Fitness is calculated based on age and weight using formula from task description."""
+
+        a_half = self.params["a_half"]
+        phi_age = self.params["phi_age"]
+        w_half = self.params["w_half"]
+        phi_weight = self.params["phi_weight"]
+
+        q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half) ) )
+        q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half) ) )
+
+        if self.weight <= 0
+            self.fitness = 0
+        else:
+            self.fitness = q_plus * q_minus
 
     def death(self):
         pass
