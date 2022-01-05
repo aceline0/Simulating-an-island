@@ -9,7 +9,6 @@ import math
 # __author__ = ''
 # __email__ = '@nmbu.no'
 
-
 class Herbivores: # does it have to say object inside paranthesis?
     """
     Implements a herbivore indivdual.
@@ -37,15 +36,43 @@ class Herbivores: # does it have to say object inside paranthesis?
         self.weight = weight
         self.fitness = fitness
 
+    def ageing(self):
+        """Herbivore ages by one year."""
+        self.age += 1
+
+    def gain_weight(self, amount_of_fodder_eaten): # Where does this amount of fodder go?
+        """Eating makes the weight increase by beta*amount of fodder"""
+        self.weight += self.params['beta'] * amount_of_fodder_eaten # Method to substract the F form f_max
+
+    def lose_weight(self):
+        """Every year, the weight of an animal decreases by eta*weight"""
+        self.weight = self.params['eta'] * self.weight
+
+    def gain_fitness(self):
+        """Fitness is calculated based on age and weight using formula from task description."""
+
+        a_half = self.params["a_half"]
+        phi_age = self.params["phi_age"]
+        w_half = self.params["w_half"]
+        phi_weight = self.params["phi_weight"]
+
+        q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half) ) )
+        q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half) ) )
+
+        if self.weight <= 0:
+            self.fitness = 0
+        else:
+            self.fitness = q_plus * q_minus
+
+        return self.fitness
+
+    def migrate(self):
+        pass
+
     def calc_birth_weight(self):
         """Calculating birth weight Gaussian distribution"""
         weight = random.gauss(self.params['w_birth'], self.params['sigma_birth'])
         return weight
-
-    def eat(self, amount_of_fodder_eaten):
-        """Eating makes the weight increase by beta*amount of fodder"""
-        self.weight += self.params['beta'] * amount_of_fodder_eaten
-
 
     def give_birth(self, number_of_animals):
         """Animals can mate under following contidions:
@@ -72,40 +99,6 @@ class Herbivores: # does it have to say object inside paranthesis?
                 self.weight = self.params['xi'] * new_animal_weight
             else:
                 pass
-
-
-    def migrate(self):
-        pass
-
-    def ageing(self):
-        """Herbivore ages by one year."""
-        self.age += 1
-
-    def gain_weight(self):
-        """Weight increases when animal eats"""
-        self.weight = self.weight
-
-    def lose_weight(self):
-        """Every year, the weight of an animal decreases by eta*weight"""
-        self.weight = self.params['eta'] * self.weight
-
-    def gain_fitness(self):
-        """Fitness is calculated based on age and weight using formula from task description."""
-
-        a_half = self.params["a_half"]
-        phi_age = self.params["phi_age"]
-        w_half = self.params["w_half"]
-        phi_weight = self.params["phi_weight"]
-
-        q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half) ) )
-        q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half) ) )
-
-        if self.weight <= 0:
-            self.fitness = 0
-        else:
-            self.fitness = q_plus * q_minus
-
-        return self.fitness
 
     def death(self):
 
