@@ -31,7 +31,7 @@ class Lowland:
     def aging(self):
         """Age all herbivores in dish by one cycle."""
         for herbi in self.animals
-            herbi.ageing()
+            herbi.ages()
 
     def death(self):
         """Remove dying bacteria."""
