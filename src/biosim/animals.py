@@ -50,11 +50,17 @@ class Herbivores(object): # does it have to say object inside paranthesis?
         """Animals can mate under following contidions:
         If an animal gives birth, weight is reduced"""
 
+
         prob_birth = min(1, self.params['gamma'] * self.fitness * (number_of_animals - 1))
+
         if not 0 <= prob_birth <= 1:
             raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
+        else:
+            return random.random() < prob_birth
 
-        # random_number_check = random.random()
+
+        if not 0 <= prob_birth <= 1:
+            raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
 
         if number_of_animals <= 1 and self.weight < (self.params['zeta'] * (self.params['w_birth'] + self.params['sigma_birth'])):
             pass  # no birth

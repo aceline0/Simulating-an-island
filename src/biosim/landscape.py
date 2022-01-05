@@ -28,4 +28,10 @@ class Lowland(object):
     def growth_of_fodder(self): # New fodder for every year
         self.fodder = self.parameters["f_max"]
 
+    def aging(self):
+        """Age all bacteria in dish by one cycle."""
+
+        for bact in itertools.chain(self.a_pop, self.b_pop):
+            bact.ages()
+
 
