@@ -28,10 +28,24 @@ class Lowland:
     def growth_of_fodder(self): # New fodder for every year: kode i annual cycle at det hvert år er f_max 800?
         self.fodder = self.landscape_params['f_max']
 
+    def herbivore_feeding(self):
+        pass
+
+    def giving_birth(self):
+        pass
+
+    def migration(self):
+        pass
+
     def aging(self):
         """Age all herbivores in dish by one cycle."""
         for herbi in self.animals
             herbi.ages()
+
+    def weight_loss(self):
+        """Every year, the weight of an animal decreases"""
+        for herbi in self.animals:
+            herbi.lose_weight()
 
     def death(self):
         """Remove dying bacteria."""
@@ -40,5 +54,6 @@ class Lowland:
             return [herbi for herbi in pop if not herbi.death()]
 
         self.animals = survivors(self.animals)
+
 
 
