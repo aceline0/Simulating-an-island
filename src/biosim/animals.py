@@ -37,9 +37,12 @@ class Herbivores(object): # does it have to say object inside paranthesis?
         self.weight = weight
         self.fitness = fitness
 
-        if weight = None:
-            self.weight = random.gauss(w_birth, sigma_birth) # w_birth, sigma_birth must come from somewhere
-        self.w_birth= 8
+
+    def calc_birth_weight(self):
+        """Calculating birth weight Gaussian distribution"""
+        weight = random.gauss(self.params['w_birth'], self.params['sigma_birth'])
+        return weight
+
 
     def eat(self, amount_of_fodder_eaten):
         """Eating makes the weight increase by beta*amount of fodder"""
@@ -56,7 +59,7 @@ class Herbivores(object): # does it have to say object inside paranthesis?
         if not 0 <= prob_birth <= 1:
             raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
         else:
-            return random.random() < prob_birth
+            birth_ = random.random() < prob_birth
 
 
         if not 0 <= prob_birth <= 1:
@@ -73,8 +76,8 @@ class Herbivores(object): # does it have to say object inside paranthesis?
                 pass
 
 
-        def migrate(self):
-            pass
+    def migrate(self):
+        pass
 
     def ageing(self):
         """Herbivore ages by one year."""
