@@ -49,7 +49,8 @@ class Herbivores(object): # does it have to say object inside paranthesis?
         prob_birth = min(1, self.parameters['gamma'] * self.fitness * (number_of_animals - 1))
         random_number_check = random.random()
 
-        if number_of_animals == 0 and self.weight < (self.params['zeta'] * (self.params['w_birth']+self.params['sigma_birth'])):
+        if number_of_animals == 0 and self.weight < (self.params['zeta'] *
+                                                     (self.params['w_birth']+self.params['sigma_birth'])):
             pass # no birth
 
 
@@ -79,10 +80,16 @@ class Herbivores(object): # does it have to say object inside paranthesis?
         q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half) ) )
         q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half) ) )
 
-        if self.weight <= 0
+        if self.weight <= 0:
             self.fitness = 0
         else:
             self.fitness = q_plus * q_minus
 
-    def death(self):
-        pass
+        return self.fitness
+
+    def dies(self):
+
+        if self.weight == 0:
+            return True
+        else:
+            return random.random() < self.params["omega"] * (1 - self.fitness)
