@@ -5,7 +5,7 @@ Island with single lowland cell, first herbivores only, later carnivores.
 
 __author__ = 'Hans Ekkehard Plesser, NMBU'
 
-
+from
 import textwrap
 from biosim.simulation import BioSim
 

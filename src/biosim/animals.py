@@ -40,24 +40,32 @@ class Herbivores(object): # does it have to say object inside paranthesis?
             self.weight = random.gauss(w_birth, sigma_birth) # w_birth, sigma_birth must come from somewhere
         self.w_birth= 8
 
-    def eat(self):
-        pass
+    def eat(self, amount_of_fodder_eaten):
+        """Eating makes the weight increase by beta*amount of fodder"""
+        self.weight += self.params['beta'] * amount_of_fodder_eaten
 
-    def give_birth(self):
-        pass
+    def give_birth(self, number_of_animals):
+        prob_birth = min(1, self.parameters['gamma'] * self.fitness * (number_of_animals - 1))
+        random_number_check = random.random()
+
+        if number_of_animals == 0 and self.weight < (self.params['zeta'] * (self.params['w_birth']+self.params['sigma_birth'])):
+            pass # no birth
+
 
     def migrate(self):
-        pass
+            pass
 
     def ageing(self):
         """Herbivore ages by one year."""
         self.age += 1
 
     def gain_weight(self):
-        pass
+        """Weight increases when animal eats"""
+        self.weight = self.weight
 
     def lose_weight(self):
-        pass
+        """Every year, the weight of an animal decreases by eta*weight"""
+        self.weight = self.params['eta'] * self.weight
 
     def fitness(self):
         pass
