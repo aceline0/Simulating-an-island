@@ -1,12 +1,12 @@
 from .animals import Herbivores
 
-class Lowland(object):
+class Lowland:
     """
     Lowland cell in the landscape. Both herbivores and carnivores can be there. There is more fodder available
     in the lowland cells than in the highland cells.
     """
 
-    parameters = {"f_max": 800}
+    landscape_params = {"f_max": 800}
 
     def __init__(self, fodder, animals):
         """
@@ -17,16 +17,16 @@ class Lowland(object):
                animals : int
                    Number of animals in the cell
                """
-        self.fodder = 0
-        self.animals = [[Herbivores() for _ in range(animals)]]
+        self.fodder = fodder
+        self.animals = [Herbivores() for _ in range(animals)]
 
     def get_num_animals(self):
         """Return number of animals in one cell."""
 
         return len(self.animals)
 
-    def growth_of_fodder(self): # New fodder for every year
-        self.fodder = self.parameters["f_max"]
+    def growth_of_fodder(self): # New fodder for every year: kode i annual cycle at det hvert år er f_max 800?
+        self.fodder = self.landscape_params['f_max']
 
     def ages(self):
         """Age all herbivores in dish by one cycle."""
