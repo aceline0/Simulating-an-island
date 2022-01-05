@@ -27,4 +27,6 @@ for seed in range(100, 103):
     sim.simulate(301) # antall år den skal simulere
 
 
+
+
 # Brukes for å sjekke at
