@@ -31,13 +31,14 @@ class Herbivores(object): # does it have to say object inside paranthesis?
               "DeltaPhiMax": None,
               }
 
-    def __init__(self, age=None, weight=None):
+    def __init__(self, age=0, weight=None, fitness=None):
         self.age = age
         self.weight = weight
+        self.fitness = fitness
+
         if weight = None:
             self.weight = random.gauss(w_birth, sigma_birth) # w_birth, sigma_birth must come from somewhere
         self.w_birth= 8
-
 
     def eat(self):
         pass
@@ -49,7 +50,8 @@ class Herbivores(object): # does it have to say object inside paranthesis?
         pass
 
     def ageing(self):
-        pass
+        """Herbivore ages by one year."""
+        self.age += 1
 
     def gain_weight(self):
         pass
