@@ -218,13 +218,13 @@ def test_get_years(plain_sim):
 
 
 def test_get_num_animals(plain_sim):
-    """Test that total number of animals is available"""
+    """Test that total number of herbivores is available"""
 
     assert plain_sim.num_animals == 0
 
 
 def test_get_animals_per_species(plain_sim):
-    """Test that total number of animals per species is available"""
+    """Test that total number of herbivores per species is available"""
 
     assert plain_sim.num_animals_per_species == {'Herbivore': 0, 'Carnivore': 0}
 

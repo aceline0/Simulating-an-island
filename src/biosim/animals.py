@@ -1,5 +1,5 @@
 """
-This module provides classes implementing animals. Animal types are herbivores and carnivores.
+This module provides classes implementing herbivores. Animal types are herbivores and carnivores.
 Parameters are identical for animal of the same species.
 """
 

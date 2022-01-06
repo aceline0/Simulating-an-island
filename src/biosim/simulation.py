@@ -82,11 +82,11 @@ class BioSim:
 
     @property
     def num_animals(self):
-        """Total number of animals on island."""
+        """Total number of herbivores on island."""
 
     @property
     def num_animals_per_species(self):
-        """Number of animals per species in island, as dictionary."""
+        """Number of herbivores per species in island, as dictionary."""
 
     def make_movie(self):
         """Create MPEG4 movie from visualization images saved."""

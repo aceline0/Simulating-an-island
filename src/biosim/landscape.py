@@ -15,15 +15,15 @@ class Lowland:
                fodder : int
                    Amount of food available in the cell
                animals : int
-                   Number of animals in the cell
+                   Number of herbivores in the cell
                """
         self.fodder = fodder
-        self.animals = [Herbivore() for _ in range(animals)]
+        self.herbivores = [Herbivore() for _ in range(self.herbivores)]
 
     def get_num_animals(self):
-        """Return number of animals in one cell."""
+        """Return number of herbivores in one cell."""
 
-        return len(self.animals)
+        return len(self.herbivores)
 
 
     def herbivore_feeding(self):
@@ -32,7 +32,7 @@ class Lowland:
         fodder = self.landscape_params["f_max"]
 
         while fodder >= Herbivore.animal_params['F']
-            for herbi in self.animals:
+            for herbi in self.herbivores:
                 herbi.gain_weight(Herbivore.animal_params["F"])
                 fodder -= Herbivore.animal_params["F"]
 
@@ -40,27 +40,27 @@ class Lowland:
         """ Animals can mate under following conditions
         -
         -
-        New animals are appended to the list"""
+        New herbivores are appended to the list"""
 
         newborn_herbivores = []
 
-        for herbi in self.animals:
+        for herbi in self.herbivores:
             herbi.give_birth(Lowland.get_num_animals())
             newborn_herbivores.append(herbi)
 
-        self.animals.extend(newborn_herbivores)
+        self.herbivores.extend(newborn_herbivores)
 
     def migration(self):
         pass
 
     def aging(self):
         """Age all herbivores in dish by one cycle."""
-        for herbi in self.animals:
+        for herbi in self.herbivores:
             herbi.ages()
 
     def weight_loss(self):
         """Every year, the weight of an animal decreases"""
-        for herbi in self.animals:
+        for herbi in self.herbivores:
             herbi.lose_weight()
 
     def death(self):
@@ -69,7 +69,7 @@ class Lowland:
         def survivors(pop):
             return [herbi for herbi in pop if not herbi.dies()]
 
-        self.animals = survivors(self.animals)
+        self.herbivores = survivors(self.herbivores)
 
 
 
