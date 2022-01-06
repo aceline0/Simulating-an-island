@@ -27,6 +27,7 @@ class Lowland:
 
 
     def herbivore_feeding(self):
+        """When an animal eats, it gains weight and the amount of fodder shrinks"""
 
         fodder = self.landscape_params["f_max"]
 
@@ -39,7 +40,7 @@ class Lowland:
         """ Animals can mate under following conditions
         -
         -
-        - New animals are appended to the list"""
+        New animals are appended to the list"""
 
         newborn_herbivores = []
 
