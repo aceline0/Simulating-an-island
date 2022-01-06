@@ -8,6 +8,8 @@ __author__ = 'Hans Ekkehard Plesser, NMBU'
 
 import textwrap
 from biosim.simulation import BioSim
+from biosim.animals import Herbivore
+from biosim.landscape import Lowland
 
 geogr = """\
            WWW
@@ -27,6 +29,3 @@ for seed in range(100, 103):
     sim.simulate(301) # antall år den skal simulere
 
 
-
-
-# Brukes for å sjekke at

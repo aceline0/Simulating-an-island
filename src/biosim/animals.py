@@ -34,6 +34,8 @@ class Herbivore:
         self.weight = weight
         self.fitness = fitness
 
+    def set_anamial_params(self):
+
 
     def ages(self):
         """Herbivore ages by one year."""

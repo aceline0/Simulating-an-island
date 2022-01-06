@@ -31,10 +31,10 @@ class Lowland:
 
         fodder = self.landscape_params["f_max"]
 
-        for herbi in self.animals:
-            herbi.gain_weight(Herbivore.animal_params["F"])
-            fodder -= Herbivore.animal_params["F"]
-
+        while fodder >= Herbivore.animal_params['F']
+            for herbi in self.animals:
+                herbi.gain_weight(Herbivore.animal_params["F"])
+                fodder -= Herbivore.animal_params["F"]
 
     def giving_birth(self):
         """ Animals can mate under following conditions
@@ -67,7 +67,7 @@ class Lowland:
         """Remove dying bacteria."""
 
         def survivors(pop):
-            return [herbi for herbi in pop if not herbi.death()]
+            return [herbi for herbi in pop if not herbi.dies()]
 
         self.animals = survivors(self.animals)
 
