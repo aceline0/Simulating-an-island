@@ -6,30 +6,30 @@ Parameters are identical for animal of the same species.
 import random
 import math
 
-# __author__ = ''
-# __email__ = '@nmbu.no'
+# __author__ = 'Anne Celine Nygaard Weiseth og Mathilde Jordal Breivik'
+# __email__ = 'anwe@nmbu.no, mabr@nmbu.no'
 
-class Herbivores: # does it have to say object inside paranthesis?
+class Herbivores:
     """
     Implements a herbivore indivdual.
     """
 
     animal_params = {"w_birth": 8.0,
-              "sigma_birth": 1.5,
-              "beta": 0.9,
-              "eta": 0.05,
-              "a_half": 40.0,
-              "phi_age": 0.6,
-              "w_half": 10.0,
-              "phi_weight": 0.1,
-              "mu": 0.25,
-              "gamma": 0.2,
-              "zeta": 3.5,
-             "xi": 1.2,
-             "omega": 0.4,
-             "F": 10.0,
-             "DeltaPhiMax": None,
-             }
+                      "sigma_birth": 1.5,
+                      "beta": 0.9,
+                      "eta": 0.05,
+                      "a_half": 40.0,
+                      "phi_age": 0.6,
+                      "w_half": 10.0,
+                      "phi_weight": 0.1,
+                      "mu": 0.25,
+                      "gamma": 0.2,
+                      "zeta": 3.5,
+                     "xi": 1.2,
+                     "omega": 0.4,
+                     "F": 10.0,
+                     "DeltaPhiMax": None,
+                     }
 
     def __init__(self, age=0, weight=None, fitness=None):
         self.age = age
@@ -60,8 +60,8 @@ class Herbivores: # does it have to say object inside paranthesis?
         w_half = self.animal_params["w_half"]
         phi_weight = self.animal_params["phi_weight"]
 
-        q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half) ) )
-        q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half) ) )
+        q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half)))
+        q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half)))
 
         if self.weight <= 0:
             self.fitness = 0
@@ -88,17 +88,19 @@ class Herbivores: # does it have to say object inside paranthesis?
 
         if not 0 <= prob_birth <= 1:
             raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
-        #else:
-        #   birth_ = random.random() < prob_birth
-        if random.random() < prob_birth
+        # else:
+        #     birth_ = random.random() < prob_birth
+        if random.random() < prob_birth:
             return True
-        #must be more that one and animal must weight enough:
-        #if number_of_animals <= 1 and self.weight < (self.animal_params['zeta'] * (self.animal_params['w_birth'] + self.animal_params['sigma_birth'])):
+        # must be more that one and animal must weight enough:
+        # if number_of_animals <= 1 and self.weight < (self.animal_params['zeta'] * (self.animal_params['w_birth']
+        # + self.animal_params['sigma_birth'])):
 
 
     def dies(self):
-
+        """An animal dies if its weight reaches zero,
+        otherwise the probability of dying is omega*(1-fitness)"""
         if self.weight == 0:
             return True
         else:
-            return random.random() < self.animal_params["omega"] * (1 - self.fitness)
+            return random.random() < self.animal_params['omega'] * (1 - self.fitness)
