@@ -95,7 +95,8 @@ class Herbivore:
             newborn = self.calc_birth_weight()
             if self.weight - newborn > 0:
                 self.weight -= self.animal_params['xi']*newborn
-                return newborn
+                newborn_baby = Herbivore.__init__(age=0, weight=newborn, fitness=None)
+                return newborn_baby
 
             return None
 
