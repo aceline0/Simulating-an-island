@@ -7,7 +7,7 @@ import random
 import math
 
 
-class Herbivores:
+class Herbivore:
     """
     Implements a herbivore indivdual.
     """
