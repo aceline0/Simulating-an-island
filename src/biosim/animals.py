@@ -25,11 +25,11 @@ class Herbivores: # does it have to say object inside paranthesis?
               "mu": 0.25,
               "gamma": 0.2,
               "zeta": 3.5,
-                     "xi": 1.2,
-                     "omega": 0.4,
-                     "F": 10.0,
-                     "DeltaPhiMax": None,
-                     }
+             "xi": 1.2,
+             "omega": 0.4,
+             "F": 10.0,
+             "DeltaPhiMax": None,
+             }
 
     def __init__(self, age=0, weight=None, fitness=None):
         self.age = age
@@ -82,30 +82,19 @@ class Herbivores: # does it have to say object inside paranthesis?
 
 
     def give_birth(self, number_of_animals):
-        """Animals can mate under following contidions:
-        If an animal gives birth, weight is reduced"""
-
+        """Decide whether animal gives birth. Returns True if new animal is born"""
 
         prob_birth = min(1, self.animal_params['gamma'] * self.fitness * (number_of_animals - 1))
 
         if not 0 <= prob_birth <= 1:
             raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
-        else:
-            birth_ = random.random() < prob_birth
+        #else:
+        #   birth_ = random.random() < prob_birth
+        if random.random() < prob_birth
+            return True
+        #must be more that one and animal must weight enough:
+        #if number_of_animals <= 1 and self.weight < (self.animal_params['zeta'] * (self.animal_params['w_birth'] + self.animal_params['sigma_birth'])):
 
-
-        if not 0 <= prob_birth <= 1:
-            raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
-
-        if number_of_animals <= 1 and self.weight < (self.animal_params['zeta'] * (self.animal_params['w_birth'] + self.animal_params['sigma_birth'])):
-            pass  # no birth
-            # return None or break?
-        else:
-            if self.weight > self.animal_params['xi'] * new_animal_weight:
-                new_animal = ??
-                self.weight = self.animal_params['xi'] * new_animal_weight
-            else:
-                pass
 
     def dies(self):
 
