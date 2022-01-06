@@ -49,7 +49,7 @@ class Herbivores:
 
     def lose_weight(self):
         """Every year, the weight of an animal decreases by eta*weight"""
-        self.weight = self.animal_params['eta'] * self.weight
+        self.weight -= self.animal_params['eta'] * self.weight
 
 
     def gain_fitness(self):

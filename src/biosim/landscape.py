@@ -25,11 +25,14 @@ class Lowland:
 
         return len(self.animals)
 
-    def growth_of_fodder(self): # New fodder for every year: kode i annual cycle at det hvert år er f_max 800?
-        self.fodder = self.landscape_params['f_max']
 
     def herbivore_feeding(self):
-        pass
+
+        fodder = self.landscape_params["f_max"]
+
+        for herbi in self.animals:
+            herbi.gain_weight(Herbivores.animal_params["F"])
+            fodder -= Herbivores.animal_params["F"]
 
 
 
