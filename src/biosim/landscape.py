@@ -1,4 +1,4 @@
-from .animals import Herbivores
+from .animals import Herbivore
 
 class Lowland:
     """
@@ -18,7 +18,7 @@ class Lowland:
                    Number of animals in the cell
                """
         self.fodder = fodder
-        self.animals = [Herbivores() for _ in range(animals)]
+        self.animals = [Herbivore() for _ in range(animals)]
 
     def get_num_animals(self):
         """Return number of animals in one cell."""
@@ -31,8 +31,8 @@ class Lowland:
         fodder = self.landscape_params["f_max"]
 
         for herbi in self.animals:
-            herbi.gain_weight(Herbivores.animal_params["F"])
-            fodder -= Herbivores.animal_params["F"]
+            herbi.gain_weight(Herbivore.animal_params["F"])
+            fodder -= Herbivore.animal_params["F"]
 
 
     def giving_birth(self):

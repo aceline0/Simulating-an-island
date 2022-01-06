@@ -10,7 +10,7 @@ import math
 import pytest
 import scipy.stats as stats
 
-from biosim.animals import Herbivores
+from biosim.animals import Herbivore
 
 # Overall parameters for probabilistic tests
 SEED = 12345678  # random seed for tests
