@@ -42,7 +42,6 @@ class Lowland:
         - New animals are appended to the list"""
         for herbi in self.animals:
             herbi.give_birth(Lowland.get_num_animals())
-            self.weight -= herbi.calc_birth_weight()
             self.animals.extend(newborn)
 
         # call on give_birth, but how??
