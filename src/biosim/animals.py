@@ -88,10 +88,12 @@ class Herbivores:
 
         if not 0 <= prob_birth <= 1:
             raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
-        # else:
-        #     birth_ = random.random() < prob_birth
-        if random.random() < prob_birth:
-            return True
+        elif random.random() < prob_birth:
+
+            return newborn
+        else:
+            return None
+        # make new animals object som er det nyfødte dyret.
         # must be more that one and animal must weight enough:
         # if number_of_animals <= 1 and self.weight < (self.animal_params['zeta'] * (self.animal_params['w_birth']
         # + self.animal_params['sigma_birth'])):
