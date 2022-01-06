@@ -8,7 +8,7 @@ class Lowland:
 
     landscape_params = {"f_max": 800}
 
-    def __init__(self, fodder, animals):
+    def __init__(self, fodder, herbivores):
         """
                Parameters
                ----------
@@ -18,7 +18,7 @@ class Lowland:
                    Number of herbivores in the cell
                """
         self.fodder = fodder
-        self.herbivores = [Herbivore() for _ in range(self.herbivores)]
+        self.herbivores = [Herbivore() for _ in self.herbivores]
 
     def get_num_animals(self):
         """Return number of herbivores in one cell."""
