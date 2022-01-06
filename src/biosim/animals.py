@@ -82,23 +82,23 @@ class Herbivore:
     def give_birth(self, number_of_animals):
         """Decide whether animal gives birth. Returns True if new animal is born"""
 
+        if self.weight < (self.animal_params['zeta'] * (self.animal_params['w_birth']
+                                                        + self.animal_params['sigma_birth'])):
+            return None
+
         prob_birth = min(1, self.animal_params['gamma'] * self.fitness * (number_of_animals - 1))
 
-        #if not 0 <= prob_birth <= 1:
-        #    raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
+        if not 0 <= prob_birth <= 1:
+            raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
 
         if random.random() < prob_birth:
-            if self.weight > (self.animal_params['zeta'] * (self.animal_params['w_birth']
-                                                            + self.animal_params['sigma_birth'])):
-                newborn = calc_birth_weight()
-                if self.weight - newborn > 0:
-                    self.weight -= self.animal_params['xi']*newborn
+            newborn = self.calc_birth_weight()
+            if self.weight - newborn > 0:
+                self.weight -= self.animal_params['xi']*newborn
                 return newborn
-        else:
+
             return None
-        # make new animals object som er det nyfødte dyret.
-        # must be more that one and animal must weight enough:
-        # if
+
 
 
     def dies(self):
