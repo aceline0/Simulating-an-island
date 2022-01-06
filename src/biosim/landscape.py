@@ -8,22 +8,27 @@ class Lowland:
 
     landscape_params = {"f_max": 800}
 
-    def __init__(self, fodder, herbivores):
+    def __init__(self, fodder, animals):
         """
                Parameters
                ----------
                fodder : int
                    Amount of food available in the cell
                animals : int
-                   Number of herbivores in the cell
+                   Number of animals in the cell
                """
         self.fodder = fodder
-        self.herbivores = [Herbivore() for _ in self.herbivores]
+        self.animals = [Herbivore() for _ in range(animals)]
+
+    def set_population(self, pop_in_cell):
+        for animal in pop_in_cell:
+            self.animals.append(Herbivore(age=animal['age'], weight=animal['weight']))
+
 
     def get_num_animals(self):
-        """Return number of herbivores in one cell."""
+        """Return number of animals in one cell."""
 
-        return len(self.herbivores)
+        return len(self.animals)
 
 
     def herbivore_feeding(self):
@@ -31,45 +36,45 @@ class Lowland:
 
         fodder = self.landscape_params["f_max"]
 
-        while fodder >= Herbivore.animal_params['F']
-            for herbi in self.herbivores:
-                herbi.gain_weight(Herbivore.animal_params["F"])
-                fodder -= Herbivore.animal_params["F"]
+        for herbi in self.animals:
+            herbi.gain_weight(Herbivore.animal_params["F"])
+            fodder -= Herbivore.animal_params["F"]
+
 
     def giving_birth(self):
         """ Animals can mate under following conditions
         -
         -
-        New herbivores are appended to the list"""
+        New animals are appended to the list"""
 
         newborn_herbivores = []
 
-        for herbi in self.herbivores:
+        for herbi in self.animals:
             herbi.give_birth(Lowland.get_num_animals())
             newborn_herbivores.append(herbi)
 
-        self.herbivores.extend(newborn_herbivores)
+        self.animals.extend(newborn_herbivores)
 
     def migration(self):
         pass
 
     def aging(self):
         """Age all herbivores in dish by one cycle."""
-        for herbi in self.herbivores:
+        for herbi in self.animals:
             herbi.ages()
 
     def weight_loss(self):
         """Every year, the weight of an animal decreases"""
-        for herbi in self.herbivores:
+        for herbi in self.animals:
             herbi.lose_weight()
 
     def death(self):
         """Remove dying bacteria."""
 
         def survivors(pop):
-            return [herbi for herbi in pop if not herbi.dies()]
+            return [herbi for herbi in pop if not herbi.death()]
 
-        self.herbivores = survivors(self.herbivores)
+        self.animals = survivors(self.animals)
 
 
 
