@@ -80,7 +80,8 @@ class Herbivore:
 
 
     def migrate(self):
-        pass
+        calc_prob = self.animal_params['mu'] * self.fitness
+        return random.random() < calc_prob
 
 
     def calc_birth_weight(self):
