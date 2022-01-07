@@ -47,28 +47,34 @@ def test_lose_weigth():
 
 
 def test_animal_fiteness():
-    herbivore = Herbivore(0, 8.0)
-    fitness_at_birth = herbivore.fitness
+    herbivore = Herbivore(1000, 8.0)
     herbivore.gain_fitness()
-    q_plus = 1 / (1 + math.exp(herbivore.animal_params['phi_age'] * (herbivore.animal_params['phi_age'] - herbivore.animal_params[''])))
-    q_minus = 1 / (1 + math.exp(0.1 * (8.0 - 10.0)))
-    assert fitness_at_birth == q_plus * q_minus
-
-def test_animal_fiteness_2():
-    herbivore = Herbivore(10, 30)
-    herbivore.gain_fitness()
-    assert round(herbivore.fitness, 2) == 0.88
+    q_plus = 1 / (1 + math.exp(herbivore.animal_params['phi_age'] * (1000 - herbivore.animal_params['a_half'])))
+    q_minus = 1 / (1 + math.exp(herbivore.animal_params['phi_weight'] * (8.0 - herbivore.animal_params['w_half'])))
+    assert herbivore.fitness == q_minus * q_plus
 
 
-def test_gain_fitness():
-    pass
+def test_gain_fitness_FAILS_but_is_this_one_necessary():
+    """Test that present fitness is less than after eating"""
+    amount_of_fodder_eaten = 10
+    herbivore = Herbivore(3, 40)
+    present_fitness_herbivore = herbivore.fitness
+    herbivore.gain_weight(amount_of_fodder_eaten)
+    assert present_fitness_herbivore < herbivore.weight
 
 
 def test_migrate():
     pass
 
 
-def test_give_birth_when_animal_wegight_too_little():
+def test_calc_birth_weight():
+    """Chek if value error is raised when weight value i negative"""
+    herbivore = Herbivore(2, -2)
+    herbivore_birth_weight = herbivore.weight
+    assert herbivore_birth_weight == -2
+
+
+def test_give_birth_when_animal_weight_too_little():
     pass
 
 

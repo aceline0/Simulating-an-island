@@ -7,7 +7,7 @@ class Lowland:
     """
 
     landscape_params = {"f_max": 800}
-
+# should location be in the constructure?
     def __init__(self, fodder, herbivores):
         """
                Parameters
