@@ -50,12 +50,13 @@ def test_animal_fiteness():
     herbivore = Herbivore(0, 8.0)
     fitness_at_birth = herbivore.fitness
     herbivore.gain_fitness()
-    # q_plus = 1 / (1 + math.exp(0.6 * (0.6 - 40.0)))
-   #  q_minus = 1 / (1 + math.exp(0.1 * (8.0 - 10.0)))
+    q_plus = 1 / (1 + math.exp(herbivore.animal_params['phi_age'] * (herbivore.animal_params['phi_age'] - herbivore.animal_params[''])))
+    q_minus = 1 / (1 + math.exp(0.1 * (8.0 - 10.0)))
     assert fitness_at_birth == q_plus * q_minus
 
 def test_animal_fiteness_2():
     herbivore = Herbivore(10, 30)
+    herbivore.gain_fitness()
     assert round(herbivore.fitness, 2) == 0.88
 
 
