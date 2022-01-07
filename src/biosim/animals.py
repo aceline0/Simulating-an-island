@@ -13,20 +13,20 @@ class Herbivore:
     """
 
     animal_params = {'w_birth': 8.0,
-                      "sigma_birth": 1.5,
-                      "beta": 0.9,
-                      "eta": 0.05,
-                      "a_half": 40.0,
-                      "phi_age": 0.6,
-                      "w_half": 10.0,
-                      "phi_weight": 0.1,
-                      "mu": 0.25,
-                      "gamma": 0.2,
-                      "zeta": 3.5,
-                     "xi": 1.2,
-                     "omega": 0.4,
-                     "F": 10.0,
-                     "DeltaPhiMax": None,
+                      'sigma_birth': 1.5,
+                      'beta': 0.9,
+                      'eta': 0.05,
+                      'a_half': 40.0,
+                      'phi_age': 0.6,
+                      'w_half': 10.0,
+                      'phi_weight': 0.1,
+                      'mu': 0.25,
+                      'gamma': 0.2,
+                      'zeta': 3.5,
+                     'xi': 1.2,
+                     'omega': 0.4,
+                     'F': 10.0,
+                     'DeltaPhiMax': None,
                      }
 
     def __init__(self, age=0, weight=None, fitness=None):
@@ -35,16 +35,18 @@ class Herbivore:
         self.fitness = fitness
 
     def set_anamial_params(self):
+        pass
 
 
     def ages(self):
         """Herbivore ages by one year."""
         self.age += 1
+        self.gain_fitness()
 
 
-    def gain_weight(self, amount_of_fodder_eaten): # Where does this amount of fodder go?
+    def gain_weight(self, amount_of_fodder_eaten):
         """Eating makes the weight increase by beta*amount of fodder"""
-        self.weight += self.animal_params['beta'] * amount_of_fodder_eaten # Method to substract the F form f_max
+        self.weight += self.animal_params['beta'] * amount_of_fodder_eaten
 
 
     def lose_weight(self):

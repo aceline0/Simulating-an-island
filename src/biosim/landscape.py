@@ -20,12 +20,12 @@ class Lowland:
         self.fodder = fodder
         self.herbivores = [Herbivore() for _ in range(herbivores)]
 
-    def set_population(self, pop_in_cell):
+    def set_population(self, pop_in_cell): # Passed
         for animal in pop_in_cell:
             self.herbivores.append(Herbivore(age=animal['age'], weight=animal['weight']))
 
 
-    def get_num_animals(self):
+    def get_num_animals(self): # Passed
         """Return number of herbivores in one cell."""
 
         return len(self.herbivores)
@@ -69,10 +69,10 @@ class Lowland:
             herbi.lose_weight()
 
     def death(self):
-        """Remove dying bacteria."""
+        """Remove dying Herbivore."""
 
-        def survivors(pop):
-            return [herbi for herbi in pop if not herbi.death()]
+        def survivors(animal):
+            return [herbi for herbi in animal if not herbi.death()]
 
         self.herbivores = survivors(self.herbivores)
 

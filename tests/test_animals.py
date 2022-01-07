@@ -27,13 +27,12 @@ def test_animal_weight():
     assert herb_one.weight == 8.0
 
 
-def test_gain_weight_with_amount_of_eat():
-    """Test that present weight is less than the weight after eating"""
-    amount_of_fodder_eaten = 10
-    herbivore = Herbivore(3, 40)
-    present_weight_herbivore = herbivore.weight
-    herbivore.gain_weight(amount_of_fodder_eaten)
-    assert present_weight_herbivore < herbivore.weight
+#def test_gain_weight_with_amount_of_eat():
+ #   """Test that present weight is less than the weight after eating"""
+  #  amount_of_fodder_eaten = 10
+   ##present_weight_herbivore = herbivore.weight
+    #herbivore.gain_weight(amount_of_fodder_eaten)
+    #assert present_weight_herbivore < herbivore.weight
 
 
 def test_lose_weigth():

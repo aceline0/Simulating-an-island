@@ -6,6 +6,10 @@ Template for BioSim class.
 # https://opensource.org/licenses/BSD-3-Clause
 # (C) Copyright 2021 Hans Ekkehard Plesser / NMBU
 
+from biosim.animals import Herbivore
+from biosim.landscape import Lowland
+from biosim.island import Island
+
 class BioSim:
     def __init__(self, island_map, ini_pop, seed,
                  vis_years=1, ymax_animals=None, cmax_animals=None, hist_specs=None,
@@ -68,6 +72,8 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
+        Island.annual_cycle()
+
 
     def add_population(self, population):
         """

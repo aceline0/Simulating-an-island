@@ -1,11 +1,20 @@
-Class Island:
-    """..."""
+from .landscape import Lowland
 
-    def __init__(self):
+class Island:
+    """
+    An island with different landscape cells.
+    """
+
+    def __init__(self, map_of_island, initial_population=None):
+
 
 
     def annual_cycle():
-        #call on aging: Lowland.aging()
+        Lowland.herbivore_feeding()
+        Lowland.giving_birth()
+        Lowland.aging()
+        Lowland.weight_loss()
+        Lowland.death()
 
     def counting_animals_in_pop(self):
         return len(self.herbivores)
