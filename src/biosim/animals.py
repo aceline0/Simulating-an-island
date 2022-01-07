@@ -32,9 +32,10 @@ class Herbivore:
     def __init__(self, age=0, weight=None, fitness=None):
         self.age = age
         self.weight = weight
+        # if weight <= 0:
+        #     raise ValueError('Weight must be positive')
+        # else:
         self.fitness = fitness
-
-    def set_anamial_params(self):
 
 
     def ages(self):
