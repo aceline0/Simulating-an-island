@@ -6,6 +6,7 @@ Parameters are identical for animal of the same species.
 import random
 import math
 
+
 class Herbivore:
     """
     Implements a herbivore indivdual.
@@ -29,23 +30,29 @@ class Herbivore:
                      }
 
     def __init__(self, age=0, weight=None, fitness=None):
-        self.age = age
-        self.weight = weight
-        self.fitness = fitness
+        if age <= 0:
+            raise ValueError('Age must be positive')
+        else:
+            self.age = age
 
-    def set_anamial_params(self):
-        pass
+        if weight <= 0:
+            raise ValueError('Weight must be positive')
+        else:
+            # self.weight = weight
+            self.weight = self.calc_birth_weight()
+
+        self.fitness = fitness
+        # self.fitness = self.gain_weight()
 
 
     def ages(self):
         """Herbivore ages by one year."""
         self.age += 1
-        self.gain_fitness()
 
 
-    def gain_weight(self, amount_of_fodder_eaten):
+    def gain_weight(self, amount_of_fodder_eaten): # Where does this amount of fodder go?
         """Eating makes the weight increase by beta*amount of fodder"""
-        self.weight += self.animal_params['beta'] * amount_of_fodder_eaten
+        self.weight += self.animal_params['beta'] * amount_of_fodder_eaten # Method to substract the F form f_max
 
 
     def lose_weight(self):
@@ -73,7 +80,8 @@ class Herbivore:
 
 
     def migrate(self):
-        pass
+        calc_prob = self.animal_params['mu'] * self.fitness
+        return random.random() < calc_prob
 
 
     def calc_birth_weight(self):

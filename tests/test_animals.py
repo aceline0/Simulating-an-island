@@ -18,10 +18,20 @@ ALPHA = 0.01
 
 
 def test_animal_age():
+    """Test that a new animal has age 0"""
     animal_herb = Herbivore()
     assert animal_herb.age == 0
 
 
+# def test_aging():
+#     """This test is *determinstic*: for each call to ages(),
+#     the age must increase by one year."""
+#     animal = Herbivore(10,10)
+#     for a in range(10):
+#         animal.ages()
+#         assert animal.age == a + 1
+
+# poor test:
 def test_animal_weight():
     herb_one = Herbivore(0, 8.0)
     assert herb_one.weight == 8.0
@@ -33,6 +43,14 @@ def test_animal_weight():
    ##present_weight_herbivore = herbivore.weight
     #herbivore.gain_weight(amount_of_fodder_eaten)
     #assert present_weight_herbivore < herbivore.weight
+
+# def test_gain_weight_with_amount_of_eat_FROM_L03():
+#     """Test that present weight is less than the weight after eating"""
+#     amount_of_fodder_eaten = 10
+#     herbivore = Herbivore(1,10)
+#     for _ in range(amount_of_fodder_eaten):
+#         herbivore.gain_weight()
+#     assert herbivore.weight == herbivore.animal_params['beta'] * amount_of_fodder_eaten
 
 
 def test_lose_weigth():
@@ -46,47 +64,56 @@ def test_lose_weigth():
 
 
 def test_animal_fiteness():
-    herbivore = Herbivore(0, 8.0)
-    fitness_at_birth = herbivore.fitness
+    """Test that very old animals has almost zero fitness"""
+    herbivore = Herbivore(1000, 8.0)
     herbivore.gain_fitness()
-    q_plus = 1 / (1 + math.exp(herbivore.animal_params['phi_age'] * (herbivore.animal_params['phi_age'] - herbivore.animal_params[''])))
-    q_minus = 1 / (1 + math.exp(0.1 * (8.0 - 10.0)))
-    assert fitness_at_birth == q_plus * q_minus
-
-def test_animal_fiteness_2():
-    herbivore = Herbivore(10, 30)
-    herbivore.gain_fitness()
-    assert round(herbivore.fitness, 2) == 0.88
+    q_plus = 1 / (1 + math.exp(herbivore.animal_params['phi_age'] * (1000 - herbivore.animal_params['a_half'])))
+    q_minus = 1 / (1 + math.exp(herbivore.animal_params['phi_weight'] * (8.0 - herbivore.animal_params['w_half'])))
+    assert herbivore.fitness == q_minus * q_plus
 
 
-def test_gain_fitness():
-    pass
+def test_gain_fitness_FAILS_but_is_this_one_necessary():
+    """Test that present fitness is less than after eating"""
+    amount_of_fodder_eaten = 10
+    herbivore = Herbivore(3, 40)
+    present_fitness_herbivore = herbivore.fitness
+    herbivore.gain_weight(amount_of_fodder_eaten)
+    assert present_fitness_herbivore < herbivore.weight
 
 
 def test_migrate():
     pass
 
 
-def test_give_birth_when_animal_wegight_too_little():
-    pass
+def test_calc_birth_weight():
+    """Chek if value error is raised when weight value i negative"""
+    herbivore = Herbivore(2, -2)
+    herbivore_birth_weight = herbivore.weight
+    assert herbivore_birth_weight == -2
+
+
+def test_give_birth_when_animal_weight_too_little():
+    """Test that animals who weights too little do not give birth.
+    Deterministic like the one in test_bacteria?"""
+    animal = Herbivore(10, 8.0)
+    for _ in range(100):
+        assert not animal.give_birth(10)
 
 
 def test_give_birth_with_one_animal():
     """
     Testing if the give_baby function returns None if the number animal is 1 or less.
     """
-    herbivore = Herbivore(2, 10)
+    animal = Herbivore(10, 8.0)
     number_of_animals = 1
-    birth_herbivore = herbivore.give_birth(number_of_animals)
-    assert birth_herbivore is None
-
-
-def test_give_birth_probability_says_no():
+    birth_herbivore = animal.give_birth(number_of_animals)
     assert birth_herbivore is None
 
 
 def test_give_birth():
-    pass
+    animal = Herbivore(10, 8.0)
+    for _ in range(100):
+
 
 
 def test_death_something():

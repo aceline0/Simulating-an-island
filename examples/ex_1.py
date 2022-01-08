@@ -11,4 +11,5 @@ cell.set_population(ini_herbs)
 print(cell.get_num_animals())
 
 
-
+herb = Herbivore(2, -10)
+print(herb.weight)

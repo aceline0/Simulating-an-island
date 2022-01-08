@@ -7,7 +7,7 @@ class Lowland:
     """
 
     landscape_params = {"f_max": 800}
-
+# should location be in the constructure?
     def __init__(self, fodder, herbivores):
         """
                Parameters
@@ -56,7 +56,13 @@ class Lowland:
         self.herbivores.extend(newborn_herbivores)
 
     def migration(self):
-        pass
+        """Add migrating animals to list"""
+        migrating_herbivores = []
+
+        for herbivore in self.herbivores:
+            if herbivore.migrate() is True:
+                migrating_herbivores.append(herbivore)
+
 
     def aging(self):
         """Age all herbivores in dish by one cycle."""
