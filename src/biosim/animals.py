@@ -6,7 +6,6 @@ Parameters are identical for animal of the same species.
 import random
 import math
 
-
 class Herbivore:
     """
     Implements a herbivore indivdual.

@@ -9,3 +9,6 @@ ini_herbs = [{'species': 'Herbivore',
                       for _ in range(50)]
 cell.set_population(ini_herbs)
 print(cell.get_num_animals())
+
+
+
