@@ -30,16 +30,19 @@ class Herbivore:
                      }
 
     def __init__(self, age=0, weight=None, fitness=None):
+        self.age = age
+        self.weight = weight
+
         if age <= 0:
             raise ValueError('Age must be positive')
-        else:
-            self.age = age
+        #else:
+        #    self.age = age
 
         if weight <= 0:
             raise ValueError('Weight must be positive')
-        else:
-            # self.weight = weight
-            self.weight = self.calc_birth_weight()
+        #else:
+        #    self.weight = weight
+        #self.weight = self.calc_birth_weight()
 
         self.fitness = fitness
         # self.fitness = self.gain_weight()
