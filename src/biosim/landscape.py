@@ -5,7 +5,7 @@ class Landscape:
     Parent class for all the landscape types; lowland, highland, desert and water.
     """
     landscape_type = None
-    landscape_params = {}
+    landscape_parameters = {}
 
     @classmethod
     def set_parameters_l(cls, new_parameters_l):
@@ -14,10 +14,10 @@ class Landscape:
         Updates the parameters.
         """
         for key in new_parameters_l:
-            if key not in cls.landscape_params:
+            if key not in cls.landscape_parameters:
                 raise KeyError('Invalid parameter name')
             else:
-                cls.landscape_params[key] = new_parameters_l[key]
+                cls.landscape_parameters[key] = new_parameters_l[key]
 
 
     def __init__(self):
@@ -88,6 +88,7 @@ class Landscape:
         -
         New herbivores are appended to the list.
         """
+
         newborn_herbivores = []
         newborn_carnivores = []
 
@@ -157,13 +158,18 @@ class Lowland(Landscape):
     Subclass of Landscape.
     Provides large amounts of fodder.
     """
+    landscape_parameters = {'f_max': 800}
+
     landscape_type = 'L'
+
 
 class Highland(Landscape):
     """
     Subclass of Landscape.
     Provides a limited amount of fodder.
     """
+    landscape_parameters = {'f_max': 300}
+
     landscape_type = 'H'
 
 
@@ -172,8 +178,9 @@ class Desert(Landscape):
     Subclass of Landscape.
     Does not provide fodder, but carnivores still hunt here
     """
-    landscape_type = 'D'
+    landscape_parameters = {'f_max': 0}
 
+    landscape_type = 'D'
 
 
 class Water(Landscape):
@@ -181,8 +188,9 @@ class Water(Landscape):
     Subclass of Landscape.
     Impassible for both species.
     """
-    landscape_type = 'W'
+    landscape_parameters = {'f_max': 0}
 
+    landscape_type = 'W'
 
 
 
