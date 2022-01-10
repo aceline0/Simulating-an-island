@@ -32,7 +32,7 @@ class Animal:
         """
 
         for key in new_parameters_a:
-            if key not in cls.animal_parameters:
+            if key not in cls.animal_parameters: # What?
                 raise KeyError('Invalid parameter name: ' + key)
 
 
@@ -71,40 +71,39 @@ class Animal:
 
     def age_animal(self):
         """Herbivore ages by one year."""
+
         self.age += 1
 
     def gain_weight(self, amount_of_fodder_eaten): # Where does this amount of fodder go?
         """Eating makes the weight increase by beta*amount of fodder"""
-        self.weight += self.animal_params['beta'] * amount_of_fodder_eaten # Method to substract the F form f_max
+
+        self.weight += self.animal_parameters['beta'] * amount_of_fodder_eaten # Method to substract the F form f_max
 
 
     def lose_weight(self):
         """Every year, the weight of an animal decreases by eta*weight"""
-        self.weight -= self.animal_params['eta'] * self.weight
+        self.weight -= self.animal_parameters['eta'] * self.weight
 
 
     def gain_fitness(self):
         """Fitness is calculated based on age and weight using formula from task description."""
 
-        a_half = self.animal_params["a_half"]
-        phi_age = self.animal_params["phi_age"]
-        w_half = self.animal_params["w_half"]
-        phi_weight = self.animal_params["phi_weight"]
+        a_half = self.animal_parameterss["a_half"]
+        phi_age = self.animal_parameterss["phi_age"]
+        w_half = self.animal_parameterss["w_half"]
+        phi_weight = self.animal_parameterss["phi_weight"]
 
         q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half)))
         q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half)))
 
-        if self.weight <= 0:
-            self.fitness = 0
-        else:
-            self.fitness = q_plus * q_minus
+        self.fitness = q_plus * q_minus
 
         return self.fitness
 
 
     def migrate(self):
-        calc_prob = self.animal_params['mu'] * self.fitness
-        return random.random() < calc_prob
+        probability_of_migrating = self.animal_parameterss['mu'] * self.fitness
+        return random.random() < probability_of_migrating
 
 
     def calc_birth_weight(self):
@@ -113,14 +112,14 @@ class Animal:
         return weight
 
 
-    def give_birth(self, number_of_animals):
+    def give_birth(self, number_of_animals_in_cell):
         """Decide whether animal gives birth. Returns True if new animal is born"""
 
-        if self.weight < (self.animal_params['zeta'] * (self.animal_params['w_birth']
-                                                        + self.animal_params['sigma_birth'])):
+        if self.weight < (self.animal_parameterss['zeta'] * (self.animal_parameterss['w_birth']
+                                                        + self.animal_parameterss['sigma_birth'])):
             return None
 
-        prob_birth = min(1, self.animal_params['gamma'] * self.fitness * (number_of_animals - 1))
+        prob_birth = min(1, self.animal_parameterss['gamma'] * self.fitness * (number_of_animals_in_cell - 1))
 
         if not 0 <= prob_birth <= 1:
             raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
@@ -150,7 +149,7 @@ class Herbivore:
     Implements a herbivore indivdual.
     """
 
-    animal_params = {'w_birth': 8.0,
+    animal_parameters = {'w_birth': 8.0,
                       'sigma_birth': 1.5,
                       'beta': 0.9,
                       'eta': 0.05,
