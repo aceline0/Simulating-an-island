@@ -29,7 +29,7 @@ class Landscape:
                herbivores : int
                    Number of herbivores in the cell
                """
-        self.fodder = self.landscape_params['f_max']
+        self.fodder = self.landscape_parameters['f_max']
         self.herbivores = []
         self.carnivores = []
 
@@ -37,12 +37,13 @@ class Landscape:
         """
         Sets a population for given population with the two species. Adds carnivore to carnivore
         population and herbivore to herbivore population.
+        :return: population in given cell (location)
         """
 
         for herbivore in pop_in_cell:
             self.herbivores.append(Herbivore(age=herbivore['age'], weight=herbivore['weight']))
-        for carnivore in pop_in_cell:
-            self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
+        # for carnivore in pop_in_cell:
+        #     self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
 
 
     def get_num_herbivores(self):
@@ -62,14 +63,16 @@ class Landscape:
     def herbivore_feeding(self):
         """
         When herbivore eats, it gains weight and the amount of fodder shrinks.
+        :return: amount of food left in cell
         """
-        fodder = self.landscape_params['f_max']
+        fodder = self.landscape_parameters['f_max']
 
         herbivores_sorted_after_fitness = self.herbivores.sorted(key = herbivores.fitness(), reveres = True)
         for herb in herbivores_sorted_after_fitness:
             self.fodder -= herb.eat(self.fodder)
             if self.fodder <= 0:
                 break
+        return fodder
 
 
     def carnivore_feeding(self):
@@ -108,17 +111,20 @@ class Landscape:
     def migration(self):
         """
         Add migrating animals to list.
+        :return list with migrating herbivores
         """
-        migrating_herbivores = []
-
-        for herbivore in self.herbivores:
-            if herbivore.migrate() is True:
-                migrating_herbivores.append(herbivore)
+        # migrating_herbivores = []
+        #
+        # for herbivore in self.herbivores:
+        #     if herbivore.migrate() is True:
+        #         migrating_herbivores.append(herbivore)
+        pass
 
 
     def aging(self):
         """
-        Age all animals in cell(??) by one cycle/year.
+        Age all animals age by one cycle/year.
+        :return animal with its new age???????????????
         """
         for herb in self.herbivores:
             herb.ages()
@@ -130,6 +136,7 @@ class Landscape:
     def weight_loss(self):
         """
         Every year, the weight of an animal decreases.
+        :return animal with its new weight????????????????????
         """
         for herb in self.herbivores:
             herb.lose_weight()
@@ -141,6 +148,7 @@ class Landscape:
     def death(self):
         """
         Remove dying animals.
+        :return list with dead animals
         """
         for herbi in self.herbivores[:]:
             if herbi.dies():
