@@ -1,24 +1,30 @@
 """
-Tests for the Lowland class.
+Tests for the Landscape class.
 """
 __author__ = ''
 __email__ = ''
 
 import pytest
 import pytest_mock
-from biosim.landscape import Lowland
-from biosim.animals import Herbivore
+from biosim.landscape import Landscape
+from biosim.animals import Animal
 
+SEED = 12345678
 ALPHA = 0.001
 
 
-def test_get_num_animals():  # Passed
-    lowland = Lowland(800, 10)
-    assert lowland.get_num_animals() == 10
+@pytest.fixture
+def set_parameters_l(request):
+    Landscape.set_parameters_l(request.param)
+    yield
+    Landscape.set_parameters_l(Landscape.landscape_params)
 
 
 def test_set_population():  # Passed
-    lowland = Lowland(800, 10)
+    """
+    Test that population is larger after adding animals.
+    """
+    lowland = Landscape(800, 10)
     population_before_population_add = lowland.get_num_animals()
     population = [{'age': 8, 'weight': 31.0},
                   {'age': 4, 'weight': 29.0},
@@ -28,9 +34,20 @@ def test_set_population():  # Passed
     assert population_after_population_add > population_before_population_add
 
 
+def test_get_num_herbivores():
+    landscape_params = {'f_max': 800}
+    landscape = Landscape(landscape_params)
+    assert landscape.get_num_herbivores() == 10
+
+
+def test_get_num_carnivores():
+    lowland = Landscape(800, 10)
+    assert lowland.get_num_carnivores() == 10
+
+
 def test_feed_herbivores():  # Passed
 
-    lowland = Lowland(800, 0)
+    lowland = Landscape(800, 0)
 
     population = [{'age': 8, 'weight': 31.0},
                   {'age': 4, 'weight': 29.0},
@@ -41,8 +58,8 @@ def test_feed_herbivores():  # Passed
     weight_after = lowland.herbivores[0].weight
 
     assert weight_after == 40.0
-#
-#
+
+
 # def test_herbivores_giving_birth(mocker):
 #
 #     mocker.patch('random.random', return_value=0)
@@ -65,7 +82,7 @@ def test_feed_herbivores():  # Passed
 def test_aging():  # Passed
     """Age all herbivores in dish by one cycle."""
 
-    lowland = Lowland(800, 0)
+    lowland = Landscape(800, 0)
 
     population = [{'age': 8, 'weight': 31.0},
                   {'age': 4, 'weight': 29.0},
@@ -78,7 +95,7 @@ def test_aging():  # Passed
 
 
 def test_weight_loss():
-    lowland = Lowland(800, 0)
+    lowland = Landscape(800, 0)
 
     population = [{'age': 8, 'weight': 31.0},
                   {'age': 4, 'weight': 29.0},
@@ -96,7 +113,7 @@ def test_weight_loss():
 def test_death(mocker):
     mocker.patch('random.random', return_value=0)
 
-    lowland = Lowland(800, 0)
+    lowland = Landscape(800, 0)
 
     population = [{'age': 8, 'weight': 31.0},
                   {'age': 4, 'weight': 29.0},
