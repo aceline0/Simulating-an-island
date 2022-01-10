@@ -32,16 +32,27 @@ class Animal:
         """
 
         for key in new_parameters_a:
-            if key not in cls.animal_parameters: # What?
+            if key not in cls.animal_parameters:
                 raise KeyError('Invalid parameter name: ' + key)
 
 
         for key in cls.animal_parameters:
             if key in new_parameters_a:
-                if not new_parameters_a['DeltaPhiMax']:
-                    if new_parameters_a[key] >= 0:
-                        raise ValueError('Parameter must be zero or positive.')
-                    cls.animal_parameters = new_parameters_a[key]
+                if new_parameters_a[key] < 0:
+                    raise ValueError('Parameter must be non-negative.')
+                elif new_parameters_a['DeltaPhiMax'] <= 0:
+                    raise ValueError('DeltaPhiMax must be strictly positive.')
+                elif new_parameters_a['eta'] >= 1:
+                    raise ValueError('eta must be 1 or smaller than one.')
+        cls.animal_parameters.update(new_parameters_a)
+
+        for key in cls.animal_parameters:
+            if key in new_parameters_a:
+                if new_parameters_a['DeltaPhiMax'] <= 0:
+                    raise ValueError('DeltaPhiMax must be strictly positive')
+        cls.animal_parameters.update(new_parameters_a)
+
+
 
 
         if 'DeltaPhiMax' in new_parameters_a:
@@ -55,7 +66,7 @@ class Animal:
         self.weight = weight
         self.fitness = fitness
 
-        if self.age <= 0:
+        if self.age < 0:
             raise ValueError('Age must be positive')
 
         if self.weight is None:
@@ -88,10 +99,10 @@ class Animal:
     def gain_fitness(self):
         """Fitness is calculated based on age and weight using formula from task description."""
 
-        a_half = self.animal_parameterss["a_half"]
-        phi_age = self.animal_parameterss["phi_age"]
-        w_half = self.animal_parameterss["w_half"]
-        phi_weight = self.animal_parameterss["phi_weight"]
+        a_half = self.animal_parameters["a_half"]
+        phi_age = self.animal_parameters["phi_age"]
+        w_half = self.animal_parameters["w_half"]
+        phi_weight = self.animal_parameters["phi_weight"]
 
         q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half)))
         q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half)))
@@ -102,24 +113,24 @@ class Animal:
 
 
     def migrate(self):
-        probability_of_migrating = self.animal_parameterss['mu'] * self.fitness
+        probability_of_migrating = self.animal_parameters['mu'] * self.fitness
         return random.random() < probability_of_migrating
 
 
     def calc_birth_weight(self):
         """Calculating birth weight Gaussian distribution"""
-        weight = random.gauss(self.animal_params['w_birth'], self.animal_params['sigma_birth'])
+        weight = random.gauss(self.animal_parameters['w_birth'], self.animal_parameters['sigma_birth'])
         return weight
 
 
     def give_birth(self, number_of_animals_in_cell):
         """Decide whether animal gives birth. Returns True if new animal is born"""
 
-        if self.weight < (self.animal_parameterss['zeta'] * (self.animal_parameterss['w_birth']
-                                                        + self.animal_parameterss['sigma_birth'])):
+        if self.weight < (self.animal_parameters['zeta'] * (self.animal_parameters['w_birth']
+                                                        + self.animal_parameters['sigma_birth'])):
             return None
 
-        prob_birth = min(1, self.animal_parameterss['gamma'] * self.fitness * (number_of_animals_in_cell - 1))
+        prob_birth = min(1, self.animal_parameters['gamma'] * self.fitness * (number_of_animals_in_cell - 1))
 
         if not 0 <= prob_birth <= 1:
             raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
@@ -127,7 +138,7 @@ class Animal:
         if random.random() < prob_birth:
             newborn = self.calc_birth_weight()
             if self.weight - newborn > 0:
-                self.weight -= self.animal_params['xi']*newborn
+                self.weight -= self.animal_parameters['xi']*newborn
                 newborn_baby = Herbivore.__init__(age=0, weight=newborn, fitness=None)
                 return newborn_baby
 
@@ -144,7 +155,7 @@ class Animal:
             return random.random() < self.animal_params['omega'] * (1 - self.fitness)
 
 
-class Herbivore:
+class Herbivore(Animal):
     """
     Implements a herbivore indivdual.
     """
@@ -166,22 +177,30 @@ class Herbivore:
                      'DeltaPhiMax': None,
                      }
 
+    def __init__(self, age=0, weight=None, fitness=None):
+
+        super().__init__(age, weight, fitness)
+
 
 class Carnivore:
 
     carnivore_parameters = {"w_birth": 6.0,
-        "sigma_birth": 1.0,
-        "beta": 0.75,
-        "eta": 0.125,
-        "a_half": 40.0,
-        "phi_age": 0.3,
-        "w_half": 4.0,
-        "phi_weight": 0.4,
-        "mu": 0.4,
-        "gamma": 0.8,
-        "zeta": 3.5,
-        "xi": 1.1,
-        "omega": 0.8,
-        "F": 50.0,
-        "DeltaPhiMax": 10.0}
+                            "sigma_birth": 1.0,
+                            "beta": 0.75,
+                            "eta": 0.125,
+                            "a_half": 40.0,
+                            "phi_age": 0.3,
+                            "w_half": 4.0,
+                            "phi_weight": 0.4,
+                            "mu": 0.4,
+                            "gamma": 0.8,
+                            "zeta": 3.5,
+                            "xi": 1.1,
+                            "omega": 0.8,
+                            "F": 50.0,
+                            "DeltaPhiMax": 10.0}
+
+    def __init__(self, age=0, weight=None, fitness=None):
+
+        super().__init__(age, weight, fitness)
 
