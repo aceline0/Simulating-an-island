@@ -6,6 +6,48 @@ Parameters are identical for animal of the same species.
 import random
 import math
 
+class Animal:
+    """
+    Implements an animal.
+    """
+
+    animal_parameters = {}
+
+    @classmethod
+    def set_parameters_a(cls, new_parameters_a):
+        """
+        Set class parameters.
+
+        Parameters
+        ----------
+        new_parameters_a : dict
+            Legal keys: 'w_birth', 'sigma_birth', 'beta', 'eta',
+                           'a_half', 'phi_age', 'w_half', 'phi_weight',
+                           'mu', 'gamma', 'zeta', 'xi', 'omega', 'F', 'DeltaPhiMax'
+
+        Raises
+        ------
+        ValueError, KeyError
+        """
+
+        for key in new_parameters_a:
+            if key not in cls.animal_parameters:
+                raise KeyError('Invalid parameter name: ' + key)
+
+
+        for param in cls.animal_parameters:
+            if param in new_parameters_a
+                if not new_parameters_a['DeltaPhiMax']:
+                    if new_parameters_a[param] >= 0:
+                        raise ValueError('Parameter must be zero or positive.')
+                    cls.animal_parameters = new_parameters_a[param]
+
+
+        if 'DeltaPhiMax' in new_parameters_a:
+            if not 0 <= new_parameters_a['DeltaPhiMax'] <= 1:
+                raise ValueError('DeltaPhiMax must be in [0, 1].')
+            cls.DeltaPhiMax = new_parameters_a['DeltaPhiMax']
+
 
 class Herbivore:
     """
