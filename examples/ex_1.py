@@ -20,7 +20,7 @@ print(landscape.herbivores)
 print(landscape.get_num_herbivores())
 
 
-
+#
 # herb = Herbivore(2, 10)
 # herb.gain_fitness()
 # print(herb.fitness)
