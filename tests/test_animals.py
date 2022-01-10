@@ -18,30 +18,18 @@ ALPHA = 0.01
 
 
 @pytest.fixture
-def set_parameters_a(request):
+
+def test_parameter_set(): # Passed
     """
-    Fixture setting class parameters on Bacteria.
-
-    The fixture sets Bacteria parameters when called for setup,
-    and resets them when called for teardown. This ensures that modified
-    parameters are always reset before leaving a test.
-
-    This fixture should be called via parametrize with indirect=True.
-
-    Based on https://stackoverflow.com/a/33879151
-
-    Parameters
-    ----------
-    request
-        Request object automatically provided by pytest.
-        request.param is the parameter dictionary to be passed to
-        Bacteria.set_params()
+    Testing the parameter_set function are able to update parameters
     """
-    Animal.set_parameters_a(request.param)
-    yield
-    Animal.set_parameters_a(Animal.animal_parameters)
 
-def test_animal_create():
+    new_parameters_a = {"a_half": 100, "F": 2}
+    present_parameters_a = Herbivore.animal_parameters
+    new_parameters_a = Herbivore.set_parameters_a(new_parameters_a)
+    assert present_parameters_a is not new_parameters_a
+
+def test_animal_create(): # Passed
     """
     Test that a new bacterium has age 0.
     """
@@ -52,7 +40,8 @@ def test_animal_create():
 
 def test_animal_age():
     """Test that a new animal has age 0"""
-    animal_herb = Animal()
+    herbivore = Herbivore(0, weight=None, fitness=None)
+    carnivore = Herbivore(0, weight=None, fitness=None)
     assert animal_herb.age == 0
 
 
