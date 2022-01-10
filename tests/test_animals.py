@@ -10,11 +10,43 @@ import math
 import pytest
 import scipy.stats as stats
 
-from biosim.animals import Herbivore
+from biosim.animals import Animal
 
 # Overall parameters for probabilistic tests
 SEED = 12345678  # random seed for tests
 ALPHA = 0.01
+
+
+@pytest.fixture
+def set_parameters_a(request):
+    """
+    Fixture setting class parameters on Bacteria.
+
+    The fixture sets Bacteria parameters when called for setup,
+    and resets them when called for teardown. This ensures that modified
+    parameters are always reset before leaving a test.
+
+    This fixture should be called via parametrize with indirect=True.
+
+    Based on https://stackoverflow.com/a/33879151
+
+    Parameters
+    ----------
+    request
+        Request object automatically provided by pytest.
+        request.param is the parameter dictionary to be passed to
+        Bacteria.set_params()
+    """
+    Animal.set_parameters_a(request.param)
+    yield
+    Animal.set_parameters_a(Animal.animal_parameters)
+
+def test_animal_create():
+    """
+    Test that a new bacterium has age 0.
+    """
+    a = Animal()
+    assert a.age == 0
 
 
 def test_animal_age():
@@ -116,6 +148,5 @@ def test_give_birth():
 
 
 
-def test_death_something():
-    pass
+
 
