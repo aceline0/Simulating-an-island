@@ -5,7 +5,7 @@ class Landscape:
     Parent class for all the landscape types; lowland, highland, desert and water.
     """
     landscape_type = None
-    landscape_params = {'f_max': 800}
+    landscape_params = {}
 
     @classmethod
     def set_parameters_l(cls, new_parameters_l):
@@ -19,7 +19,8 @@ class Landscape:
             else:
                 cls.landscape_params[key] = new_parameters_l[key]
 
-    def __init__(self, fodder, herbivores):
+
+    def __init__(self):
         """
                Parameters
                ----------
@@ -28,26 +29,34 @@ class Landscape:
                herbivores : int
                    Number of herbivores in the cell
                """
-        self.fodder = fodder
-        self.herbivores = []  #[Herbivore() for _ in range(herbivores)]
+        self.fodder = self.landscape_params['f_max']
+        self.herbivores = []
         self.carnivores = []
 
-    def set_population(self, pop_in_cell): # Passed
+    def set_population(self, pop_in_cell):
         """
         Sets a population for given population with the two species. Adds carnivore to carnivore
         population and herbivore to herbivore population.
         """
+
         for herbivore in pop_in_cell:
             self.herbivores.append(Herbivore(age=herbivore['age'], weight=herbivore['weight']))
         for carnivore in pop_in_cell:
             self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
 
 
-    def get_num_animals(self): # Passed
+    def get_num_herbivores(self):
         """
-        Return number of herbivores in one cell.
+        :return: number of herbivores in one cell.
         """
-        return len(self.herbivores + self.carnivores)
+        return len(self.herbivores)
+
+
+    def get_num_carnivores(self):
+        """
+        Return number of carnivores in one cell.
+        """
+        return len(self.carnivores)
 
 
     def herbivore_feeding(self):
@@ -56,18 +65,21 @@ class Landscape:
         """
         fodder = self.landscape_params['f_max']
 
-        for herb in self.herbivores:
-            herb.gain_weight(Herbivore.animal_params['F'])
-            fodder -= Herbivore.animal_params['F']
+        herbivores_sorted_after_fitness = self.herbivores.sorted(key = herbivores.fitness(), reveres = True)
+        for herb in herbivores_sorted_after_fitness:
+            self.fodder -= herb.eat(self.fodder)
+            if self.fodder <= 0:
+                break
 
 
     def carnivore_feeding(self):
         """When a carnivore eats, ...
         """
-        if carn_eats == True:
-            for carn in list_with_carn_that_eats:
-                carn.gain_weight()
-                carn.fitness()
+        # if carn_eats == True:
+        #     for carn in list_with_carn_that_eats:
+        #         carn.gain_weight()
+        #         carn.fitness()
+        pass
 
 
     def giving_birth(self):
@@ -76,17 +88,18 @@ class Landscape:
         -
         New herbivores are appended to the list.
         """
-
         newborn_herbivores = []
         newborn_carnivores = []
 
+        n_herb = self.get_num_herbivores()
         for herb in self.herbivores:
-            herb.give_birth(Landscape.get_num_animals())
+            herb.give_birth(n_herb)
             newborn_herbivores.append(herb)
         self.herbivores.extend(newborn_herbivores)
 
+        n_carn = self.get_num_carnivores()
         for carn in self.carnivores:
-            carn.give_birth(Landscape.get_num_animals())
+            carn.give_birth(n_carn)
             newborn_carnivores.append((carn))
         self.carnivores.extend(newborn_carnivores)
 
@@ -146,7 +159,6 @@ class Lowland(Landscape):
     """
     landscape_type = 'L'
 
-
 class Highland(Landscape):
     """
     Subclass of Landscape.
@@ -163,12 +175,14 @@ class Desert(Landscape):
     landscape_type = 'D'
 
 
+
 class Water(Landscape):
     """
     Subclass of Landscape.
     Impassible for both species.
     """
     landscape_type = 'W'
+
 
 
 
