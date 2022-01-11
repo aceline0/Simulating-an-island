@@ -37,14 +37,16 @@ class Animal:
 
         for key in cls.animal_parameters:
             if key in new_parameters_a:
-                if new_parameters_a[key] < 0:
+                if new_parameters_a[key] < 0: #problem
                     raise ValueError('Parameter must be non-negative.')
-                #if new_parameters_a['DeltaPhiMax'] <= 0:
-                #    raise ValueError('DeltaPhiMax must be strictly positive.')
-                #if new_parameters_a['eta'] >= 1:
-                #    raise ValueError('eta must be 1 or smaller than one.')
-                else:
-                    cls.animal_parameters.update(new_parameters_a)
+
+        if new_parameters_a["DeltaPhiMax"] <= 0:
+            raise ValueError('DeltaPhiMax must be strictly positive.')
+
+        if new_parameters_a["eta"] <= 1:
+            raise ValueError('eta must be 1 or smaller than one.')
+        else:
+            cls.animal_parameters.update(new_parameters_a)
 
 
     def __init__(self, age=0, weight=None, fitness=None):
@@ -74,9 +76,9 @@ class Animal:
 
     def eat(self, fodder):
         """Eating makes the weight increase by beta*amount of fodder"""
-        amount_of_fodder_eaten = min(fodder, self.animal_parameters["F"])
-        self.weight += self.animal_parameters["beta"] * amount_of_fodder_eaten
-        return amount_of_fodder_eaten
+        amount_of_food_eaten = min(fodder, self.animal_parameters["F"])
+        self.weight += self.animal_parameters["beta"] * amount_of_food_eaten
+        return amount_of_food_eaten
 
 
     def lose_weight(self):
