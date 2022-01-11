@@ -87,29 +87,27 @@ class Landscape:
         self.herbivores = sorted(self.herbivores, key=lambda x: x.fitness)
         self.carnivores = random.shuffle(self.carnivores)
 
-        carnivore_appetite = Carnivore.animal_parameters["F"]
+        max_carn_appetite = Carnivore.animal_parameters["F"]
+        appetite = 0
         killed_herbivores = []
+
 
         for carnivore in self.carnivores:
             for herbivore in self.herbivores:
-                if carnivore_appetite <= carnivore.animal_parameters["F"] and random.random() < p_kill:
-                    if appetite + herb.weight > carn.default_parameters["F"]:
-
-                        weight_remaining = carnivore.animal_parameters["F"] - carnivore_appetite
-
-                    carnivore.carnivore_eat(herbivore.weight)
-
-                    killed_herbivores.append(herbivore)
-                    self.herbivores
-                elif 0 < self.herbivores < herbivore.animal_parameters["F"]:
-                    herbivore.herbivore_eat()
+                if appetite <= max_carn_appetite and carnivore.calc_prob_to_kill(herbivore) is True:
+                    if appetite + herbivore.weight > max_carn_appetite:
+                        weight_remaining_herbivore = max_carn_appetite - appetite
+                        appetite += weight_remaining_herbivore
+                        carnivore.carnivore_eat(weight_remaining_herbivore)
+                        killed_herbivores.append(herb)
+                    else:
+                        carn.weight += carn.default_parameters['beta'] * herb.weight
+            self.herbivores = [herbi for herbi in herbivores if not killed_herbivores]
 
 
-            if available_fodder >= herbivore.animal_parameters["F"]:
-                herbivore.herbivore_eat(available_fodder)
-                fodder -= herbivore.animal_parameters["F"]
 
-        pass
+
+
 
 
     def giving_birth(self):

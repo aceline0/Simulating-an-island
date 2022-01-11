@@ -81,7 +81,7 @@ class Animal:
         return self.weight
 
 
-    def calculate_probability_to_kill(self, herbivore):
+    def calc_prob_to_kill(self, herbivore):
 
         if self.fitness <= herbivore.fitness:
             probability_to_kill = 0
@@ -94,6 +94,7 @@ class Animal:
 
     def carnivore_eat(self, weight_killed_herbivore):
         self.weight += self.animal_parameters["beta"] * weight_killed_herbivore
+        self.calculate_fitness()
         return self.weight
 
 
