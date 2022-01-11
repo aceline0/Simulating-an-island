@@ -1,4 +1,4 @@
-from biosim.animals import Herbivore
+from biosim.animals import Herbivore, Carnivore
 
 class Landscape:
     """
@@ -45,6 +45,8 @@ class Landscape:
         # for carnivore in pop_in_cell:
         #     self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
 
+# is this method correct? the test passes but dont know if its correct
+
 
     def get_num_herbivores(self):
         """
@@ -67,24 +69,24 @@ class Landscape:
         """
         fodder = self.landscape_parameters['f_max']
 
-        # herbivores_sorted_after_fitness = self.herbivores.sort(key=self.fitness(), reveres=True)
-        # herbivores_sorted_after_fitness = sorted(self.herbivores, key=lambda self: self.key_func(), reverse=True)
-        herbivores_sorted_after_fitness = sorted(self.herbivores, key=lambda x: x.fitness)
+        self.herbivores = sorted(self.herbivores, key=lambda x: x.fitness)
 
-        for herb in herbivores_sorted_after_fitness:
-            self.fodder -= herb.eat(self.fodder)
-            if self.fodder <= 0:
+        # while fodder >= 0:
+        for herb in self.herbivores:
+            if fodder <= 0:
                 break
+            eaten = herb.eat(self.fodder)
+            fodder -= eaten
         return fodder
+
 
 
     def carnivore_feeding(self):
         """When a carnivore eats, ...
         """
-        # if carn_eats == True:
-        #     for carn in list_with_carn_that_eats:
-        #         carn.gain_weight()
-        #         carn.fitness()
+    #     for carn in list_with_carn_that_eats:
+    #         carn.gain_weight()
+    #         carn.fitness()
         pass
 
 
@@ -107,7 +109,7 @@ class Landscape:
         n_carn = self.get_num_carnivores()
         for carn in self.carnivores:
             carn.give_birth(n_carn)
-            newborn_carnivores.append((carn))
+            newborn_carnivores.append(carn)
         self.carnivores.extend(newborn_carnivores)
 
 
@@ -169,7 +171,7 @@ class Lowland(Landscape):
     Subclass of Landscape.
     Provides large amounts of fodder.
     """
-    landscape_parameters = {'f_max': 800}
+    landscape_parameters = {'f_max': 20}
 
     landscape_type = 'L'
 

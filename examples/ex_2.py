@@ -8,7 +8,9 @@ herbs = [herb1, herb2, herb3]
 
 for herb in herbs:
     fitness = herb.calculate_fitness()
-    print(fitness)
+    # print(fitness)
+
+
 
 
 cell = Lowland()
@@ -18,12 +20,14 @@ population = [{'age': 1, 'weight': 10.0},
 
 cell.set_population(population)
 
-number_of_h = cell.get_num_herbivores()
-print(number_of_h)
 
 cell.herbivore_feeding()
-print(cell.herbivore_feeding().herbivores_sorted_after_fitness)
+# print(cell.herbivore_feeding().herbivores_sorted_after_fitness)
 print(cell.herbivore_feeding())
+
+print(population[0].values())
+print(population[1].values())
+print(population[2].values())
 
 
 
@@ -69,3 +73,7 @@ print(cell.herbivore_feeding())
 # do you leave that loop soon enought when carn has eaten what it wants
 
 # challenge with dictianary in list for animals
+
+
+# overheard from sanjay:
+# (1, 1) is (0, 0) in python

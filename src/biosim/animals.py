@@ -80,7 +80,7 @@ class Animal:
         return amount_of_food_eaten
 
     def herbivore_gain_weight_after_eating(self):
-        self.weight += self.animal_parameters["beta"] * amount_of_food_eaten
+        self.weight += self.animal_parameters["beta"] * Animal.herbivore_eat()
         return self.weight
 
 

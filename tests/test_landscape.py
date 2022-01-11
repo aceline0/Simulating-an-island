@@ -21,7 +21,7 @@ def set_parameters_l(request):
     Landscape.set_parameters_l(Landscape.landscape_parameters)
 
 
-def test_set_population():
+def test_set_population(): # passed
     """
     Test that population is larger after adding animals.
     """
@@ -52,7 +52,7 @@ def test_get_num_carnivores(): # passed
     assert landscape.get_num_carnivores() == 0
 
 
-def test_herbivore_feeding():
+def test_herbivore_feeding(): # passed with help from sanjay
     """
     Test that amount of food in cell is less after herbivore has eaten
     :return:
@@ -64,16 +64,25 @@ def test_herbivore_feeding():
                   {'age': 7, 'weight': 24.0}]
 
     cell.set_population(population)
-    cell.herbivore_feeding()
-    fodder_after = cell.herbivores[0].weight
+    #cell.herbivore_feeding()
+    fodder_after = cell.herbivore_feeding()
 
     assert fodder_after < cell.landscape_parameters['f_max']
 
 
 def test_carnivore_feeding():
+    """Test that number of herbivores decreases after carnivore has eaten"""
     # new_number_of_herbivores = []
-    # assert Lowland.get_num_herbivores() < new_number_of_herbivores
+    # assert Landscape.get_num_herbivores() < new_number_of_herbivores
     pass
+
+
+def test_giving_birth(mocker):
+    mocker.patch('random.random', return_value=0)
+    cell = Lowland()
+    # herb = Herbivore(cell)
+    cell.giving_birth()
+    assert False
 
 
 # def test_giving_birth(mocker):
