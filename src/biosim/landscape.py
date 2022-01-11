@@ -70,14 +70,14 @@ class Landscape:
         :return: amount of food left in cell
         """
         available_fodder = self.landscape_parameters['f_max']
-
+        herbivore_apetite = herbivore.animal_parameters["F"]
         herbivores_sorted = sorted(self.herbivores, key=lambda x: x.fitness)
 
         for herbivore in herbivores_sorted:
-            if available_fodder >= herbivore.animal_parameters["F"]:
+            if available_fodder >= herbivore_apetite:
                 herbivore.herbivore_eat(available_fodder)
-                fodder -= herbivore.animal_parameters["F"]
-            elif 0 < available_fodder < herbivore.animal_parameters["F"]:
+                available_fodder -= herbivore_apetite
+            elif 0 < available_fodder < herbivore_apetite:
                 herbivore.herbivore_eat()
 
 
@@ -85,21 +85,30 @@ class Landscape:
         """When a carnivore eats, ...
         """
         self.herbivores = sorted(self.herbivores, key=lambda x: x.fitness)
-        self.carnivores = sorted(self.carnivores, key=lambda x: x.fitness, reverse=True)
+        self.carnivores = random.shuffle(self.carnivores)
+
+        carnivore_appetite = Carnivore.animal_parameters["F"]
+        killed_herbivores = []
 
         for carnivore in self.carnivores:
-            if random.Random < Carnivore.calculate_probability_to_kill()
-                if
+            for herbivore in self.herbivores:
+                if carnivore_appetite <= carnivore.animal_parameters["F"] and random.random() < p_kill:
+                    if appetite + herb.weight > carn.default_parameters["F"]:
 
-            carnivore.carnivore_eat()
-    #     for carn in list_with_carn_that_eats:
-    #         carn.gain_weight()
-    #         carn.fitness()
+                        weight_remaining = carnivore.animal_parameters["F"] - carnivore_appetite
+
+                    carnivore.carnivore_eat(herbivore.weight)
+
+                    killed_herbivores.append(herbivore)
+                    self.herbivores
+                elif 0 < self.herbivores < herbivore.animal_parameters["F"]:
+                    herbivore.herbivore_eat()
+
+
             if available_fodder >= herbivore.animal_parameters["F"]:
                 herbivore.herbivore_eat(available_fodder)
                 fodder -= herbivore.animal_parameters["F"]
-            elif 0 < available_fodder < herbivore.animal_parameters["F"]:
-                herbivore.herbivore_eat()
+
         pass
 
 
