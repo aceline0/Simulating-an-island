@@ -8,6 +8,7 @@ __email__ = 'hans.ekkehard.plesser@nmbu.no'
 import random
 import math
 import pytest
+import pytest_mock
 import scipy.stats as stats
 
 from biosim.animals import Herbivore, Carnivore
@@ -90,37 +91,32 @@ def test_animal_fitness():
      assert round(fitness) == 0
 
 
-#
-# def test_migrate():
-#     pass
-#
-#
 
-#
-#
-# def test_give_birth_when_animal_weight_too_little():
-#     """Test that animals who weights too little do not give birth.
-#     Deterministic like the one in test_bacteria?"""
-#     animal = Herbivore(10, 8.0)
-#     for _ in range(100):
-#         assert not animal.give_birth(10)
-#
-#
-# def test_give_birth_with_one_animal():
-#     """
-#     Testing if the give_baby function returns None if the number animal is 1 or less.
-#     """
-#     animal = Herbivore(10, 8.0)
-#     number_of_animals = 1
-#     birth_herbivore = animal.give_birth(number_of_animals)
-#     assert birth_herbivore is None
-#
-#
-# def test_give_birth():
-#     animal = Herbivore(10, 8.0)
-#     for _ in range(100):
+def test_migrate():
+    pass
 
 
+def test_give_birth_when_animal_weight_too_little(mocker):
+    """Test that animals who weights too little do not give birth.
+    Deterministic like the one in test_bacteria?"""
+    mocker.patch("random.random", value=0)
+    animal = Herbivore(10, 8.0)
+    for _ in range(100):
+        assert not animal.give_birth(10)
 
 
+def test_give_birth_with_one_animal():
+    """
+    Testing if the give_baby function returns None if the number animal is 1 or less.
+    """
+    animal = Herbivore(10, 8.0)
+    number_of_animals = 1
+    birth_herbivore = animal.give_birth(number_of_animals)
+    assert birth_herbivore is None
+
+
+def test_give_birth():
+    mocker.patch("random.random", value=0)
+    herbivores = [Herbivore(10, 8.0) for _ in range(50)]
+    Herbivore.give_birth(herbivores)
 
