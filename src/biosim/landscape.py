@@ -85,14 +85,14 @@ class Landscape:
         """When a carnivore eats, ...
         """
         self.herbivores = sorted(self.herbivores, key=lambda x: x.fitness)
-        self.carnivores = random.shuffle(self.carnivores)
+        random.shuffle(self.carnivores)
 
         max_carn_appetite = Carnivore.animal_parameters["F"]
-        appetite = 0
-        killed_herbivores = []
 
 
         for carnivore in self.carnivores:
+            appetite = 0
+            killed_herbivores = []
             for herbivore in self.herbivores:
                 if appetite <= max_carn_appetite and carnivore.calc_prob_to_kill(herbivore) is True:
                     if appetite + herbivore.weight > max_carn_appetite:
@@ -103,11 +103,6 @@ class Landscape:
                     else:
                         carn.weight += carn.default_parameters['beta'] * herb.weight
             self.herbivores = [herbi for herbi in herbivores if not killed_herbivores]
-
-
-
-
-
 
 
     def giving_birth(self):
