@@ -17,9 +17,7 @@ SEED = 12345678  # random seed for tests
 ALPHA = 0.01
 
 
-@pytest.fixture
-
-def test_parameter_set(): # Passed
+def test_parameter_set():  # Passed
     """
     Testing the parameter_set function are able to update parameters
     """
@@ -29,7 +27,8 @@ def test_parameter_set(): # Passed
     new_parameters_a = Herbivore.set_parameters_a(new_parameters_a)
     assert present_parameters_a is not new_parameters_a
 
-def test_animal_create(): # Passed
+
+def test_animal_create():  # Passed
     """
     Test that a new bacterium has age 0.
     """
@@ -41,77 +40,62 @@ def test_animal_create(): # Passed
 def test_animal_age():
     """Test that a new animal has age 0"""
     herbivore = Herbivore(0, weight=None, fitness=None)
-    carnivore = Herbivore(0, weight=None, fitness=None)
-    assert animal_herb.age == 0
+    carnivore = Carnivore(0, weight=None, fitness=None)
+    herbivore.age_animal()
+    carnivore.age_animal()
+    assert herbivore.age == 1, carnivore.age == 1
+
+def test_eat():
+    herbivore = Herbivore(0, weight=None, fitness=None)
+    herbivore_weight_before = herbivore.weight
+    herbivore.eat(10)
+    herbivore_weight_after = herbivore.weight
+
+    carnivore = Carnivore(0, weight=None, fitness=None)
+    carnivore_weight_before = carnivore.weight
+    carnivore.eat(10)
+    carnivore_weight_after = carnivore.weight
+
+    assert herbivore_weight_after > herbivore_weight_before, carnivore_weight_after > carnivore_weight_before
+
+def test_lose_weight():
+    herbivore = Herbivore(0, weight=None, fitness=None)
+    herbivore_weight_before = herbivore.weight
+    herbivore.lose_weight()
+    herbivore_weight_after = herbivore.weight
+
+    carnivore = Carnivore(0, weight=None, fitness=None)
+    carnivore_weight_before = carnivore.weight
+    carnivore.lose_weight()
+    carnivore_weight_after = carnivore.weight
+
+    assert herbivore_weight_after < herbivore_weight_before, carnivore_weight_after < carnivore_weight_before
 
 
-# # def test_aging():
-# #     """This test is *determinstic*: for each call to ages(),
-# #     the age must increase by one year."""
-# #     animal = Herbivore(10,10)
-# #     for a in range(10):
-# #         animal.ages()
-# #         assert animal.age == a + 1
-#
-# # poor test:
-# def test_animal_weight():
-#     herb_one = Herbivore(0, 8.0)
-#     assert herb_one.weight == 8.0
-#
-#
-# #def test_gain_weight_with_amount_of_eat():
-#  #   """Test that present weight is less than the weight after eating"""
-#   #  amount_of_fodder_eaten = 10
-#    ##present_weight_herbivore = herbivore.weight
-#     #herbivore.gain_weight(amount_of_fodder_eaten)
-#     #assert present_weight_herbivore < herbivore.weight
-#
-# # def test_gain_weight_with_amount_of_eat_FROM_L03():
-# #     """Test that present weight is less than the weight after eating"""
-# #     amount_of_fodder_eaten = 10
-# #     herbivore = Herbivore(1,10)
-# #     for _ in range(amount_of_fodder_eaten):
-# #         herbivore.gain_weight()
-# #     assert herbivore.weight == herbivore.animal_params['beta'] * amount_of_fodder_eaten
-#
-#
-# def test_lose_weigth():
-#     """
-#     Test that weight after weight loss is less than initial weight
-#     """
-#     herbivore = Herbivore(1, 10)
-#     present_weight_herbivore = herbivore.weight
-#     herbivore.lose_weight()
-#     assert herbivore.weight < present_weight_herbivore
-#
-#
-# def test_animal_fiteness():
-#     """Test that very old animals has almost zero fitness"""
-#     herbivore = Herbivore(1000, 8.0)
-#     herbivore.gain_fitness()
-#     q_plus = 1 / (1 + math.exp(herbivore.animal_params['phi_age'] * (1000 - herbivore.animal_params['a_half'])))
-#     q_minus = 1 / (1 + math.exp(herbivore.animal_params['phi_weight'] * (8.0 - herbivore.animal_params['w_half'])))
-#     assert herbivore.fitness == q_minus * q_plus
-#
-#
-# def test_gain_fitness_FAILS_but_is_this_one_necessary():
-#     """Test that present fitness is less than after eating"""
-#     amount_of_fodder_eaten = 10
-#     herbivore = Herbivore(3, 40)
-#     present_fitness_herbivore = herbivore.fitness
-#     herbivore.gain_weight(amount_of_fodder_eaten)
-#     assert present_fitness_herbivore < herbivore.weight
-#
+def test_animal_fitness():
+     """Test that very old animals has almost zero fitness"""
+     herbivore = Herbivore(1000, weight=None, fitness=None)
+     herbivore.calculate_fitness()
+
+     a_half = herbivore.animal_parameters["a_half"]
+     phi_age = herbivore.animal_parameters["phi_age"]
+     w_half = herbivore.animal_parameters["w_half"]
+     phi_weight = herbivore.animal_parameters["phi_weight"]
+
+     q_plus = 1 / (1 + math.exp(phi_age * (herbivore.age - a_half)))
+     q_minus = 1 / (1 + math.exp(phi_weight * (herbivore.weight - w_half)))
+
+     fitness = q_plus * q_minus
+
+     assert round(fitness) == 0
+
+
 #
 # def test_migrate():
 #     pass
 #
 #
-# def test_calc_birth_weight():
-#     """Chek if value error is raised when weight value i negative"""
-#     herbivore = Herbivore(2, -2)
-#     herbivore_birth_weight = herbivore.weight
-#     assert herbivore_birth_weight == -2
+
 #
 #
 # def test_give_birth_when_animal_weight_too_little():
