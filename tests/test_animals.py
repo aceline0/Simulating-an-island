@@ -101,8 +101,8 @@ def test_give_birth_when_animal_weight_too_little(mocker):
     Deterministic like the one in test_bacteria?"""
     mocker.patch("random.random", value=0)
     animal = Herbivore(10, 8.0)
-    for _ in range(100):
-        assert not animal.give_birth(10)
+
+    assert not animal.give_birth(10)
 
 
 def test_give_birth_with_one_animal():
