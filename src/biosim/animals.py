@@ -13,7 +13,6 @@ class Animal:
 
     animal_parameters = {}
 
-
     @classmethod
     def set_parameters_a(cls, new_parameters_a):
         """
@@ -40,25 +39,13 @@ class Animal:
             if key in new_parameters_a:
                 if new_parameters_a[key] < 0:
                     raise ValueError('Parameter must be non-negative.')
-                elif new_parameters_a['DeltaPhiMax'] <= 0:
-                    raise ValueError('DeltaPhiMax must be strictly positive.')
-                elif new_parameters_a['eta'] >= 1:
-                    raise ValueError('eta must be 1 or smaller than one.')
-        cls.animal_parameters.update(new_parameters_a)
+                #if new_parameters_a['DeltaPhiMax'] <= 0:
+                #    raise ValueError('DeltaPhiMax must be strictly positive.')
+                #if new_parameters_a['eta'] >= 1:
+                #    raise ValueError('eta must be 1 or smaller than one.')
+                else:
+                    cls.animal_parameters.update(new_parameters_a)
 
-        for key in cls.animal_parameters:
-            if key in new_parameters_a:
-                if new_parameters_a['DeltaPhiMax'] <= 0:
-                    raise ValueError('DeltaPhiMax must be strictly positive')
-        cls.animal_parameters.update(new_parameters_a)
-
-
-
-
-        if 'DeltaPhiMax' in new_parameters_a:
-            if not 0 <= new_parameters_a['DeltaPhiMax'] <= 1:
-                raise ValueError('DeltaPhiMax must be in [0, 1].')
-            cls.DeltaPhiMax = new_parameters_a['DeltaPhiMax']
 
     def __init__(self, age=0, weight=None, fitness=None):
         """Create animal with age 0."""
@@ -75,20 +62,20 @@ class Animal:
             raise ValueError('Weight must be positive')
 
         if self.fitness is None:
-            self.fitness = self.gain_fitness()
+            self.fitness = self.calculate_fitness()
         elif self.fitness < 0:
             raise ValueError('Fitness must be positive')
 
 
     def age_animal(self):
         """Herbivore ages by one year."""
-
         self.age += 1
 
-    def gain_weight(self, amount_of_fodder_eaten): # Where does this amount of fodder go?
+    def eat(self, fodder):
         """Eating makes the weight increase by beta*amount of fodder"""
-
-        self.weight += self.animal_parameters['beta'] * amount_of_fodder_eaten # Method to substract the F form f_max
+        amount_of_fodder_eaten = min(fodder, self.animal_parameters['F'])
+        self.weight += self.animal_parameters['beta'] * amount_of_fodder_eaten
+        return amount_of_fodder_eaten
 
 
     def lose_weight(self):
@@ -96,7 +83,7 @@ class Animal:
         self.weight -= self.animal_parameters['eta'] * self.weight
 
 
-    def gain_fitness(self):
+    def calculate_fitness(self):
         """Fitness is calculated based on age and weight using formula from task description."""
 
         a_half = self.animal_parameters["a_half"]
@@ -107,9 +94,12 @@ class Animal:
         q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half)))
         q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half)))
 
-        self.fitness = q_plus * q_minus
+        fitness = q_plus * q_minus
 
-        return self.fitness
+        #if fitness is not in [0, 1
+
+
+        return fitness
 
 
     def migrate(self):
@@ -157,48 +147,47 @@ class Animal:
 
 class Herbivore(Animal):
     """
-    Implements a herbivore indivdual.
+    Implements a herbivores indivdual.
     """
 
     animal_parameters = {'w_birth': 8.0,
-                      'sigma_birth': 1.5,
-                      'beta': 0.9,
-                      'eta': 0.05,
-                      'a_half': 40.0,
-                      'phi_age': 0.6,
-                      'w_half': 10.0,
-                      'phi_weight': 0.1,
-                      'mu': 0.25,
-                      'gamma': 0.2,
-                      'zeta': 3.5,
-                     'xi': 1.2,
-                     'omega': 0.4,
-                     'F': 10.0,
-                     'DeltaPhiMax': None,
-                     }
+                         'sigma_birth': 1.5,
+                         'eta': 0.05,
+                         'a_half': 40.0,
+                         'phi_age': 0.6,
+                         'w_half': 10.0,
+                         'phi_weight': 0.1,
+                         'mu': 0.25,
+                         'gamma': 0.2,
+                         'zeta': 3.5,
+                         'xi': 1.2,
+                         'omega': 0.4,
+                         'F': 10.0,
+                         'DeltaPhiMax': None,
+                         }
 
     def __init__(self, age=0, weight=None, fitness=None):
 
         super().__init__(age, weight, fitness)
 
 
-class Carnivore:
+class Carnivore(Animal):
 
-    carnivore_parameters = {"w_birth": 6.0,
-                            "sigma_birth": 1.0,
-                            "beta": 0.75,
-                            "eta": 0.125,
-                            "a_half": 40.0,
-                            "phi_age": 0.3,
-                            "w_half": 4.0,
-                            "phi_weight": 0.4,
-                            "mu": 0.4,
-                            "gamma": 0.8,
-                            "zeta": 3.5,
-                            "xi": 1.1,
-                            "omega": 0.8,
-                            "F": 50.0,
-                            "DeltaPhiMax": 10.0}
+    animal_parameters = {"w_birth": 6.0,
+                         "sigma_birth": 1.0,
+                         "beta": 0.75,
+                         "eta": 0.125,
+                         "a_half": 40.0,
+                         "phi_age": 0.3,
+                         "w_half": 4.0,
+                         "phi_weight": 0.4,
+                         "mu": 0.4,
+                         "gamma": 0.8,
+                         "zeta": 3.5,
+                         "xi": 1.1,
+                         "omega": 0.8,
+                         "F": 50.0,
+                         "DeltaPhiMax": 10.0}
 
     def __init__(self, age=0, weight=None, fitness=None):
 
