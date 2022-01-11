@@ -1,3 +1,5 @@
+import random
+
 from biosim.animals import Herbivore, Carnivore
 
 class Landscape:
@@ -64,29 +66,40 @@ class Landscape:
 
     def herbivore_feeding(self):
         """
-        When herbivore eats, it gains weight and the amount of fodder shrinks.
+        When herbivore eats, it gains weight and the amount of available_fodder shrinks.
         :return: amount of food left in cell
         """
-        fodder = self.landscape_parameters['f_max']
+        available_fodder = self.landscape_parameters['f_max']
 
-        self.herbivores = sorted(self.herbivores, key=lambda x: x.fitness)
+        herbivores_sorted = sorted(self.herbivores, key=lambda x: x.fitness)
 
-        # while fodder >= 0:
-        for herb in self.herbivores:
-            if fodder <= 0:
-                break
-            eaten = herb.eat(self.fodder)
-            fodder -= eaten
-        return fodder
-
+        for herbivore in herbivores_sorted:
+            if available_fodder >= herbivore.animal_parameters["F"]:
+                herbivore.herbivore_eat(available_fodder)
+                fodder -= herbivore.animal_parameters["F"]
+            elif 0 < available_fodder < herbivore.animal_parameters["F"]:
+                herbivore.herbivore_eat()
 
 
     def carnivore_feeding(self):
         """When a carnivore eats, ...
         """
+        self.herbivores = sorted(self.herbivores, key=lambda x: x.fitness)
+        self.carnivores = sorted(self.carnivores, key=lambda x: x.fitness, reverse=True)
+
+        for carnivore in self.carnivores:
+            if random.Random < Carnivore.calculate_probability_to_kill()
+                if
+
+            carnivore.carnivore_eat()
     #     for carn in list_with_carn_that_eats:
     #         carn.gain_weight()
     #         carn.fitness()
+            if available_fodder >= herbivore.animal_parameters["F"]:
+                herbivore.herbivore_eat(available_fodder)
+                fodder -= herbivore.animal_parameters["F"]
+            elif 0 < available_fodder < herbivore.animal_parameters["F"]:
+                herbivore.herbivore_eat()
         pass
 
 
