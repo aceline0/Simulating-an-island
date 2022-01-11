@@ -6,7 +6,8 @@ __email__ = ''
 
 import pytest
 import pytest_mock
-from biosim.landscape import Landscape
+from biosim.animals import Herbivore, Carnivore
+from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.animals import Animal
 
 SEED = 12345678
@@ -17,50 +18,66 @@ ALPHA = 0.001
 def set_parameters_l(request):
     Landscape.set_parameters_l(request.param)
     yield
-    Landscape.set_parameters_l(Landscape.landscape_params)
+    Landscape.set_parameters_l(Landscape.landscape_parameters)
 
 
-def test_set_population():  # Passed
+def test_set_population():
     """
     Test that population is larger after adding animals.
     """
-    lowland = Landscape(800, 10)
-    population_before_population_add = lowland.get_num_animals()
-    population = [{'age': 8, 'weight': 31.0},
-                  {'age': 4, 'weight': 29.0},
-                  {'age': 7, 'weight': 24.0}]
-    lowland.set_population(population)
-    population_after_population_add = lowland.get_num_animals()
+    cell = Lowland()
+    population_before_population_add = cell.get_num_herbivores()
+    # population = [{'age': 8, 'weight': 31.0},
+    #               {'age': 4, 'weight': 29.0},
+    #               {'age': 7, 'weight': 24.0}]
+    # cell.set_population(population)
+    cell.set_population(10)
+    population_after_population_add = cell.get_num_herbivores()
     assert population_after_population_add > population_before_population_add
 
 
-def test_get_num_herbivores():
-    landscape_params = {'f_max': 800}
-    landscape = Landscape(landscape_params)
-    assert landscape.get_num_herbivores() == 10
+def test_get_num_herbivores(): # passed
+    """Test get_num_herbivores to see if it returns
+    the number of herbivores in one cell"""
+    # landscape_parameters = {'f_max': 800}
+    landscape = Lowland()
+    assert landscape.get_num_herbivores() == 0
 
 
-def test_get_num_carnivores():
-    lowland = Landscape(800, 10)
-    assert lowland.get_num_carnivores() == 10
+def test_get_num_carnivores(): # passed
+    """
+    Test get_num_carnivores
+    :return: a passing test:)
+    """
+    landscape = Lowland()
+    assert landscape.get_num_carnivores() == 0
 
 
-def test_feed_herbivores():  # Passed
+def test_herbivore_feeding():
+    """
+    Test that amount of food in cell is less after herbivore has eaten
+    :return:
+    """
+    cell = Lowland()
 
-    lowland = Landscape(800, 0)
+    # population = [{'age': 8, 'weight': 31.0},
+    #               {'age': 4, 'weight': 29.0},
+    #               {'age': 7, 'weight': 24.0}]
 
-    population = [{'age': 8, 'weight': 31.0},
-                  {'age': 4, 'weight': 29.0},
-                  {'age': 7, 'weight': 24.0}]
+    cell.set_population()
+    cell.herbivore_feeding()
+    fodder_after = cell.herbivores[0].weight
 
-    lowland.set_population(population)
-    lowland.herbivore_feeding()
-    weight_after = lowland.herbivores[0].weight
-
-    assert weight_after == 40.0
+    assert fodder_after < cell.landscape_parameters['f_max']
 
 
-# def test_herbivores_giving_birth(mocker):
+def test_carnivore_feeding():
+    # new_number_of_herbivores = []
+    # assert Lowland.get_num_herbivores() < new_number_of_herbivores
+    pass
+
+
+# def test_giving_birth(mocker):
 #
 #     mocker.patch('random.random', return_value=0)
 #
@@ -79,19 +96,21 @@ def test_feed_herbivores():  # Passed
 #     assert amount_of_herbivores_after_birth > amount_of_herbivores_before_birth
 
 
+def test_migration():
+    pass
+
+
 def test_aging():  # Passed
     """Age all herbivores in dish by one cycle."""
-
-    lowland = Landscape(800, 0)
+    lowland = Lowland()
 
     population = [{'age': 8, 'weight': 31.0},
                   {'age': 4, 'weight': 29.0},
                   {'age': 7, 'weight': 24.0}]
 
     lowland.set_population(population)
-    lowland.herbivores[0].ages()
-
-    assert lowland.herbivores[0].age == 9
+    lowland.herbivores[0].age()
+    assert lowland.herbivores[0]['age'] == 9
 
 
 def test_weight_loss():
