@@ -27,11 +27,10 @@ def test_set_population():
     """
     cell = Lowland()
     population_before_population_add = cell.get_num_herbivores()
-    # population = [{'age': 8, 'weight': 31.0},
-    #               {'age': 4, 'weight': 29.0},
-    #               {'age': 7, 'weight': 24.0}]
-    # cell.set_population(population)
-    cell.set_population(10)
+    population = [{'age': 8, 'weight': 31.0},
+                  {'age': 4, 'weight': 29.0},
+                  {'age': 7, 'weight': 24.0}]
+    cell.set_population(population)
     population_after_population_add = cell.get_num_herbivores()
     assert population_after_population_add > population_before_population_add
 
@@ -60,11 +59,11 @@ def test_herbivore_feeding():
     """
     cell = Lowland()
 
-    # population = [{'age': 8, 'weight': 31.0},
-    #               {'age': 4, 'weight': 29.0},
-    #               {'age': 7, 'weight': 24.0}]
+    population = [{'age': 8, 'weight': 31.0},
+                  {'age': 4, 'weight': 29.0},
+                  {'age': 7, 'weight': 24.0}]
 
-    cell.set_population()
+    cell.set_population(population)
     cell.herbivore_feeding()
     fodder_after = cell.herbivores[0].weight
 
@@ -113,8 +112,8 @@ def test_aging():  # Passed
     assert lowland.herbivores[0]['age'] == 9
 
 
-def test_weight_loss():
-    lowland = Landscape(800, 0)
+def test_weight_loss(): # passed
+    lowland = Lowland()
 
     population = [{'age': 8, 'weight': 31.0},
                   {'age': 4, 'weight': 29.0},
@@ -132,7 +131,7 @@ def test_weight_loss():
 def test_death(mocker):
     mocker.patch('random.random', return_value=0)
 
-    lowland = Landscape(800, 0)
+    lowland = Lowland()
 
     population = [{'age': 8, 'weight': 31.0},
                   {'age': 4, 'weight': 29.0},
@@ -142,11 +141,11 @@ def test_death(mocker):
 
     lowland.herbivores[0].weight = 0
 
-    population_before_death = lowland.get_num_animals()
+    population_before_death = lowland.get_num_herbivores()
 
     lowland.death()
 
-    population_after_death = lowland.get_num_animals()
+    population_after_death = lowland.get_num_herbivores()
 
     assert population_before_death > population_after_death
 
