@@ -30,10 +30,10 @@ class Landscape:
                    Number of herbivores in the cell
                """
         self.fodder = self.landscape_parameters['f_max']
-        self.herbivores = []
-        self.carnivores = []
+        self.herbivores = [] # check object type
+        self.carnivores = [] # check dict, because animal is dict, if herb, create list with herb, else carn
 
-    def set_population(self, pop_in_cell):
+    def set_population(self, pop_in_cell): # if migrate, if born, this function add to existing list
         """
         Sets a population for given population with the two species. Adds carnivore to carnivore
         population and herbivore to herbivore population.
@@ -67,7 +67,10 @@ class Landscape:
         """
         fodder = self.landscape_parameters['f_max']
 
-        herbivores_sorted_after_fitness = self.herbivores.sorted(key = herbivores.fitness(), reveres = True)
+        # herbivores_sorted_after_fitness = self.herbivores.sort(key=self.fitness(), reveres=True)
+        # herbivores_sorted_after_fitness = sorted(self.herbivores, key=lambda self: self.key_func(), reverse=True)
+        herbivores_sorted_after_fitness = sorted(self.herbivores, key=lambda x: x.fitness)
+
         for herb in herbivores_sorted_after_fitness:
             self.fodder -= herb.eat(self.fodder)
             if self.fodder <= 0:
