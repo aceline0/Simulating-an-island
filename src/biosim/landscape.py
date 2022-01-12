@@ -1,4 +1,7 @@
 import random
+import matplotlib.pyplot as plt
+import numpy as np
+import textwrap
 
 from biosim.animals import Herbivore, Carnivore
 
@@ -35,17 +38,17 @@ class Landscape:
         self.herbivores = [] # check object type
         self.carnivores = [] # check dict, because animal is dict, if herb, create list with herb, else carn
 
-    def set_population(self, pop_in_cell): # if migrate, if born, this function add to existing list
+    def set_population(self, ini_herbs, ini_carns): # if migrate, if born, this function add to existing list
         """
         Sets a population for given population with the two species. Adds carnivore to carnivore
         population and herbivore to herbivore population.
         :return: population in given cell (location)
         """
 
-        for herbivore in pop_in_cell:
+        for herbivore in ini_herbs:
             self.herbivores.append(Herbivore(age=herbivore['age'], weight=herbivore['weight']))
-        # for carnivore in pop_in_cell:
-        #     self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
+        for carnivore in ini_carns:
+             self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
 
 # is this method correct? the test passes but dont know if its correct
 
@@ -100,10 +103,10 @@ class Landscape:
                         weight_remaining_herbivore = max_carn_appetite - appetite
                         appetite += weight_remaining_herbivore
                         carnivore.carnivore_eat(weight_remaining_herbivore)
-                        killed_herbivores.append(herb)
+                        killed_herbivores.append(herbivore)
                     else:
-                        carn.weight += carn.default_parameters['beta'] * herb.weight
-            self.herbivores = [herbi for herbi in herbivores if not killed_herbivores]
+                        carnivore.weight += carnivore.animal_parameters['beta'] * herbivore.weight
+            self.herbivores = [herbi for herbi in self.herbivores if not killed_herbivores]
 
 
     def giving_birth(self):
@@ -125,7 +128,7 @@ class Landscape:
         n_carn = self.get_num_carnivores()
         for carnivore in self.carnivores:
             carnivore.give_birth(n_carn)
-            newborn_carnivores.append(herbivore)
+            newborn_carnivores.append(carnivore)
         self.carnivores.extend(newborn_carnivores)
 
 
@@ -220,6 +223,47 @@ class Water(Landscape):
     landscape_parameters = {'f_max': 0}
 
     landscape_type = 'W'
+
+ini_herbs = [{'age': 5,
+              'weight': 20}
+             for _ in range(20)]
+ini_carns = [{'age': 5,
+              'weight': 20}
+             for _ in range(20)]
+
+#population = [{'age': 8, 'weight': 31.0},
+#              {'age': 4, 'weight': 29.0},
+#              {'age': 7, 'weight': 24.0}]
+
+lowland = Lowland()
+lowland.set_population(ini_herbs, ini_carns)
+num_herbivores = []
+num_carnivores = []
+
+for i in range(10):
+    lowland.herbivore_feeding()
+    lowland.carnivore_feeding()
+    lowland.giving_birth()
+    lowland.aging()
+    lowland.weight_loss()
+    lowland.death()
+    num_herbivores.append(lowland.get_num_herbivores())
+    num_carnivores.append(lowland.get_num_carnivores())
+
+print(num_herbivores)
+print(num_carnivores)
+
+plt.figure(1)
+plt.title("Plot Antall dyr")
+plt.plot(num_herbivores,  label='Herbivores')
+plt.plot(num_carnivores,  label='Carnivores')
+#plt.plot(antall_totalt,  label='Totalt amount of animals')
+plt.xlabel('År')
+plt.ylabel('Antall dyr')
+plt.legend(loc='lower right')
+plt.rcParams["figure.figsize"]=15,10
+plt.grid()
+plt.show()
 
 
 
