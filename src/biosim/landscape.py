@@ -70,7 +70,7 @@ class Landscape:
         :return: amount of food left in cell
         """
         available_fodder = self.landscape_parameters['f_max']
-        herbivore_apetite = herbivore.animal_parameters["F"]
+        herbivore_apetite = Herbivore.animal_parameters["F"]
         herbivores_sorted = sorted(self.herbivores, key=lambda x: x.fitness)
 
         for herbivore in herbivores_sorted:
@@ -79,6 +79,7 @@ class Landscape:
                 available_fodder -= herbivore_apetite
             elif 0 < available_fodder < herbivore_apetite:
                 herbivore.herbivore_eat()
+
 
 
     def carnivore_feeding(self):
@@ -116,15 +117,15 @@ class Landscape:
         newborn_carnivores = []
 
         n_herb = self.get_num_herbivores()
-        for herb in self.herbivores:
-            herb.give_birth(n_herb)
-            newborn_herbivores.append(herb)
+        for herbivore in self.herbivores:
+            herbivore.give_birth(n_herb)
+            newborn_herbivores.append(herbivore)
         self.herbivores.extend(newborn_herbivores)
 
         n_carn = self.get_num_carnivores()
-        for carn in self.carnivores:
-            carn.give_birth(n_carn)
-            newborn_carnivores.append(carn)
+        for carnivore in self.carnivores:
+            carnivore.give_birth(n_carn)
+            newborn_carnivores.append(herbivore)
         self.carnivores.extend(newborn_carnivores)
 
 
@@ -146,11 +147,11 @@ class Landscape:
         Age all animals age by one cycle/year.
         :return animal with its new age???????????????
         """
-        for herb in self.herbivores:
-            herb.ages()
+        for herbivore in self.herbivores:
+            herbivore.age_animal()
 
-        for carn in self.carnivores:
-            carn.ages()
+        for carnivore in self.carnivores:
+            carnivore.age_animal()
 
 
     def weight_loss(self):

@@ -151,7 +151,7 @@ class Animal:
             newborn_weight = self.calc_birth_weight()
             if self.weight - newborn_weight > 0:
                 self.weight -= self.animal_parameters["xi"]*newborn_weight
-                newborn_baby = Herbivore.__init__(age=0, weight=newborn_weight, fitness=None)
+                newborn_baby = self.__init__(age=0, weight=newborn_weight, fitness=None)
                 return newborn_baby
 
             return None
@@ -161,7 +161,7 @@ class Animal:
         """An animal dies if its weight reaches zero,
         otherwise the probability of dying is omega*(1-fitness)"""
 
-        prob_death = self.animal_params["omega"] * (1 - self.fitness)
+        prob_death = self.animal_parameters["omega"] * (1 - self.fitness)
 
         if self.weight == 0:
             return True
