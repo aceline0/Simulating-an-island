@@ -27,9 +27,9 @@ def test_set_population(): # passed yesterday
     """
     cell = Lowland()
     population_before_population_add = cell.get_num_herbivores()
-    population = [{'age': 8, 'weight': 31.0},
-                  {'age': 4, 'weight': 29.0},
-                  {'age': 7, 'weight': 24.0}]
+    population = [{'species': 'Herbivore','age': 8, 'weight': 31.0},
+                  {'species': 'Herbivore','age': 4, 'weight': 29.0},
+                  {'species': 'Herbivore','age': 7, 'weight': 24.0}]
     cell.set_population(population)
     population_after_population_add = cell.get_num_herbivores()
     assert population_after_population_add > population_before_population_add
