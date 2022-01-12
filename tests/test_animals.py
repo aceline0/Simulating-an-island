@@ -35,7 +35,7 @@ def test_set_parameters_a_value_error():
     herb = Herbivore()
     new_parameter = {"a_half": -2}
     herb.set_parameters_a(new_parameter)
-    assert ValueError
+    raise ValueError
 
 
 def test_animal_create():  # Passed
@@ -67,6 +67,15 @@ def test_eat():
     carnivore_weight_after = carnivore.weight
 
     assert herbivore_weight_after > herbivore_weight_before, carnivore_weight_after > carnivore_weight_before
+
+def test_calc_prob_to_kill(mocker):
+    mocker.patch('random.random', value=0)
+    carnivore = Carnivore(20, 2)
+    herbivore = Herbivore(2, 20)
+    carnivore.calc_prob_to_kill(herbivore)
+    assert carnivore.calc_prob_to_kill()
+
+    # assert round(prob) == False # or: 0, is None
 
 def test_lose_weight():
     herbivore = Herbivore(0, weight=None, fitness=None)
@@ -124,10 +133,12 @@ def test_give_birth_with_one_animal():
     assert birth_herbivore is None
 
 
-def test_give_birth(mocker):
+def test_give_birth_prob_less_than_random_value(mocker):
     mocker.patch("random.random", value=0)
-    herbivores = [Herbivore(10, 8.0) for _ in range(50)]
-    Herbivore.give_birth(herbivores)
+    herbivores = Herbivore(2, 20)
+    num = 10
+    birth = herbivores.give_birth(num)
+    assert birth is None
 
 
 @pytest.mark.parametrize('set_animal_parameters', [{'prob_death': 1.0}], indirect=True)

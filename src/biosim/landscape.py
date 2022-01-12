@@ -38,20 +38,17 @@ class Landscape:
         self.herbivores = [] # check object type
         self.carnivores = [] # check dict, because animal is dict, if herb, create list with herb, else carn
 
-    def set_population(self, ini_herbs, ini_carns): # if migrate, if born, this function add to existing list
+    def set_population(self, ini_population): # if migrate, if born, this function add to existing list
         """
         Sets a population for given population with the two species. Adds carnivore to carnivore
         population and herbivore to herbivore population.
         :return: population in given cell (location)
         """
 
-        for herbivore in ini_herbs:
+        for herbivore in ini_population:
             self.herbivores.append(Herbivore(age=herbivore['age'], weight=herbivore['weight']))
-
-        for carnivore in ini_carns:
+        for carnivore in ini_population:
              self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
-
-# is this method correct? the test passes but dont know if its correct
 
 
     def get_num_herbivores(self):
@@ -148,7 +145,7 @@ class Landscape:
     def aging(self):
         """
         Age all animals age by one cycle/year.
-        :return animal with its new age???????????????
+        :return animal with its new age?
         """
         for herbivore in self.herbivores:
             herbivore.age_animal()
