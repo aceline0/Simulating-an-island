@@ -24,8 +24,8 @@ def test_set_parameters_a():
     """
     new_parameters_a = {"a_half": 100, "F": 2}
     present_parameters_a = Herbivore.animal_parameters
-    new_parameters_a = Herbivore.set_parameters_a(new_parameters_a)
-    assert present_parameters_a is not new_parameters_a
+    set_new_parameters_a = Herbivore.set_parameters_a(new_parameters_a)
+    assert present_parameters_a is not set_new_parameters_a
 
 
 def test_set_parameters_a_value_error():
@@ -58,12 +58,12 @@ def test_animal_age():
 def test_eat():
     herbivore = Herbivore(0, weight=None, fitness=None)
     herbivore_weight_before = herbivore.weight
-    herbivore.eat(10)
+    herbivore.herbivore_eat(10)
     herbivore_weight_after = herbivore.weight
 
     carnivore = Carnivore(0, weight=None, fitness=None)
     carnivore_weight_before = carnivore.weight
-    carnivore.eat(10)
+    carnivore.carnivore_eat(10)
     carnivore_weight_after = carnivore.weight
 
     assert herbivore_weight_after > herbivore_weight_before, carnivore_weight_after > carnivore_weight_before
@@ -128,4 +128,13 @@ def test_give_birth(mocker):
     mocker.patch("random.random", value=0)
     herbivores = [Herbivore(10, 8.0) for _ in range(50)]
     Herbivore.give_birth(herbivores)
+
+
+@pytest.mark.parametrize('set_animal_parameters', [{'prob_death': 1.0}], indirect=True)
+def test_animal_certain_death(set_animal_parameters):
+
+
+    h = Herbivore()
+    for _ in range(100):
+        assert h.dies()
 
