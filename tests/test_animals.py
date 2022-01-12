@@ -160,11 +160,18 @@ def test_dies_when_weight_is_zero():
     assert carnivore.dies() is True and herbivore.dies() is True
 
 
-@pytest.mark.parametrize('set_animal_parameters', [{'prob_death': 1.0}], indirect=True)
-def test_animal_certain_death(set_animal_parameters):
+# @pytest.mark.parametrize('set_animal_parameters', [{'prob_death': 1.0}], indirect=True)
+# def test_animal_certain_death(set_animal_parameters):
+#
+#     h = Herbivore()
+#     for _ in range(100):
+#         assert h.dies()
 
+# def test_dies(mocker):
+#     mocker.patch("random.random", value=0.72)
+#     carnivore = Carnivore(2, 2, 0.1)
 
-    h = Herbivore()
-    for _ in range(100):
-        assert h.dies()
-
+def test_dies():
+    carnivore = Carnivore(2, 2, 0.375) # when fitness is 0.375, prob_death= 0.5 --> in half of the cases the animal should die
+    dies = carnivore.dies()
+    assert dies is True
