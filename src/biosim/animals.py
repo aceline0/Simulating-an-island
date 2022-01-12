@@ -83,18 +83,6 @@ class Animal:
         return self.weight
 
 
-    def calc_prob_to_kill(self, herbivore):
-
-        if self.fitness <= herbivore.fitness:
-            probability_to_kill = 0
-        elif 0 < self.fitness - herbivore.fitness < self.animal_parameters["DeltaPhiMax"]:
-            probability_to_kill = (self.fitness - herbivore.fitness) / self.animal_parameters["DeltaPhiMax"]
-        else:
-            probability_to_kill = 1
-
-        return random.random() < probability_to_kill
-
-
     def carnivore_eat(self, weight_killed_herbivore):
         self.weight += self.animal_parameters["beta"] * weight_killed_herbivore
         self.calculate_fitness()
@@ -131,25 +119,8 @@ class Animal:
 
 
     def calc_birth_weight(self):
-        """Calculating birth birth_weight Gaussian distribution"""
         birth_weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
         return birth_weight
-
-
-    def calc_prob_to_birth(self):
-
-        check_prob = (self.animal_parameters["zeta"]
-                              * (self.animal_parameters["w_birth"]
-                                 + self.animal_parameters["sigma_birth"]))
-
-
-
-        return self.weight > check_prob and
-
-
-
-
-
 
 
     def give_birth(self, number_of_animals_in_cell):
@@ -173,7 +144,6 @@ class Animal:
                 self.weight -= self.animal_parameters["xi"]*newborn_weight
                 newborn_baby = self.__init__(age=0, weight=newborn_weight, fitness=None)
                 return newborn_baby
-
             return None
 
 
@@ -212,7 +182,6 @@ class Herbivore(Animal):
     }
 
     def __init__(self, age=0, weight=None, fitness=None):
-
         super().__init__(age, weight, fitness)
 
 
@@ -236,8 +205,18 @@ class Carnivore(Animal):
     }
 
     def __init__(self, age=0, weight=None, fitness=None):
-
         super().__init__(age, weight, fitness)
+
+    def calc_prob_to_kill(self, herbivore):
+
+        if self.fitness <= herbivore.fitness:
+            probability_to_kill = 0
+        elif 0 < self.fitness - herbivore.fitness < self.animal_parameters["DeltaPhiMax"]:
+            probability_to_kill = (self.fitness - herbivore.fitness) / self.animal_parameters["DeltaPhiMax"]
+        else:
+            probability_to_kill = 1
+
+        return random.random() < probability_to_kill
 
     # def carnivore_calculate_prob_to_kill(self):
     #
