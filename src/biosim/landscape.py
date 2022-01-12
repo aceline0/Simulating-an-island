@@ -44,11 +44,13 @@ class Landscape:
         population and herbivore to herbivore population.
         :return: population in given cell (location)
         """
-
         for herbivore in ini_population:
-            self.herbivores.append(Herbivore(age=herbivore['age'], weight=herbivore['weight']))
+            if herbivore["species"] == "Herbivore":
+                self.herbivores.append(Herbivore(age=herbivore['age'], weight=herbivore['weight']))
+
         for carnivore in ini_population:
-             self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
+            if carnivore["species"] == "Carnivore":
+                 self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
 
 
     def get_num_herbivores(self):
@@ -221,43 +223,43 @@ class Water(Landscape):
 
     landscape_type = 'W'
 
-ini_herbs = [{'age': 5,
-              'weight': 20}
-             for _ in range(20)]
-ini_carns = [{'age': 5,
-              'weight': 20}
-             for _ in range(20)]
-
-lowland = Lowland()
-lowland.set_population(ini_herbs, ini_carns)
-num_herbivores = []
-num_carnivores = []
-
-for i in range(10):
-    num_herbivores.append(lowland.get_num_herbivores())
-    num_carnivores.append(lowland.get_num_carnivores())
-    lowland.herbivore_feeding()
-    lowland.carnivore_feeding()
-    lowland.giving_birth()
-    lowland.aging()
-    lowland.weight_loss()
-    lowland.death()
-
-
-print(num_herbivores)
-print(num_carnivores)
-
-plt.figure(1)
-plt.title("Plot Antall dyr")
-plt.plot(num_herbivores,  label='Herbivores')
-plt.plot(num_carnivores,  label='Carnivores')
-#plt.plot(antall_totalt,  label='Totalt amount of animals')
-plt.xlabel('År')
-plt.ylabel('Antall dyr')
-plt.legend(loc='lower right')
-plt.rcParams["figure.figsize"]=15,10
-plt.grid()
-plt.show()
+# ini_herbs = [{'age': 5,
+#               'weight': 20}
+#              for _ in range(20)]
+# ini_carns = [{'age': 5,
+#               'weight': 20}
+#              for _ in range(20)]
+#
+# lowland = Lowland()
+# lowland.set_population(ini_herbs, ini_carns)
+# num_herbivores = []
+# num_carnivores = []
+#
+# for i in range(10):
+#     num_herbivores.append(lowland.get_num_herbivores())
+#     num_carnivores.append(lowland.get_num_carnivores())
+#     lowland.herbivore_feeding()
+#     lowland.carnivore_feeding()
+#     lowland.giving_birth()
+#     lowland.aging()
+#     lowland.weight_loss()
+#     lowland.death()
+#
+#
+# print(num_herbivores)
+# print(num_carnivores)
+#
+# plt.figure(1)
+# plt.title("Plot Antall dyr")
+# plt.plot(num_herbivores,  label='Herbivores')
+# plt.plot(num_carnivores,  label='Carnivores')
+# #plt.plot(antall_totalt,  label='Totalt amount of animals')
+# plt.xlabel('År')
+# plt.ylabel('Antall dyr')
+# plt.legend(loc='lower right')
+# plt.rcParams["figure.figsize"]=15,10
+# plt.grid()
+# plt.show()
 
 
 
