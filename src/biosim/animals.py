@@ -71,20 +71,6 @@ class Animal:
         self.calculate_fitness()
 
 
-    def herbivore_eat(self, available_fodder):
-        """Eating makes the weight increase by beta*amount of available_fodder"""
-
-        self.weight += self.animal_parameters["beta"] * available_fodder
-        self.fitness = self.calculate_fitness()
-        return self.weight
-
-
-    def carnivore_eat(self, weight_killed_herbivore):
-        self.weight += self.animal_parameters["beta"] * weight_killed_herbivore
-        self.fitness = self.calculate_fitness()
-        return self.weight
-
-
     def lose_weight(self):
         """Every year, the weight of an animal decreases by eta*weight"""
         self.weight -= self.animal_parameters["eta"] * self.weight
@@ -113,8 +99,8 @@ class Animal:
 
 
     def calc_birth_weight(self):
-        birth_weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
-        return birth_weight
+        self.weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
+        return self.weight
 
 
     def give_birth(self, number_of_animals_in_cell):
@@ -178,6 +164,13 @@ class Herbivore(Animal):
     def __init__(self, age=0, weight=None, fitness=None):
         super().__init__(age, weight, fitness)
 
+    def herbivore_eat(self, available_fodder):
+        """Eating makes the weight increase by beta*amount of available_fodder"""
+
+        self.weight += self.animal_parameters["beta"] * available_fodder
+        self.fitness = self.calculate_fitness()
+        return self.weight
+
 
 class Carnivore(Animal):
     animal_parameters = {
@@ -212,13 +205,8 @@ class Carnivore(Animal):
 
         return random.random() < probability_to_kill
 
-    # def carnivore_calculate_prob_to_kill(self):
-    #
-    #     if Carnivore.calculate_fitness() <= Herbivore.calculate_fitness():
-    #         probability_to_kill = 0
-    #     elif 0 < (Carnivore.calculate_fitness() - Herbivore.calculate_fitness()) < Carnivore.animal_parameters["DeltaPhiMax"]
-    #         probability_to_kill = (Carnivore.calculate_fitness() - Herbivore.calculate_fitness()) / Carnivore.animal_parameters["DeltaPhiMax"]
-    #     else
-    #         probability_to_kill = 1
-    #
-    #     return probability_to_kill
+    def carnivore_eat(self, weight_killed_herbivore):
+        self.weight += self.animal_parameters["beta"] * weight_killed_herbivore
+        self.fitness = self.calculate_fitness()
+        return self.weight
+
