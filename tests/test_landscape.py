@@ -27,9 +27,9 @@ def test_set_population(): # passed
     """
     cell = Lowland()
     population_before_population_add = cell.get_num_herbivores()
-    population = [{'species': 'Herbivore','age': 8, 'weight': 31.0},
-                  {'species': 'Herbivore','age': 4, 'weight': 29.0},
-                  {'species': 'Herbivore','age': 7, 'weight': 24.0}]
+    population = [{'species': 'Herbivore', 'age': 8, 'weight': 31.0},
+                  {'species': 'Herbivore', 'age': 4, 'weight': 29.0},
+                  {'species': 'Herbivore', 'age': 7, 'weight': 24.0}]
     cell.set_population(population)
     population_after_population_add = cell.get_num_herbivores()
     assert population_after_population_add > population_before_population_add
@@ -62,16 +62,20 @@ def test_herbivore_feeding():
     """
     cell = Lowland()
 
-    population = [{"species": "Herbivore", "age": 8, "weight": 31.0},
-                  {"species": "Herbivore", "age": 4, "weight": 29.0},
-                  {"species": "Herbivore", "age": 7, "weight": 24.0}]
+    population = [{"species": "Herbivore", "age": 1, "weight": 30.0},
+                  {"species": "Herbivore", "age": 2, "weight": 20.0},
+                  {"species": "Herbivore", "age": 3, "weight": 10.0},
+                  {"species": "Carnivore", "age": 1, "weight": 30.0},
+                  {"species": "Carnivore", "age": 2, "weight": 20.0},
+                  {"species": "Carnivore", "age": 3, "weight": 10.0}]
+
     cell.set_population(population)
 
-    available_fodder = cell.landscape_parameters.values()
+    weight_before_feeding = cell.herbivores[0].weight
     cell.herbivore_feeding()
-    available_fodder_after = cell.landscape_parameters.values()
+    weight_after_feeding = cell.herbivores[0].weight
 
-    assert available_fodder > available_fodder_after
+    assert weight_before_feeding < weight_after_feeding
 
 
 def test_carnivore_feeding():
