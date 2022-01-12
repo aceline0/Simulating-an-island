@@ -120,14 +120,13 @@ def test_calc_birth_weight():
     assert herb.weight > 0
 
 
-def test_give_birth_when_animal_weight_too_little(mocker):
+def test_give_birth_when_weight_is_too_little():
     """Test that animals who weights too little do not give birth.
     Deterministic like the one in test_bacteria?"""
-    mocker.patch("random.random", return_value=2)
-    animal = Herbivore(10, 50)
-    animal.calculate_fitness()
-
-    assert not animal.give_birth(10)
+    animal = Herbivore(10, 2)
+    number_of_animals = 10
+    birth_herbivore = animal.give_birth(number_of_animals)
+    assert birth_herbivore is None
 
 
 def test_give_birth_with_one_animal():
