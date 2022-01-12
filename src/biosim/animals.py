@@ -6,6 +6,7 @@ Parameters are identical for animal of the same species.
 import random
 import math
 
+
 class Animal:
     """
     Implements an animal.
@@ -44,7 +45,6 @@ class Animal:
             else:
                 cls.animal_parameters.update(new_parameters_a)
 
-
     def __init__(self, age=0, weight=None, fitness=None):
         """Create animal with age 0."""
         self.age = age
@@ -64,18 +64,15 @@ class Animal:
         elif self.fitness < 0:
             raise ValueError('Fitness must be positive')
 
-
     def age_animal(self):
         """Herbivore ages by one year."""
         self.age += 1
         self.calculate_fitness()
 
-
     def lose_weight(self):
         """Every year, the weight of an animal decreases by eta*weight"""
         self.weight -= self.animal_parameters["eta"] * self.weight
         self.fitness = self.calculate_fitness()
-
 
     def calculate_fitness(self):
         """Fitness is calculated based on age and weight using formula from task description."""
@@ -92,16 +89,13 @@ class Animal:
 
         return fitness
 
-
     def migrate(self):
         probability_of_migrating = self.animal_parameters["mu"] * self.fitness
         return random.random() < probability_of_migrating
 
-
     def calc_birth_weight(self):
         self.weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
         return self.weight
-
 
     def give_birth(self, number_of_animals_in_cell):
         """Decide whether animal gives birth. Returns True if new animal is born"""
@@ -126,7 +120,6 @@ class Animal:
                 return newborn_baby
             return None
 
-
     def dies(self):
         """An animal dies if its weight reaches zero,
         otherwise the probability of dying is omega*(1-fitness)"""
@@ -141,7 +134,7 @@ class Animal:
 
 class Herbivore(Animal):
     """
-    Implements a herbivores indivdual.
+    Implements a herbivores individual.
     """
     animal_parameters = {
         "w_birth": 8.0,
@@ -173,23 +166,22 @@ class Herbivore(Animal):
 
 
 class Carnivore(Animal):
-    animal_parameters = {
-        "w_birth": 6.0,
-        "sigma_birth": 1.0,
-        "beta": 0.75,
-        "eta": 0.125,
-        "a_half": 40.0,
-        "phi_age": 0.3,
-        "w_half": 4.0,
-        "phi_weight": 0.4,
-        "mu": 0.4,
-        "gamma": 0.8,
-        "zeta": 3.5,
-        "xi": 1.1,
-        "omega": 0.8,
-        "F": 50.0,
-        "DeltaPhiMax": 10.0,
-    }
+    animal_parameters = {"w_birth": 6.0,
+                         "sigma_birth": 1.0,
+                         "beta": 0.75,
+                         "eta": 0.125,
+                         "a_half": 40.0,
+                         "phi_age": 0.3,
+                         "w_half": 4.0,
+                         "phi_weight": 0.4,
+                         "mu": 0.4,
+                         "gamma": 0.8,
+                         "zeta": 3.5,
+                         "xi": 1.1,
+                         "omega": 0.8,
+                         "F": 50.0,
+                         "DeltaPhiMax": 10.0,
+                         }
 
     def __init__(self, age=0, weight=None, fitness=None):
         super().__init__(age, weight, fitness)
@@ -209,4 +201,3 @@ class Carnivore(Animal):
         self.weight += self.animal_parameters["beta"] * weight_killed_herbivore
         self.fitness = self.calculate_fitness()
         return self.weight
-
