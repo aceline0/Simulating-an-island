@@ -72,12 +72,14 @@ class Animal:
     def age_animal(self):
         """Herbivore ages by one year."""
         self.age += 1
+        self.calculate_fitness()
 
 
     def herbivore_eat(self, available_fodder):
         """Eating makes the weight increase by beta*amount of available_fodder"""
 
         self.weight += self.animal_parameters["beta"] * available_fodder
+        self.fitness = self.calculate_fitness()
         return self.weight
 
 
@@ -90,7 +92,8 @@ class Animal:
         else:
             probability_to_kill = 1
 
-        return random.random() > probability_to_kill
+        return random.random() < probability_to_kill
+
 
     def carnivore_eat(self, weight_killed_herbivore):
         self.weight += self.animal_parameters["beta"] * weight_killed_herbivore
@@ -101,6 +104,7 @@ class Animal:
     def lose_weight(self):
         """Every year, the weight of an animal decreases by eta*weight"""
         self.weight -= self.animal_parameters["eta"] * self.weight
+        self.calculate_fitness()
 
 
     def calculate_fitness(self):
@@ -130,6 +134,22 @@ class Animal:
         """Calculating birth birth_weight Gaussian distribution"""
         birth_weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
         return birth_weight
+
+
+    def calc_prob_to_birth(self):
+
+        check_prob = (self.animal_parameters["zeta"]
+                              * (self.animal_parameters["w_birth"]
+                                 + self.animal_parameters["sigma_birth"]))
+
+
+
+        return self.weight > check_prob and
+
+
+
+
+
 
 
     def give_birth(self, number_of_animals_in_cell):
