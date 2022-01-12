@@ -29,24 +29,20 @@ class Animal:
         ------
         ValueError, KeyError
         """
-
         for key in new_parameters_a:
             if key not in cls.animal_parameters:
                 raise KeyError('Invalid parameter name: ' + key)
-            if key == "DeltaPhiMax":
+            if key in new_parameters_a:
                 if new_parameters_a[key] < 0:
+                    raise ValueError('Parameter must be non-negative.')
+            if key == "DeltaPhiMax":
+                if new_parameters_a[key] <= 0:
                     raise ValueError('DeltaPhiMax must be strictly positive.')
             if key == "eta":
-                if new_parameters_a[key] <= 1:
+                if not new_parameters_a[key] <= 1:
                     raise ValueError('eta must be 1 or smaller than one.')
             else:
                 cls.animal_parameters.update(new_parameters_a)
-
-
-        for key in cls.animal_parameters:
-            if key in new_parameters_a:
-                if new_parameters_a[key] <= 0:
-                    raise ValueError('Parameter must be non-negative.')
 
 
     def __init__(self, age=0, weight=None, fitness=None):

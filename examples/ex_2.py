@@ -1,17 +1,35 @@
 from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.animals import Herbivore, Carnivore
 
+carn = Carnivore(2, 20)
+print(carn.fitness)
+carn.lose_weight()
+print(carn.weight)
+print(carn.fitness)
+
+
+
+
+
 herb1 = Herbivore(1, 10)
 herb2 = Herbivore(2, 20)
 herb3 = Herbivore(3, 30)
 herb4 = Herbivore(10, 50)
+
 herbs = [herb1, herb2, herb3, herb4]
 
-# for herb in herbs:
-    # fitness = herb.calculate_fitness()
-    # print(fitness)
+# herb4.set_parameters_a({"DeltaPhiMax": 0}) # should raise error
+# herb4.set_parameters_a({"DeltaPhiMax": -1}) # raises error, bbut wrong one unless second for loop is commentedo out
 
-print(herb4.fitness)
+
+
+
+
+# for herb in herbs:
+#     fitness = herb.calculate_fitness()
+#     print(fitness)
+# print(herb4.fitness)
+
 
 
 
