@@ -148,6 +148,18 @@ def test_give_birth_prob_less_than_random_value(mocker):
     assert birth is None
 
 
+def test_dies_when_weight_is_zero():
+    """
+    Test if the death function gives True when the weight of the animal is zero.
+    """
+    herbivore = Herbivore(2, 10)
+    herbivore.weight = 0
+
+    carnivore = Carnivore(20, 40)
+    carnivore.weight = 0
+    assert carnivore.dies() is True and herbivore.dies() is True
+
+
 @pytest.mark.parametrize('set_animal_parameters', [{'prob_death': 1.0}], indirect=True)
 def test_animal_certain_death(set_animal_parameters):
 
