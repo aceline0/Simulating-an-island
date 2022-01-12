@@ -4,12 +4,14 @@ from biosim.animals import Herbivore, Carnivore
 herb1 = Herbivore(1, 10)
 herb2 = Herbivore(2, 20)
 herb3 = Herbivore(3, 30)
-herbs = [herb1, herb2, herb3]
+herb4 = Herbivore(10, 50)
+herbs = [herb1, herb2, herb3, herb4]
 
-for herb in herbs:
-    fitness = herb.calculate_fitness()
+# for herb in herbs:
+    # fitness = herb.calculate_fitness()
     # print(fitness)
 
+print(herb4.fitness)
 
 
 
@@ -19,17 +21,20 @@ population = [{'age': 1, 'weight': 10.0},
               {'age': 3, 'weight': 30.0}]
 
 cell.set_population(population)
-
-
 cell.herbivore_feeding()
+
+
+# fodder_left_after_herb_has_eaten = cell.herbivore_feeding()
+# print(fodder_left_after_herb_has_eaten)
 # print(cell.herbivore_feeding().herbivores_sorted_after_fitness)
-print(cell.herbivore_feeding())
+# print(cell.herbivores)
+# print(cell.landscape_parameters)
 
-print(population[0].values())
-print(population[1].values())
-print(population[2].values())
+#print(population[0].values())
 
-
+# i def herb_feeding():
+    #         for herb in self.herbivores:
+#             herbivores_with_weight_after_eating = Herbivore.herbivore_gain_weight_after_eating()
 
 
 

@@ -104,11 +104,9 @@ class Animal:
         phi_weight = self.animal_parameters["phi_weight"]
 
         q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half)))
-        q_minus = 1 / (1 + math.exp(phi_weight * (self.weight - w_half)))
+        q_minus = 1 / (1 + math.exp(-(phi_weight * (self.weight - w_half))))
 
         fitness = q_plus * q_minus
-
-        #if not 0 <= prob_birth <= 1:
 
         return fitness
 
