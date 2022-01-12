@@ -114,11 +114,18 @@ def test_migrate():
     pass
 
 
+def test_calc_birth_weight():
+    """Testing that weight calculate method returns a positive value"""
+    herb = Herbivore(0)
+    assert herb.weight > 0
+
+
 def test_give_birth_when_animal_weight_too_little(mocker):
     """Test that animals who weights too little do not give birth.
     Deterministic like the one in test_bacteria?"""
-    mocker.patch("random.random", value=0)
-    animal = Herbivore(10, 8.0)
+    mocker.patch("random.random", return_value=2)
+    animal = Herbivore(10, 50)
+    animal.calculate_fitness()
 
     assert not animal.give_birth(10)
 
