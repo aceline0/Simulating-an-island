@@ -82,7 +82,6 @@ class Landscape:
                 herbivore.herbivore_eat()
 
 
-
     def carnivore_feeding(self):
         """When a carnivore eats, ...
         """
@@ -229,39 +228,36 @@ ini_carns = [{'age': 5,
               'weight': 20}
              for _ in range(20)]
 
-#population = [{'age': 8, 'weight': 31.0},
-#              {'age': 4, 'weight': 29.0},
-#              {'age': 7, 'weight': 24.0}]
+lowland = Lowland()
+lowland.set_population(ini_herbs, ini_carns)
+num_herbivores = []
+num_carnivores = []
 
-# lowland = Lowland()
-# lowland.set_population(ini_herbs, ini_carns)
-# num_herbivores = []
-# num_carnivores = []
-#
-# for i in range(10):
-#     lowland.herbivore_feeding()
-#     lowland.carnivore_feeding()
-#     lowland.giving_birth()
-#     lowland.aging()
-#     lowland.weight_loss()
-#     lowland.death()
-#     num_herbivores.append(lowland.get_num_herbivores())
-#     num_carnivores.append(lowland.get_num_carnivores())
-#
-# print(num_herbivores)
-# print(num_carnivores)
-#
-# plt.figure(1)
-# plt.title("Plot Antall dyr")
-# plt.plot(num_herbivores,  label='Herbivores')
-# plt.plot(num_carnivores,  label='Carnivores')
-# #plt.plot(antall_totalt,  label='Totalt amount of animals')
-# plt.xlabel('År')
-# plt.ylabel('Antall dyr')
-# plt.legend(loc='lower right')
-# plt.rcParams["figure.figsize"]=15,10
-# plt.grid()
-# plt.show()
+for i in range(10):
+    num_herbivores.append(lowland.get_num_herbivores())
+    num_carnivores.append(lowland.get_num_carnivores())
+    lowland.herbivore_feeding()
+    lowland.carnivore_feeding()
+    lowland.giving_birth()
+    lowland.aging()
+    lowland.weight_loss()
+    lowland.death()
+
+
+print(num_herbivores)
+print(num_carnivores)
+
+plt.figure(1)
+plt.title("Plot Antall dyr")
+plt.plot(num_herbivores,  label='Herbivores')
+plt.plot(num_carnivores,  label='Carnivores')
+#plt.plot(antall_totalt,  label='Totalt amount of animals')
+plt.xlabel('År')
+plt.ylabel('Antall dyr')
+plt.legend(loc='lower right')
+plt.rcParams["figure.figsize"]=15,10
+plt.grid()
+plt.show()
 
 
 
