@@ -47,6 +47,7 @@ class Landscape:
 
         for herbivore in ini_herbs:
             self.herbivores.append(Herbivore(age=herbivore['age'], weight=herbivore['weight']))
+
         for carnivore in ini_carns:
              self.carnivores.append((Carnivore(age=carnivore['age'], weight=carnivore['weight'])))
 
@@ -82,7 +83,6 @@ class Landscape:
                 available_fodder -= herbivore_apetite
             elif 0 < available_fodder < herbivore_apetite:
                 herbivore.herbivore_eat()
-
 
 
     def carnivore_feeding(self):
@@ -231,24 +231,21 @@ ini_carns = [{'age': 5,
               'weight': 20}
              for _ in range(20)]
 
-#population = [{'age': 8, 'weight': 31.0},
-#              {'age': 4, 'weight': 29.0},
-#              {'age': 7, 'weight': 24.0}]
-
 lowland = Lowland()
 lowland.set_population(ini_herbs, ini_carns)
 num_herbivores = []
 num_carnivores = []
 
 for i in range(10):
+    num_herbivores.append(lowland.get_num_herbivores())
+    num_carnivores.append(lowland.get_num_carnivores())
     lowland.herbivore_feeding()
     lowland.carnivore_feeding()
     lowland.giving_birth()
     lowland.aging()
     lowland.weight_loss()
     lowland.death()
-    num_herbivores.append(lowland.get_num_herbivores())
-    num_carnivores.append(lowland.get_num_carnivores())
+
 
 print(num_herbivores)
 print(num_carnivores)
