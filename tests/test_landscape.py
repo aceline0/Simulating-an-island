@@ -21,7 +21,7 @@ def set_parameters_l(request):
     Landscape.set_parameters_l(Landscape.landscape_parameters)
 
 
-def test_set_population(): # passed yesterday
+def test_set_population(): # passed
     """
     Test that population is larger after adding animals.
     """
@@ -38,15 +38,18 @@ def test_set_population(): # passed yesterday
 def test_get_num_herbivores(): # passed
     """Test get_num_herbivores to see if it returns
     the number of herbivores in one cell"""
-    # landscape_parameters = {'f_max': 800}
-    landscape = Lowland()
-    assert landscape.get_num_herbivores() == 0
+    cell = Lowland()
+    population = [{'species': 'Herbivore', 'age': 8, 'weight': 31.0},
+                  {'species': 'Herbivore', 'age': 4, 'weight': 29.0},
+                  {'species': 'Herbivore', 'age': 7, 'weight': 24.0}]
+    cell.set_population(population)
+    assert cell.get_num_herbivores() == len(population)
 
 
 def test_get_num_carnivores(): # passed
     """
     Test get_num_carnivores
-    :return: a passing test:)
+    :return: the length of given population
     """
     landscape = Lowland()
     assert landscape.get_num_carnivores() == 0
@@ -59,18 +62,16 @@ def test_herbivore_feeding():
     """
     cell = Lowland()
 
-    population = [{'age': 8, 'weight': 31.0},
-                  {'age': 4, 'weight': 29.0},
-                  {'age': 7, 'weight': 24.0}]
-
+    population = [{"species": "Herbivore", "age": 8, "weight": 31.0},
+                  {"species": "Herbivore", "age": 4, "weight": 29.0},
+                  {"species": "Herbivore", "age": 7, "weight": 24.0}]
     cell.set_population(population)
-    weight_before = cell.herbivores[0]
 
-    available_fodder = cell.landscape_parameters.values()[0]
-    cell.herbivore_feeding(available_fodder)
-    weight_after = cell.herbivores[0]
+    available_fodder = cell.landscape_parameters.values()
+    cell.herbivore_feeding()
+    available_fodder_after = cell.landscape_parameters.values()
 
-    assert weight_before < weight_after
+    assert available_fodder > available_fodder_after
 
 
 def test_carnivore_feeding():
@@ -86,6 +87,25 @@ def test_giving_birth(mocker):
     # herb = Herbivore(cell)
     cell.giving_birth()
     assert True
+
+def test_giving_birth_without_mocker(): # passed...but how
+    cell = Lowland()
+    population = [{"species": "Herbivore", "age": 1, "weight": 30.0},
+                  {"species": "Herbivore", "age": 2, "weight": 20.0},
+                  {"species": "Herbivore", "age": 3, "weight": 10.0},
+                  {"species": "Carnivore", "age": 1, "weight": 30.0},
+                  {"species": "Carnivore", "age": 2, "weight": 20.0},
+                  {"species": "Carnivore", "age": 3, "weight": 10.0}]
+    cell.set_population(population)
+    number_of_herbivores = cell.get_num_herbivores()
+    number_of_carnivores = cell.get_num_carnivores()
+
+    cell.giving_birth()
+    new_number_of_herbivores = cell.get_num_herbivores()
+    new_number_of_carnivores = cell.get_num_carnivores()
+
+    assert number_of_herbivores < new_number_of_herbivores \
+           and number_of_carnivores < new_number_of_carnivores
 
 
 # def test_giving_birth(mocker):

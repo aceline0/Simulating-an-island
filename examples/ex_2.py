@@ -1,22 +1,71 @@
 from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.animals import Herbivore, Carnivore
 
-carn = Carnivore(2, 20)
-print(carn.fitness)
-carn.lose_weight()
-print(carn.weight)
-print(carn.fitness)
-
-
-
-
-
-herb1 = Herbivore(1, 10)
-herb2 = Herbivore(2, 20)
-herb3 = Herbivore(3, 30)
-herb4 = Herbivore(10, 50)
-
-herbs = [herb1, herb2, herb3, herb4]
+# carn = Carnivore(2, 2, 0.375)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+# dies = carn.dies()
+# print(dies)
+#
+#
+# herb1 = Herbivore(1, 10)
+# herb2 = Herbivore(2, 20)
+# herb3 = Herbivore(3, 30)
+# herb4 = Herbivore(10, 50)
+#
+# herbs = [herb1, herb2, herb3, herb4]
 
 # herb4.set_parameters_a({"DeltaPhiMax": 0}) # should raise error
 # herb4.set_parameters_a({"DeltaPhiMax": -1}) # raises error, bbut wrong one unless second for loop is commentedo out
@@ -30,42 +79,40 @@ herbs = [herb1, herb2, herb3, herb4]
 #     print(fitness)
 # print(herb4.fitness)
 
+# ------------------------------- landscape ------------------------------- #
 
-
+# cell = Lowland()
+# population = [{'species': 'Herbivore', 'age': 8, 'weight': 31.0}]
+# p = cell.set_population(population)
+# print(p)
+# print(cell.landscape_parameters)
+# print(cell.landscape_parameters.values())
 
 cell = Lowland()
-population = [{'age': 1, 'weight': 10.0},
-              {'age': 2, 'weight': 20.0},
-              {'age': 3, 'weight': 30.0}]
+population = [{"species": "Herbivore", "age": 1, "weight": 30.0},
+              {"species": "Herbivore", "age": 2, "weight": 20.0},
+              {"species": "Herbivore", "age": 3, "weight": 10.0},
+              {"species": "Carnivore", "age": 1, "weight": 30.0},
+              {"species": "Carnivore", "age": 2, "weight": 20.0},
+              {"species": "Carnivore", "age": 3, "weight": 10.0}]
 
-cell.set_population(population)
-cell.herbivore_feeding()
+# with population2 the animals weight too little to give birth but they still do...
+population2 = [{"species": "Herbivore", "age": 1, "weight": 1},
+              {"species": "Herbivore", "age": 2, "weight": 1},
+              {"species": "Herbivore", "age": 3, "weight": 1},
+              {"species": "Carnivore", "age": 1, "weight": 1},
+              {"species": "Carnivore", "age": 2, "weight": 1},
+              {"species": "Carnivore", "age": 3, "weight": 1}]
 
+cell.set_population(population2)
+number_of_herbivores = cell.get_num_herbivores()
+number_of_carnivores = cell.get_num_carnivores()
+print(number_of_herbivores, number_of_carnivores)
 
-# fodder_left_after_herb_has_eaten = cell.herbivore_feeding()
-# print(fodder_left_after_herb_has_eaten)
-# print(cell.herbivore_feeding().herbivores_sorted_after_fitness)
-# print(cell.herbivores)
-# print(cell.landscape_parameters)
-
-#print(population[0].values())
-
-# i def herb_feeding():
-    #         for herb in self.herbivores:
-#             herbivores_with_weight_after_eating = Herbivore.herbivore_gain_weight_after_eating()
-
-
-
-
-
-
-
-
-
-
-# herbivores_sorted_after_fitness = [Herbivore(2, 30), Herbivore(1, 20)]
-# fodder = Lowland.herbivore_feeding(herbivores_sorted_after_fitness)
-# print(fodder)
+cell.giving_birth()
+new_number_of_herbivores = cell.get_num_herbivores()
+new_number_of_carnivores = cell.get_num_carnivores()
+print(new_number_of_herbivores, new_number_of_carnivores)
 
 
 
@@ -77,6 +124,15 @@ cell.herbivore_feeding()
 
 
 
+
+
+
+
+
+
+
+
+# --------------- notes from Tuesday --------------- #
 # plot amount of herb and carn for 200
 # too many animals born: forgot constrictions in birth?
 # too much food? or born with too much weight
