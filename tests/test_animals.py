@@ -18,15 +18,24 @@ SEED = 12345678  # random seed for tests
 ALPHA = 0.01
 
 
-def test_parameter_set():  # Passed
+def test_set_parameters_a():
     """
     Testing the parameter_set function are able to update parameters
     """
-
     new_parameters_a = {"a_half": 100, "F": 2}
     present_parameters_a = Herbivore.animal_parameters
     new_parameters_a = Herbivore.set_parameters_a(new_parameters_a)
     assert present_parameters_a is not new_parameters_a
+
+
+def test_set_parameters_a_value_error():
+    """
+    Testing the parameter_set function are able to update parameters
+    """
+    herb = Herbivore()
+    new_parameter = {"a_half": -2}
+    herb.set_parameters_a(new_parameter)
+    assert ValueError
 
 
 def test_animal_create():  # Passed
@@ -115,7 +124,7 @@ def test_give_birth_with_one_animal():
     assert birth_herbivore is None
 
 
-def test_give_birth():
+def test_give_birth(mocker):
     mocker.patch("random.random", value=0)
     herbivores = [Herbivore(10, 8.0) for _ in range(50)]
     Herbivore.give_birth(herbivores)
