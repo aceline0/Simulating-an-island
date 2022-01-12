@@ -34,7 +34,7 @@ class Animal:
             if key not in cls.animal_parameters:
                 raise KeyError('Invalid parameter name: ' + key)
             if key == "DeltaPhiMax":
-                if new_parameters_a[key] <= 0:
+                if new_parameters_a[key] < 0:
                     raise ValueError('DeltaPhiMax must be strictly positive.')
             if key == "eta":
                 if new_parameters_a[key] <= 1:
