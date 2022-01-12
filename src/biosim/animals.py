@@ -85,14 +85,14 @@ class Animal:
 
     def carnivore_eat(self, weight_killed_herbivore):
         self.weight += self.animal_parameters["beta"] * weight_killed_herbivore
-        self.calculate_fitness()
+        self.fitness = self.calculate_fitness()
         return self.weight
 
 
     def lose_weight(self):
         """Every year, the weight of an animal decreases by eta*weight"""
         self.weight -= self.animal_parameters["eta"] * self.weight
-        self.calculate_fitness()
+        self.fitness = self.calculate_fitness()
 
 
     def calculate_fitness(self):
