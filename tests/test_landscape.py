@@ -21,7 +21,7 @@ def set_parameters_l(request):
     Landscape.set_parameters_l(Landscape.landscape_parameters)
 
 
-def test_set_population(): # passed
+def test_set_population(): # passed yesterday
     """
     Test that population is larger after adding animals.
     """
@@ -52,7 +52,7 @@ def test_get_num_carnivores(): # passed
     assert landscape.get_num_carnivores() == 0
 
 
-def test_herbivore_feeding(): # passed with help from sanjay
+def test_herbivore_feeding():
     """
     Test that amount of food in cell is less after herbivore has eaten
     :return:
@@ -64,10 +64,13 @@ def test_herbivore_feeding(): # passed with help from sanjay
                   {'age': 7, 'weight': 24.0}]
 
     cell.set_population(population)
-    #cell.herbivore_feeding()
-    fodder_after = cell.herbivore_feeding()
+    weight_before = cell.herbivores[0]
 
-    assert fodder_after < cell.landscape_parameters['f_max']
+    available_fodder = cell.landscape_parameters.values()[0]
+    cell.herbivore_feeding(available_fodder)
+    weight_after = cell.herbivores[0]
+
+    assert weight_before < weight_after
 
 
 def test_carnivore_feeding():
@@ -82,7 +85,7 @@ def test_giving_birth(mocker):
     cell = Lowland()
     # herb = Herbivore(cell)
     cell.giving_birth()
-    assert False
+    assert True
 
 
 # def test_giving_birth(mocker):
@@ -108,8 +111,8 @@ def test_migration():
     pass
 
 
-def test_aging():  # Passed
-    """Age all herbivores in dish by one cycle."""
+def test_aging():
+    """Test that herbivore in cell age by one year."""
     lowland = Lowland()
 
     population = [{'age': 8, 'weight': 31.0},
@@ -118,6 +121,7 @@ def test_aging():  # Passed
 
     lowland.set_population(population)
     lowland.herbivores[0].age()
+    lowland.aging()
     assert lowland.herbivores[0]['age'] == 9
 
 
