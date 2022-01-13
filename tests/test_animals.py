@@ -75,7 +75,7 @@ def test_calc_prob_to_kill(mocker):
     carnivore.calc_prob_to_kill(herbivore)
     assert carnivore.calc_prob_to_kill()
 
-    # assert round(prob) == False # or: 0, is None
+    # assert round(prob) == False # or: 0, is None, carnivore.calc_prob_to_kill() is True
 
 def test_lose_weight():
     herbivore = Herbivore(0, weight=None, fitness=None)
@@ -112,12 +112,6 @@ def test_animal_fitness():
 
 def test_migrate():
     pass
-
-
-def test_calc_birth_weight():
-    """Testing that weight calculate method returns a positive value"""
-    herb = Herbivore(0)
-    assert herb.weight > 0
 
 
 def test_give_birth_when_weight_is_too_little():

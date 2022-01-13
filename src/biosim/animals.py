@@ -102,13 +102,6 @@ class Animal:
         birth_weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
         return birth_weight
 
-    #def calc_prob_birth(self, number_of_animals_in_cell):
-    #    prob_birth = min(1, self.animal_parameters["gamma"] * self.fitness * (number_of_animals_in_cell - 1))
-
-    #    if not 0 <= prob_birth <= 1:
-    #        raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
-
-    #    return random.random() < prob_birth
 
     def give_birth(self, number_of_animals_in_cell):
         """Decide whether animal gives birth. Returns True if new animal is born"""
