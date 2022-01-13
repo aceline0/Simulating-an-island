@@ -1,6 +1,7 @@
 """
 Demo of how to create an island map with legend.
 """
+import random
 
 import matplotlib.pyplot as plt
 #import numpy as np
@@ -8,17 +9,30 @@ import matplotlib.pyplot as plt
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
 
-ini_herbs = [{'species': 'Herbivore', 'age': 5, 'weight': 20} for _ in range(60)]
+seed = 123456789
+random.seed(seed)
 
-ini_carns = [{'species': 'Carnivore', 'age': 5, 'weight': 20} for _ in range(16)]
+ini_herbs = [{'species': 'Herbivore', 'age': 5, 'weight': 20} for _ in range(5)]
+
+ini_carns = [{'species': 'Carnivore', 'age': 5, 'weight': 20} for _ in range(20)]
 
 lowland = Lowland()
 lowland.set_population(ini_herbs)
-lowland.set_population(ini_carns)
 num_herbivores = []
 num_carnivores = []
 
-for i in range(100):
+for i in range(50): # should say 50
+    num_herbivores.append(lowland.get_num_herbivores())
+    num_carnivores.append(lowland.get_num_carnivores())
+    lowland.herbivore_feeding()
+    lowland.giving_birth()
+    lowland.aging()
+    lowland.weight_loss()
+    lowland.death()
+
+lowland.set_population(ini_carns)
+
+for i in range(150):
     num_herbivores.append(lowland.get_num_herbivores())
     num_carnivores.append(lowland.get_num_carnivores())
     lowland.herbivore_feeding()
@@ -27,7 +41,6 @@ for i in range(100):
     lowland.aging()
     lowland.weight_loss()
     lowland.death()
-
 
 print(num_herbivores)
 print(num_carnivores)

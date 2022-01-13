@@ -102,31 +102,34 @@ class Animal:
         birth_weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
         return birth_weight
 
-    def calc_prob_birth(self, number_of_animals_in_cell):
-        prob_birth = min(1, self.animal_parameters["gamma"] * self.fitness * (number_of_animals_in_cell - 1))
+    #def calc_prob_birth(self, number_of_animals_in_cell):
+    #    prob_birth = min(1, self.animal_parameters["gamma"] * self.fitness * (number_of_animals_in_cell - 1))
 
-        if not 0 <= prob_birth <= 1:
-            raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
+    #    if not 0 <= prob_birth <= 1:
+    #        raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
 
-        return random.random() < prob_birth
+    #    return random.random() < prob_birth
 
     def give_birth(self, number_of_animals_in_cell):
         """Decide whether animal gives birth. Returns True if new animal is born"""
 
-        check_prob = (self.animal_parameters["zeta"]
+        check_weight_demand = (self.animal_parameters["zeta"]
                       * (self.animal_parameters["w_birth"]
                          + self.animal_parameters["sigma_birth"]))
+        if self.weight < check_weight_demand:
+            return None
 
-        if self.weight < check_prob:
-            return False
+        prob_birth = min(1, self.animal_parameters["gamma"] * self.fitness * (number_of_animals_in_cell - 1))
+        if not 0 <= prob_birth <= 1:
+            raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
 
-        if self.calc_prob_birth(number_of_animals_in_cell) is True:
+        if random.random() < prob_birth:
             newborn_weight = self.calc_birth_weight()
             if self.weight - newborn_weight > 0:
                 self.weight -= self.animal_parameters["xi"] * newborn_weight
                 newborn_baby = type(self)(age=0, weight=newborn_weight)
                 return newborn_baby
-            return False
+            return None
 
     def dies(self):
         """An animal dies if its weight reaches zero,

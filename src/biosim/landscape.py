@@ -92,7 +92,7 @@ class Landscape:
             appetite = 0
             killed_herbivores = []
             for herbivore in self.herbivores:
-                if appetite < max_carn_appetite and carnivore.calc_prob_to_kill(herbivore) is True:
+                if appetite < max_carn_appetite and carnivore.calc_prob_to_kill(herbivore):
                     if appetite + herbivore.weight > max_carn_appetite:
                         weight_eaten_remaining_herbivore = max_carn_appetite - appetite
                         appetite += weight_eaten_remaining_herbivore
@@ -117,14 +117,16 @@ class Landscape:
 
         n_herb = self.get_num_herbivores()
         for herbivore in self.herbivores:
-            if herbivore.give_birth(n_herb):
-                newborn_herbivores.append(herbivore)
+            newborn_herbivore_baby = herbivore.give_birth(n_herb)
+            if newborn_herbivore_baby is not None:
+                newborn_herbivores.append(newborn_herbivore_baby)
         self.herbivores.extend(newborn_herbivores)
 
         n_carn = self.get_num_carnivores()
         for carnivore in self.carnivores:
-            if carnivore.give_birth(n_carn):
-                newborn_carnivores.append(carnivore)
+            newborn_carnivore_baby = carnivore.give_birth(n_carn)
+            if newborn_carnivore_baby is not None:
+                newborn_carnivores.append(newborn_carnivore_baby)
         self.carnivores.extend(newborn_carnivores)
 
     def migration(self):
