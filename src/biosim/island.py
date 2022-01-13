@@ -1,11 +1,37 @@
 from biosim.landscape import Lowland, Highland, Desert, Water
 
+
 # letter is a class instance, then match with x and y, two for loops (one for rows, one for columns)
 class Island:
-    """..."""
+    """Class for the island, provides information about the landscape types the island contains, where these are
+     and this class creates the island.
+    """
     def __init__(self, geogr):
         self.geogr = geogr
 
+        # self.total = total
+
+
+    def map_size(self, geogr):
+        return [len(self.geogr.splitlines()), len(self.geogr.splitlines()[0])]
+
+
+    def create_map(self):
+        """Takes a string, returns map"""
+        island_map = {}
+
+
+
+    def create_coordinates_for_map(self, geogr):
+        """Returns a dictionary, key: lowland (landscape) and value: coordinates"""
+        island_geography = {}
+        lines = self.geogr.splitlines()
+
+        for i in range(len(lines)):
+            for j in range(len(lines[i])):
+                island_geography[(i + 1, j + 1)] = [character for character in lines[i]][j]
+
+        return island_geography
 
 
     def annual_cycle(self):
@@ -23,9 +49,6 @@ class Island:
         return len(self.herbivores)
         # len(self.herbivores + self.carnivores)
 
-    def create_coordinates_for_map(self, geogr):
-        """Returns a dictionary, key: lowland (landscape) and value: coordinates"""
-        pass
 
     def set_pop_in_location(self):
         pass
@@ -43,7 +66,8 @@ class Island:
 
 
     def weight_loss(self):
-        pass
+        for animals in self.total:
+            animals.aging()
 
 
     def find_cell(self, cell_position):
@@ -62,8 +86,8 @@ class Island:
         for animal in migrating_herbivores:
             if random_neighbour_cell.values() != 'W':
                 a_list_with_animals_mooving_to_the_cell.append(animal)
-    # how do i refer to list in migration method in Lowland (line 60 in landscape)
-    # should there be more methods in landscape before this method can work?
+            # how do i refer to list in migration method in Lowland (line 60 in landscape)
+            # should there be more methods in landscape before this method can work?
 
 
 
