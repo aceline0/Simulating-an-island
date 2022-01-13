@@ -134,12 +134,21 @@ class Landscape:
         Add migrating animals to list.
         :return list with migrating herbivores
         """
-        # migrating_herbivores = []
-        #
-        # for herbivore in self.herbivores:
-        #     if herbivore.migrate() is True:
-        #         migrating_herbivores.append(herbivore)
-        # Draw number between 0 and three
+
+        migrating_herbivores = []
+
+        for herbivore in self.herbivores:
+            if herbivore.migrate()
+                migrating_herbivores.append(herbivore)
+                self.herbivores.remove(herbivore)
+
+        migrating_carnivores = []
+
+        for carnivore in self.carnivores:
+            if carnivore.migrate()
+                migrating_carnivores.append(carnivore)
+                self.carnivores.remove(carnivore)
+
         # Remove this animal from cell it migrates from. Add it to the new cell.
         # Find the naborcells, the island knows this.
         # Cell wants to know its neighbours, ask the island, witch neighbours
