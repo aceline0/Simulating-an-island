@@ -8,37 +8,50 @@ class Island:
     """
     def __init__(self, geogr):
         self.geogr = geogr
-
-        # self.total = total
+        self.map_with_landscape = self.create_map_with_landscape()
+        self.cycle = 0
 
 
     def map_size(self, geogr):
         return [len(self.geogr.splitlines()), len(self.geogr.splitlines()[0])]
 
 
-    def create_map(self):
-        """Takes a string, returns map"""
-        island_map = {}
-
-
-
     def create_coordinates_for_map(self, geogr):
         """Returns a dictionary, key: lowland (landscape) and value: coordinates"""
-        island_geography = {}
+        island_coord_and_landscape = {}
         lines = self.geogr.splitlines()
 
         for i in range(len(lines)):
             for j in range(len(lines[i])):
-                island_geography[(i + 1, j + 1)] = [character for character in lines[i]][j]
+                island_coord_and_landscape[(i + 1, j + 1)] = [character for character in lines[i]][j]
 
-        return island_geography
+        return island_coord_and_landscape
+
+
+    def create_map_with_landscape(self, island_geo):
+        """Takes the values from island_geograpy, returns map with corresponding landscape class"""
+        map_with_landscape = {}
+        island_geo = self.create_coordinates_for_map()
+
+        for key in island_geo:
+            if island_geo[key] == 'L':
+                map_with_landscape[key] = Lowland()
+            if island_geo[key] == 'H':
+                map_with_landscape[key] = Highland()
+            if island_geo[key] == 'D':
+                map_with_landscape[key] = Desert()
+            if island_geo[key] == 'W':
+                map_with_landscape[key] = Water()
+
+        return map_with_landscape
 
 
     def annual_cycle(self):
         """Update all landscape by one cycle"""
-        # for loop
-        # call on aging
-        pass
+        island_geo = self.create_coordinates_for_map()
+        all_positions = island_geo.keys()
+        for island in all_positions:
+            pass
 
 
     def count_cycles(self):
