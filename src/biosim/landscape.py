@@ -93,13 +93,14 @@ class Landscape:
             killed_herbivores = []
             for herbivore in self.herbivores:
                 if appetite <= max_carn_appetite and carnivore.calc_prob_to_kill(herbivore) is True:
-                    if appetite + herbivore.weight < max_carn_appetite:
-                        carnivore.carnivore_eat(herbivore.weight)
-                        appetite += herbivore.weight
+                    if appetite + herbivore.weight > max_carn_appetite:
+                        weight_eaten_remaining_herbivore = max_carn_appetite - appetite
+                        appetite += weight_eaten_remaining_herbivore
+                        carnivore.carnivore_eat(weight_eaten_remaining_herbivore)
                         killed_herbivores.append(herbivore)
                     else:
-                        weight_eaten_remaining_herbivore = max_carn_appetite - appetite
-                        carnivore.carnivore_eat(weight_eaten_remaining_herbivore)
+                        carnivore.carnivore_eat(herbivore.weight)
+                        appetite += herbivore.weight
                         killed_herbivores.append(herbivore)
 
             self.herbivores = [herbi for herbi in self.herbivores if not killed_herbivores]
@@ -154,11 +155,11 @@ class Landscape:
         Every year, the weight of an animal decreases.
         :return animal with its new weight????????????????????
         """
-        for herb in self.herbivores:
-            herb.lose_weight()
+        for herbivore in self.herbivores:
+            herbivore.lose_weight()
 
-        for carn in self.carnivores:
-            carn.lose_weight()
+        for carnivore in self.carnivores:
+            carnivore.lose_weight()
 
     def death(self):
         """
@@ -215,38 +216,38 @@ class Water(Landscape):
     landscape_type = 'W'
 
 
-ini_herbs = [{'species': 'Herbivore', 'age': 5, 'weight': 10} for _ in range(150)]
-
-ini_carns = [{'species': 'Carnivore', 'age': 5, 'weight': 50} for _ in range(40)]
-
-lowland = Lowland()
-lowland.set_population(ini_herbs)
-lowland.set_population(ini_carns)
-num_herbivores = []
-num_carnivores = []
-
-for i in range(10):
-    num_herbivores.append(lowland.get_num_herbivores())
-    num_carnivores.append(lowland.get_num_carnivores())
-    lowland.herbivore_feeding()
-    lowland.carnivore_feeding()
-    lowland.giving_birth()
-    lowland.aging()
-    lowland.weight_loss()
-    lowland.death()
-
-
-print(num_herbivores)
-print(num_carnivores)
-
-plt.figure(1)
-plt.title("Plot Antall dyr")
-plt.plot(num_herbivores,  label='Herbivores')
-plt.plot(num_carnivores,  label='Carnivores')
-# plt.plot(antall_totalt,  label='Totalt amount of animals')
-plt.xlabel('År')
-plt.ylabel('Antall dyr')
-plt.legend(loc='lower right')
-plt.rcParams["figure.figsize"] = 15, 10
-plt.grid()
-plt.show()
+# ini_herbs = [{'species': 'Herbivore', 'age': 5, 'weight': 10} for _ in range(150)]
+#
+# ini_carns = [{'species': 'Carnivore', 'age': 5, 'weight': 50} for _ in range(40)]
+#
+# lowland = Lowland()
+# lowland.set_population(ini_herbs)
+# lowland.set_population(ini_carns)
+# num_herbivores = []
+# num_carnivores = []
+#
+# for i in range(10):
+#     num_herbivores.append(lowland.get_num_herbivores())
+#     num_carnivores.append(lowland.get_num_carnivores())
+#     lowland.herbivore_feeding()
+#     lowland.carnivore_feeding()
+#     lowland.giving_birth()
+#     lowland.aging()
+#     lowland.weight_loss()
+#     lowland.death()
+#
+#
+# print(num_herbivores)
+# print(num_carnivores)
+#
+# plt.figure(1)
+# plt.title("Plot Antall dyr")
+# plt.plot(num_herbivores,  label='Herbivores')
+# plt.plot(num_carnivores,  label='Carnivores')
+# # plt.plot(antall_totalt,  label='Totalt amount of animals')
+# plt.xlabel('År')
+# plt.ylabel('Antall dyr')
+# plt.legend(loc='lower right')
+# plt.rcParams["figure.figsize"] = 15, 10
+# plt.grid()
+# plt.show()
