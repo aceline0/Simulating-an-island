@@ -75,7 +75,7 @@ class Landscape:
 
         for herbivore in herbivores_sorted:
             if available_fodder >= herbivore_apetite:
-                herbivore.herbivore_eat(available_fodder)
+                herbivore.herbivore_eat()
                 available_fodder -= herbivore_apetite
             elif 0 < available_fodder < herbivore_apetite:
                 herbivore.herbivore_eat()
@@ -189,7 +189,7 @@ class Lowland(Landscape):
     Subclass of Landscape.
     Provides large amounts of fodder.
     """
-    landscape_parameters = {'f_max': 20}
+    landscape_parameters = {'f_max': 800}
 
     landscape_type = 'L'
 

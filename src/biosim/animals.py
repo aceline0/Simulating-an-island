@@ -165,10 +165,10 @@ class Herbivore(Animal):
     def __init__(self, age=0, weight=None, fitness=None):
         super().__init__(age, weight, fitness)
 
-    def herbivore_eat(self, available_fodder):
+    def herbivore_eat(self):
         """Eating makes the weight increase by beta*amount of available_fodder"""
 
-        self.weight += self.animal_parameters["beta"] * available_fodder
+        self.weight += self.animal_parameters["beta"] * self.animal_parameters["F"]
         self.fitness = self.calculate_fitness()
         return self.weight
 
