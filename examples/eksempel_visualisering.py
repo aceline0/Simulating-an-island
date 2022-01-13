@@ -12,7 +12,7 @@ from biosim.landscape import Lowland, Highland, Desert, Water
 seed = 123456789
 random.seed(seed)
 
-ini_herbs = [{'species': 'Herbivore', 'age': 5, 'weight': 20} for _ in range(5)]
+ini_herbs = [{'species': 'Herbivore', 'age': 5, 'weight': 20} for _ in range(50)]
 
 ini_carns = [{'species': 'Carnivore', 'age': 5, 'weight': 20} for _ in range(20)]
 
