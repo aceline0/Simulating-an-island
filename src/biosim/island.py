@@ -1,5 +1,4 @@
 from biosim.landscape import Lowland, Highland, Desert, Water
-import textwrap
 
 
 # letter is a class instance, then match with x and y, two for loops (one for rows, one for columns)
@@ -26,8 +25,7 @@ class Island:
     def create_coordinates_for_map(self, geogr):
         """Returns a dictionary, key: lowland (landscape) and value: coordinates"""
         island_geography = {}
-        geogr = geogr.textwrap.dedent(self.geogr)
-        lines = geogr.splitlines()
+        lines = self.geogr.splitlines()
 
         for i in range(len(lines)):
             for j in range(len(lines[i])):
