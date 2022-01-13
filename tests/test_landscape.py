@@ -139,14 +139,13 @@ def test_aging():
     """Test that herbivore in cell age by one year."""
     lowland = Lowland()
 
-    population = [{'age': 8, 'weight': 31.0},
-                  {'age': 4, 'weight': 29.0},
-                  {'age': 7, 'weight': 24.0}]
+    population = [{'species': 'Herbivore', 'age': 8, 'weight': 31.0},
+                  {'species': 'Herbivore', 'age': 4, 'weight': 29.0},
+                  {'species': 'Herbivore', 'age': 7, 'weight': 24.0}]
 
     lowland.set_population(population)
-    lowland.herbivores[0].age()
     lowland.aging()
-    assert lowland.herbivores[0]['age'] == 9
+    assert lowland.herbivores[0].age == 9
 
 
 def test_weight_loss(): # passed
