@@ -93,11 +93,15 @@ class Island:
 
 
     def move_animal(self):
-        for animal in migrating_herbivores:
-            if random_neighbour_cell.values() != 'W':
-                a_list_with_animals_mooving_to_the_cell.append(animal)
-            # how do i refer to list in migration method in Lowland (line 60 in landscape)
-            # should there be more methods in landscape before this method can work?
+        for coordinate in self.island_with_landscape_properties:
+            target_cell = self.find_cell(cell_position)
+
+            moving_herbi
+            for animal in migrating_herbivores:
+                if random_neighbour_cell.values() != 'W':
+                    a_list_with_animals_mooving_to_the_cell.append(animal)
+                # how do i refer to list in migration method in Lowland (line 60 in landscape)
+                # should there be more methods in landscape before this method can work?
 
 
 
