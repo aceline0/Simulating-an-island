@@ -3,8 +3,8 @@ Demo of how to create an island map with legend.
 """
 
 import matplotlib.pyplot as plt
-import numpy as np
-import textwrap
+#import numpy as np
+#import textwrap
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
 
