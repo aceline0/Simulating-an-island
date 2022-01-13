@@ -20,31 +20,30 @@ import textwrap
 #                       for _ in range(20)]}]
 #
 #
-# island = Island()
-
-
 
 
 geogr = """\
            LOL
            LÅL
            LÆL"""
+island = Island(geogr)
 
-geogr = textwrap.dedent(geogr)
-print(geogr)
-splitted = geogr.splitlines()
-print(splitted)
-print(len(splitted))
+map = island.create_coordinates_for_map(geogr)
+print(map)
 
 
-def map_size(geogr):
-    # lenght_geogr = len(geogr.splitlines())
-    # width_geogr = len(geogr.splitlines()[0])
-    return [len(geogr.splitlines()), len(geogr.splitlines()[0])]
-
-test = map_size(geogr)
-print(test)
-
-# lenght_geogr = len(geogr.splitlines())
-# width_geogr = len(geogr.splitlines()[0])
-# print(lenght_geogr, width_geogr)
+# geogr = textwrap.dedent(geogr)
+# lines = geogr.splitlines()
+# print('the splitted geogr: ', lines)
+# print(len(lines))
+# border = lines[0] + lines[-1]
+# print(border)
+#
+#
+#
+# island_geography = {}
+# for i in range(len(lines)):
+#     for j in range(len(lines[i])):
+#         island_geography[(i + 1, j + 1)] = [character for character in lines[i]][j]
+#
+# print(island_geography)

@@ -1,4 +1,5 @@
 from biosim.landscape import Lowland, Highland, Desert, Water
+import textwrap
 
 
 # letter is a class instance, then match with x and y, two for loops (one for rows, one for columns)
@@ -8,7 +9,8 @@ class Island:
     """
     def __init__(self, geogr):
         self.geogr = geogr
-        self.total = total
+
+        # self.total = total
 
 
     def map_size(self, geogr):
@@ -20,9 +22,18 @@ class Island:
         island_map = {}
 
 
-    def create_coordinates_for_map(self):
+
+    def create_coordinates_for_map(self, geogr):
         """Returns a dictionary, key: lowland (landscape) and value: coordinates"""
-        pass
+        island_geography = {}
+        geogr = geogr.textwrap.dedent(self.geogr)
+        lines = geogr.splitlines()
+
+        for i in range(len(lines)):
+            for j in range(len(lines[i])):
+                island_geography[(i + 1, j + 1)] = [character for character in lines[i]][j]
+
+        return island_geography
 
 
     def annual_cycle(self):
