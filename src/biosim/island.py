@@ -6,17 +6,14 @@ class Island:
     """Class for the island, provides information about the landscape types the island contains, where these are
      and this class creates the island.
     """
-    def __init__(self, geogr):
-        self.geogr = geogr
-        self.map_with_landscape = self.create_map_with_landscape()
+    def __init__(self, geogr_input):
+        self.geogr = geogr_input
+        self.island_with_coordinates = self.map_with_coordinates()
+        self.island_with_landscape = self.map_with_landscape()
         self.cycle = 0
 
 
-    def map_size(self, geogr):
-        return [len(self.geogr.splitlines()), len(self.geogr.splitlines()[0])]
-
-
-    def create_coordinates_for_map(self, geogr):
+    def map_with_coordinates(self):
         """Returns a dictionary, key: lowland (landscape) and value: coordinates"""
         island_coord_and_landscape = {}
         lines = self.geogr.splitlines()
@@ -28,10 +25,10 @@ class Island:
         return island_coord_and_landscape
 
 
-    def create_map_with_landscape(self, island_geo):
-        """Takes the values from island_geograpy, returns map with corresponding landscape class"""
+    def map_with_landscape(self):
+        """Takes the values from island_geography, returns map with corresponding landscape class"""
         map_with_landscape = {}
-        island_geo = self.create_coordinates_for_map()
+        island_geo = self.map_with_coordinates()
 
         for key in island_geo:
             if island_geo[key] == 'L':
@@ -48,7 +45,7 @@ class Island:
 
     def annual_cycle(self):
         """Update all landscape by one cycle"""
-        island_geo = self.create_coordinates_for_map()
+        island_geo = self.map_with_coordinates()
         all_positions = island_geo.keys()
         for island in all_positions:
             pass

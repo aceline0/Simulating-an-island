@@ -23,27 +23,29 @@ import textwrap
 
 
 geogr = """\
-           LOL
-           LÅL
-           LÆL"""
+           WWWWW
+           WLLLW
+           WLHDW
+           WLHDW
+           WWWWW
+           """
+geogr = textwrap.dedent(geogr)
 island = Island(geogr)
 
-map = island.create_coordinates_for_map(geogr)
-print(map)
+map = island.map_with_coordinates()
+#print(map)
+
+map_with_land = island.map_with_landscape()
+print(map_with_land)
 
 
-# geogr = textwrap.dedent(geogr)
-# lines = geogr.splitlines()
-# print('the splitted geogr: ', lines)
-# print(len(lines))
-# border = lines[0] + lines[-1]
-# print(border)
-#
-#
-#
-# island_geography = {}
-# for i in range(len(lines)):
-#     for j in range(len(lines[i])):
-#         island_geography[(i + 1, j + 1)] = [character for character in lines[i]][j]
-#
-# print(island_geography)
+
+
+
+
+
+
+def map_size(geogr):
+    return [len(geogr.splitlines()), len(geogr.splitlines()[0])]
+
+
