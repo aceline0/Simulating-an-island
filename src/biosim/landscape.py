@@ -92,7 +92,7 @@ class Landscape:
             appetite = 0
             killed_herbivores = []
             for herbivore in self.herbivores:
-                if appetite <= max_carn_appetite and carnivore.calc_prob_to_kill(herbivore) is True:
+                if appetite < max_carn_appetite and carnivore.calc_prob_to_kill(herbivore) is True:
                     if appetite + herbivore.weight > max_carn_appetite:
                         weight_eaten_remaining_herbivore = max_carn_appetite - appetite
                         appetite += weight_eaten_remaining_herbivore
@@ -103,7 +103,7 @@ class Landscape:
                         appetite += herbivore.weight
                         killed_herbivores.append(herbivore)
 
-            self.herbivores = [herbi for herbi in self.herbivores if not killed_herbivores]
+            self.herbivores = [herbi for herbi in self.herbivores if herbi not in killed_herbivores]
 
     def giving_birth(self):
         """ Animals can mate under following conditions
@@ -117,14 +117,14 @@ class Landscape:
 
         n_herb = self.get_num_herbivores()
         for herbivore in self.herbivores:
-            herbivore.give_birth(n_herb)
-            newborn_herbivores.append(herbivore)
+            if herbivore.give_birth(n_herb):
+                newborn_herbivores.append(herbivore)
         self.herbivores.extend(newborn_herbivores)
 
         n_carn = self.get_num_carnivores()
         for carnivore in self.carnivores:
-            carnivore.give_birth(n_carn)
-            newborn_carnivores.append(carnivore)
+            if carnivore.give_birth(n_carn):
+                newborn_carnivores.append(carnivore)
         self.carnivores.extend(newborn_carnivores)
 
     def migration(self):
@@ -137,6 +137,15 @@ class Landscape:
         # for herbivore in self.herbivores:
         #     if herbivore.migrate() is True:
         #         migrating_herbivores.append(herbivore)
+        # Draw number between 0 and three
+        # Remove this animal from cell it migrates from. Add it to the new cell.
+        # Find the naborcells, the island knows this.
+        # Cell wants to know its neighbours, ask the island, witch neighbours
+        # Island sends a list with neighbours that the cell has
+        # In the cell we can pick one of those, lets say we pick one dest
+        # The current cell would say to the target cell: take this animal
+        # The destination cell would add it to its population
+        # If that cell is water, the water cell should refuse to take in the animal
         pass
 
     def aging(self):
@@ -166,14 +175,13 @@ class Landscape:
         Remove dying animals.
         :return list with dead animals
         """
-        for herbi in self.herbivores[:]:
+        for herbi in self.herbivores:
             if herbi.dies():
                 self.herbivores.remove(herbi)
 
-        # def survivors(animal):
-        #   return [herbi for herbi in animal if not herbi.death()]
-
-        # self.herbivores = survivors(self.herbivores)
+        for carni in self.carnivores:
+            if carni.dies():
+                self.carnivores.remove(carni)
 
 
 class Lowland(Landscape):
@@ -214,40 +222,3 @@ class Water(Landscape):
     landscape_parameters = {'f_max': 0}
 
     landscape_type = 'W'
-
-
-# ini_herbs = [{'species': 'Herbivore', 'age': 5, 'weight': 10} for _ in range(150)]
-#
-# ini_carns = [{'species': 'Carnivore', 'age': 5, 'weight': 50} for _ in range(40)]
-#
-# lowland = Lowland()
-# lowland.set_population(ini_herbs)
-# lowland.set_population(ini_carns)
-# num_herbivores = []
-# num_carnivores = []
-#
-# for i in range(10):
-#     num_herbivores.append(lowland.get_num_herbivores())
-#     num_carnivores.append(lowland.get_num_carnivores())
-#     lowland.herbivore_feeding()
-#     lowland.carnivore_feeding()
-#     lowland.giving_birth()
-#     lowland.aging()
-#     lowland.weight_loss()
-#     lowland.death()
-#
-#
-# print(num_herbivores)
-# print(num_carnivores)
-#
-# plt.figure(1)
-# plt.title("Plot Antall dyr")
-# plt.plot(num_herbivores,  label='Herbivores')
-# plt.plot(num_carnivores,  label='Carnivores')
-# # plt.plot(antall_totalt,  label='Totalt amount of animals')
-# plt.xlabel('År')
-# plt.ylabel('Antall dyr')
-# plt.legend(loc='lower right')
-# plt.rcParams["figure.figsize"] = 15, 10
-# plt.grid()
-# plt.show()

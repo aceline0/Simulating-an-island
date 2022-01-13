@@ -81,22 +81,26 @@ class Animal:
         phi_age = self.animal_parameters["phi_age"]
         w_half = self.animal_parameters["w_half"]
         phi_weight = self.animal_parameters["phi_weight"]
-
-        q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half)))
-        q_minus = 1 / (1 + math.exp(-(phi_weight * (self.weight - w_half))))
+        try:
+            q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half)))
+            q_minus = 1 / (1 + math.exp((-phi_weight) * (self.weight - w_half)))
+        except OverflowError:
+            print("overflow")
+            print(phi_age, self.age, a_half, phi_weight, self.weight, w_half)
 
         fitness = q_plus * q_minus
+        self.fitness = fitness
 
-        return fitness
+        return self.fitness
 
     def migrate(self):
         probability_of_migrating = self.animal_parameters["mu"] * self.fitness
         return random.random() < probability_of_migrating
 
-    def calc_birth_weight(self):
-        self.weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
-        return self.weight
 
+    def calc_birth_weight(self):
+        birth_weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
+        return birth_weight
 
     def calc_prob_birth(self, number_of_animals_in_cell):
         prob_birth = min(1, self.animal_parameters["gamma"] * self.fitness * (number_of_animals_in_cell - 1))
@@ -106,7 +110,6 @@ class Animal:
 
         return random.random() < prob_birth
 
-
     def give_birth(self, number_of_animals_in_cell):
         """Decide whether animal gives birth. Returns True if new animal is born"""
 
@@ -115,20 +118,15 @@ class Animal:
                          + self.animal_parameters["sigma_birth"]))
 
         if self.weight < check_prob:
-            return None
-
-        # prob_birth = min(1, self.animal_parameters["gamma"] * self.fitness * (number_of_animals_in_cell - 1))
-        #
-        # if not 0 <= prob_birth <= 1:
-        #     raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
+            return False
 
         if self.calc_prob_birth(number_of_animals_in_cell) is True:
             newborn_weight = self.calc_birth_weight()
             if self.weight - newborn_weight > 0:
                 self.weight -= self.animal_parameters["xi"] * newborn_weight
-                newborn_baby = self.__init__(age=0, weight=newborn_weight, fitness=None)
+                newborn_baby = type(self)(age=0, weight=newborn_weight)
                 return newborn_baby
-            return None
+            return False
 
     def dies(self):
         """An animal dies if its weight reaches zero,
