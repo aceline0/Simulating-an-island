@@ -52,7 +52,7 @@ class Island:
 
 
     def count_cycles(self):
-        pass
+        self.cycle += 1
 
 
     def counting_animals_in_pop(self):
