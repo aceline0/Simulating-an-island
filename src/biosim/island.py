@@ -1,15 +1,17 @@
-from .landscape import Lowland
+from biosim.landscape import Lowland, Highland, Desert, Water
 
+# letter is a class instance, then match with x and y, two for loops (one for rows, one for columns)
 class Island:
     """..."""
     def __init__(self, geogr):
         self.geogr = geogr
-        self.number_of_herbivore_pop = []
-        # self.years = years
 
 
-    def annual_cycle():
-        #call on aging: Lowland.aging()
+
+    def annual_cycle(self):
+        """Update all landscape by one cycle"""
+        # for loop
+        # call on aging
         pass
 
 
