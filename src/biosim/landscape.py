@@ -138,14 +138,14 @@ class Landscape:
         migrating_herbivores = []
 
         for herbivore in self.herbivores:
-            if herbivore.migrate()
+            if herbivore.migrate():
                 migrating_herbivores.append(herbivore)
                 self.herbivores.remove(herbivore)
 
         migrating_carnivores = []
 
         for carnivore in self.carnivores:
-            if carnivore.migrate()
+            if carnivore.migrate():
                 migrating_carnivores.append(carnivore)
                 self.carnivores.remove(carnivore)
 
