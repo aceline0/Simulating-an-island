@@ -12,7 +12,6 @@ class Island:
         self.island_with_landscape = self.map_with_landscape()
         self.cycle = 0
 
-
     def map_with_coordinates(self):
         """Returns a dictionary, key: lowland (landscape) and value: coordinates"""
         island_coord_and_landscape = {}
@@ -23,7 +22,6 @@ class Island:
                 island_coord_and_landscape[(i + 1, j + 1)] = [character for character in lines[i]][j]
 
         return island_coord_and_landscape
-
 
     def map_with_landscape(self):
         """Takes the values from island_geography, returns map with corresponding landscape class"""
@@ -42,7 +40,6 @@ class Island:
 
         return map_with_landscape
 
-
     def annual_cycle(self):
         """Update all landscape by one cycle"""
         island_geo = self.map_with_coordinates()
@@ -50,37 +47,30 @@ class Island:
         for island in all_positions:
             pass
 
-
     def count_cycles(self):
         self.cycle += 1
-
 
     def counting_animals_in_pop(self):
         return len(self.herbivores)
         # len(self.herbivores + self.carnivores)
 
-
     def set_pop_in_location(self):
         pass
-
 
     def age_the_animals(self):
         # for animal in self.landscape
         #     animal.aging += 1
         pass
 
-
     def feed_the_animal(self):
         # call on herbivore_feeding from Lowland
         pass
-
 
     def weight_loss(self):
         for animals in self.total:
             animals.aging()
 
-
-    def find_cell(self, cell_position):
+    def find_random_neighbour_cell(self, cell_position):
         """Find which cell each migrating animal will move to"""
         x = cell_position[1]
         y = cell_position[0]
@@ -91,19 +81,19 @@ class Island:
         random_neighbour_cell = random.choice(neighbour_cells)
         return random_neighbour_cell
 
-
     def move_animal(self):
         for coordinate in self.island_with_landscape_properties:
-            target_cell = self.find_cell(cell_position)
+            target_cell = self.find_random_neighbour_cell(cell_position)
 
-            moving_herbi
-            for animal in migrating_herbivores:
-                if random_neighbour_cell.values() != 'W':
-                    a_list_with_animals_mooving_to_the_cell.append(animal)
-                # how do i refer to list in migration method in Lowland (line 60 in landscape)
-                # should there be more methods in landscape before this method can work?
+            migrating_herbivores = self.island_with_landscape[coordinate].migration()
+            for herbivore in migrating_herbivores:
+                if target_cell.values() != 'W':
+                    self.island_with_landscape[target_cell].append(herbivore)
 
-
+            migrating_carnivores = self.island_with_landscape[coordinate].migration()
+            for carnivore in migrating_carnivores:
+                if target_cell.values() != 'W':
+                    self.island_with_landscape[target_cell].append(carnivore)
 
     def procreate(self):
         pass
