@@ -5,6 +5,7 @@ Template for BioSim class.
 # The material in this file is licensed under the BSD 3-clause license
 # https://opensource.org/licenses/BSD-3-Clause
 # (C) Copyright 2021 Hans Ekkehard Plesser / NMBU
+import random
 
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
@@ -49,7 +50,10 @@ class BioSim:
 
         img_dir and img_base must either be both None or both strings.
         """
-        self.Island = Island.map_with_landscape(island_map)
+        random.seed(seed)
+        self.island_map = island_map
+        self.ini_pop = ini_pop
+        self.island = Island(self.island_map)
 
     def set_animal_parameters(self, species, params):
         """
@@ -102,14 +106,16 @@ class BioSim:
 
     @property
     def num_animals(self):
-        """Total number of herbivores on island."""
-        total_num_animal = 0
-        for cell in self.something:
-            Island.get_num_herbivores_in_cell() + Island.get_num_carnivores_in_cell()
+        """Total number of animals on island."""
+        num_animals = 0
+#        for cell in self.island
+ #           num_animals +=
+
 
     @property
     def num_animals_per_species(self):
         """Number of herbivores per species in island, as dictionary."""
+
 
 
     def make_movie(self):
