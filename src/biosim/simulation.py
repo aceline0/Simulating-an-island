@@ -6,8 +6,8 @@ Template for BioSim class.
 # https://opensource.org/licenses/BSD-3-Clause
 # (C) Copyright 2021 Hans Ekkehard Plesser / NMBU
 
-from biosim.animals import Herbivore
-from biosim.landscape import Lowland
+from biosim.animals import Herbivore, Carnivore
+from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.island import Island
 
 class BioSim:
@@ -57,6 +57,13 @@ class BioSim:
         :param species: String, name of animal species
         :param params: Dict with valid parameter specification for species
         """
+        species = {"Herbivores": Herbivore,
+                   "Carnivores": Carni}
+        if species == "Herbivores"
+            Herbivore.set_parameters_a(params)
+
+        if species == "Carnivores"
+            Carnivore.set_parameters_a(params)
 
     def set_landscape_parameters(self, landscape, params):
         """
@@ -72,7 +79,8 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
-        Island.annual_cycle()
+        for year in range(num_years):
+
 
 
     def add_population(self, population):
