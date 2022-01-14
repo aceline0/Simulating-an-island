@@ -57,12 +57,10 @@ class BioSim:
         :param species: String, name of animal species
         :param params: Dict with valid parameter specification for species
         """
-        species = {"Herbivores": Herbivore,
-                   "Carnivores": Carni}
-        if species == "Herbivores"
+        if species == "Herbivores":
             Herbivore.set_parameters_a(params)
 
-        if species == "Carnivores"
+        if species == "Carnivores":
             Carnivore.set_parameters_a(params)
 
     def set_landscape_parameters(self, landscape, params):
@@ -72,6 +70,14 @@ class BioSim:
         :param landscape: String, code letter for landscape
         :param params: Dict with valid parameter specification for landscape
         """
+        if landscape == "L":
+            Lowland.set_parameters_l(params)
+        if landscape == "H":
+            Highland.set_parameters_l(params)
+        if landscape == "D":
+            Desert.set_parameters_l(params)
+        if landscape == "W":
+            Water.set_parameters_l(params)
 
     def simulate(self, num_years):
         """
@@ -93,10 +99,12 @@ class BioSim:
     @property
     def year(self):
         """Last year simulated."""
+        pass
 
     @property
     def num_animals(self):
         """Total number of herbivores on island."""
+        total_num_animal =
 
     @property
     def num_animals_per_species(self):
