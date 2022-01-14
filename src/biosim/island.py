@@ -62,11 +62,13 @@ class Island:
     def count_cycles(self):
         self.cycle += 1
 
-    def num_animals_in_cell(self, coord):
+    def get_num_herbivores_in_cell(self, coord):
         num_herbivores_in_cell = self.island_with_landscape[coord].get_num_herbivores()
-        num_carnivores_in_cell = self.island_with_landscape[coord].get_num_carnivores()
+        return num_herbivores_in_cell
 
-        return num_herbivores_in_cell, num_carnivores_in_cell
+    def get_num_carnivores_in_cell(self, coord):
+        num_carnivores_in_cell = self.island_with_landscape[coord].get_num_carnivores()
+        return num_carnivores_in_cell
 
     def set_pop_in_location(self, pop):
 
