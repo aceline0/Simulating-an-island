@@ -129,7 +129,7 @@ class Landscape:
                 newborn_carnivores.append(newborn_carnivore_baby)
         self.carnivores.extend(newborn_carnivores)
 
-    def migration(self):
+    def migrate_herbivores(self):
         """
         Add migrating animals to list.
         :return list with migrating herbivores
@@ -141,11 +141,18 @@ class Landscape:
             if herbivore.migrate():
                 herbivores_wants_to_move.append(herbivore)
 
+        return herbivores_wants_to_move
+
+    def migrate_carnivores(self):
+
         carnivores_wants_to_move = []
 
         for carnivore in self.carnivores:
             if carnivore.migrate():
                 carnivores_wants_to_move.append(carnivore)
+
+        return carnivores_wants_to_move
+
 
         # Remove this animal from cell it migrates from. Add it to the new cell.
         # Find the naborcells, the island knows this.
@@ -155,7 +162,6 @@ class Landscape:
         # The current cell would say to the target cell: take this animal
         # The destination cell would add it to its population
         # If that cell is water, the water cell should refuse to take in the animal
-        return herbivores_wants_to_move, carnivores_wants_to_move
 
     def aging(self):
         """
