@@ -41,11 +41,23 @@ class Island:
         return map_with_landscape
 
     def annual_cycle(self):
-        # """Update all landscape by one cycle"""
-        # island_geo = self.map_with_coordinates()
-        # all_positions = island_geo.keys()
-        # for island in all_positions:
-        pass
+        """Update all landscape by one cycle"""
+        # for all_cells in self.island_with_landscape.values():
+        #     all_cells.herbivore_feeding()
+        #     all_cells.carnivore_feeding()
+        #     all_cells.giving_birth()
+        #     self.move_animal()
+        #     all_cells.aging()
+        #     all_cells.weight_loss()
+        #     all_cells.death()
+        for cell_coord in self.island_with_landscape:
+            self.island_with_landscape[cell_coord].herbivore_feeding()
+            self.island_with_landscape[cell_coord].carnivore_feeding()
+            self.island_with_landscape[cell_coord].giving_birth()
+            self.move_animal(cell_coord)
+            self.island_with_landscape[cell_coord].aging()
+            self.island_with_landscape[cell_coord].weight_loss()
+            self.island_with_landscape[cell_coord].death()
 
     def count_cycles(self):
         self.cycle += 1
@@ -62,19 +74,6 @@ class Island:
             pop = animal["pop"]
             loc = animal["loc"]
             self.island_with_landscape[loc].set_population(pop)
-
-    def age_the_animals(self):
-        # for animal in self.landscape
-        #     animal.aging += 1
-        pass
-
-    def feed_the_animal(self):
-        # call on herbivore_feeding from Lowland
-        pass
-
-    def weight_loss(self):
-        for animals in self.total:
-            animals.aging()
 
     @staticmethod
     def find_random_neighbour_cell(coordinate):
@@ -103,6 +102,3 @@ class Island:
             if self.island_with_landscape[target_cell].landscape_type != 'W':
                 self.island_with_landscape[target_cell].carnivores.append(carnivore)
                 self.island_with_landscape[current_position].carnivores.remove(carnivore)
-
-    def procreate(self):
-        pass
