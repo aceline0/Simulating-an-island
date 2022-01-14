@@ -155,7 +155,7 @@ class Landscape:
         # The current cell would say to the target cell: take this animal
         # The destination cell would add it to its population
         # If that cell is water, the water cell should refuse to take in the animal
-        pass
+        return herbivores_wants_to_move, carnivores_wants_to_move
 
     def aging(self):
         """

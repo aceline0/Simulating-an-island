@@ -50,11 +50,14 @@ class Island:
     def count_cycles(self):
         self.cycle += 1
 
-    def counting_animals_in_pop(self):
-        return len(self.herbivores)
-        # len(self.herbivores + self.carnivores)
+    def num_animals_in_cell(self, coord):
+        num_herbivores_in_cell = self.island_with_landscape[coord].get_num_herbivores()
+        num_carnivores_in_cell = self.island_with_landscape[coord].get_num_carnivores()
+
+        return num_herbivores_in_cell, num_carnivores_in_cell
 
     def set_pop_in_location(self, pop):
+
         for animal in pop:
             pop = animal["pop"]
             loc = animal["loc"]
@@ -86,18 +89,18 @@ class Island:
         return random_neighbour_cell
 
     def move_animal(self):
-        for coordinate in self.island_with_landscape_properties:
+
+        for coordinate in self.island_with_landscape:
             target_cell = self.find_random_neighbour_cell(coordinate)
-            target_cell = self.
 
             herbivores_wants_to_move = self.island_with_landscape[coordinate].migration()
             for herbivore in herbivores_wants_to_move:
-                if target_cell.values() != 'W':
+                if self.island_with_landscape[target_cell].landscape_type != 'W':
                     self.island_with_landscape[target_cell].append(herbivore)
 
             carnivores_wants_to_move = self.island_with_landscape[coordinate].migration()
             for carnivore in carnivores_wants_to_move:
-                if target_cell.values() != 'W':
+                if self.island_with_landscape[target_cell].landscape_type != 'W':
                     self.island_with_landscape[target_cell].append(carnivore)
 
     def procreate(self):

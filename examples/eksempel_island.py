@@ -7,7 +7,7 @@ from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.island import Island
 
-geogr_input = """\
+geogr = """\
                WWWWWWWWWWWWWWWWWWWWW
                WWWWWWWWHWWWWLLLLLLLW
                WHHHHHLLLLWWLLLLLLLWW
@@ -22,7 +22,18 @@ geogr_input = """\
                WWWHHHHLLLLLLLWWWWWWW
                WWWWWWWWWWWWWWWWWWWWW"""
 
-geogr_input
+geogr_input = textwrap.dedent(geogr)
 island = Island(geogr_input)
 
-print(island.find_random_neighbour_cell((2, 2)))
+ini_herbs = [{'loc': (10, 10),
+              'pop': [{'species': 'Herbivore',
+                       'age': 5,
+                       'weight': 20}
+                      for _ in range(150)]}]
+
+print(island.find_random_neighbour_cell((10, 10)))
+
+island.set_pop_in_location(ini_herbs)
+print(island.num_animals_in_cell((10, 10)))
+island.move_animal()
+print(island.num_animals_in_cell((10, 10)))
