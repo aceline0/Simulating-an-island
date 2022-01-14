@@ -41,11 +41,11 @@ class Island:
         return map_with_landscape
 
     def annual_cycle(self):
-        """Update all landscape by one cycle"""
-        island_geo = self.map_with_coordinates()
-        all_positions = island_geo.keys()
-        for island in all_positions:
-            pass
+        # """Update all landscape by one cycle"""
+        # island_geo = self.map_with_coordinates()
+        # all_positions = island_geo.keys()
+        # for island in all_positions:
+        pass
 
     def count_cycles(self):
         self.cycle += 1
@@ -70,31 +70,31 @@ class Island:
         for animals in self.total:
             animals.aging()
 
-    def find_random_neighbour_cell(self, cell_position):
+    @staticmethod
+    def find_random_neighbour_cell(coordinate):
         """Find which cell each migrating animal will move to"""
-        x = cell_position[1]
-        y = cell_position[0]
-        # cell_position is the key (containing a tuple) in the data structure (dict) for representing cells that forms the island
+        x = coordinate[1]
+        y = coordinate[0]
 
         neighbour_cells = [(y + 1,     x), (y - 1, x),
                            (y,     x + 1), (y,      - 1)]
+
         random_neighbour_cell = random.choice(neighbour_cells)
         return random_neighbour_cell
 
     def move_animal(self):
         for coordinate in self.island_with_landscape_properties:
-            target_cell = self.find_random_neighbour_cell(cell_position)
+            target_cell = self.find_random_neighbour_cell(coordinate)
 
-            migrating_herbivores = self.island_with_landscape[coordinate].migration()
-            for herbivore in migrating_herbivores:
+            herbivores_wants_to_move = self.island_with_landscape[coordinate].migration()
+            for herbivore in herbivores_wants_to_move:
                 if target_cell.values() != 'W':
                     self.island_with_landscape[target_cell].append(herbivore)
 
-            migrating_carnivores = self.island_with_landscape[coordinate].migration()
-            for carnivore in migrating_carnivores:
+            carnivores_wants_to_move = self.island_with_landscape[coordinate].migration()
+            for carnivore in carnivores_wants_to_move:
                 if target_cell.values() != 'W':
                     self.island_with_landscape[target_cell].append(carnivore)
 
     def procreate(self):
         pass
-

@@ -135,19 +135,17 @@ class Landscape:
         :return list with migrating herbivores
         """
 
-        migrating_herbivores = []
+        herbivores_wants_to_move = []
 
         for herbivore in self.herbivores:
-            if herbivore.migrate()
-                migrating_herbivores.append(herbivore)
-                self.herbivores.remove(herbivore)
+            if herbivore.migrate():
+                herbivores_wants_to_move.append(herbivore)
 
-        migrating_carnivores = []
+        carnivores_wants_to_move = []
 
         for carnivore in self.carnivores:
-            if carnivore.migrate()
-                migrating_carnivores.append(carnivore)
-                self.carnivores.remove(carnivore)
+            if carnivore.migrate():
+                carnivores_wants_to_move.append(carnivore)
 
         # Remove this animal from cell it migrates from. Add it to the new cell.
         # Find the naborcells, the island knows this.
