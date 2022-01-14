@@ -70,6 +70,11 @@ class Island:
         num_carnivores_in_cell = self.island_with_landscape[coord].get_num_carnivores()
         return num_carnivores_in_cell
 
+    def get_num_animals_in_cell(self, coord):
+        num_animals_in_cell = self.island_with_landscape[coord].get_num_carnivores() \
+                                + self.island_with_landscape[coord].get_num_herbivores()
+        return num_animals_in_cell
+
     def set_pop_in_location(self, pop):
 
         for animal in pop:
@@ -104,3 +109,5 @@ class Island:
             if self.island_with_landscape[target_cell].landscape_type != 'W':
                 self.island_with_landscape[target_cell].carnivores.append(carnivore)
                 self.island_with_landscape[current_position].carnivores.remove(carnivore)
+
+    # Collect heat map data
