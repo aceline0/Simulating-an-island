@@ -52,8 +52,9 @@ class BioSim:
         """
         random.seed(seed)
         self.island_map = island_map
-        self.ini_pop = ini_pop
         self.island = Island(self.island_map)
+        self.ini_pop = self.add_population(ini_pop)
+
 
     def set_animal_parameters(self, species, params):
         """

@@ -31,7 +31,7 @@ ini_carns = [{'loc': (3, 3),
 # print(island.find_random_neighbour_cell((3, 3)))
 
 island.set_pop_in_location(ini_herbs)
-print(island.num_animals_in_cell((3, 3)))
+print(island.get_num_herbivores_in_cell((3, 3)))
 
 island.move_animal((3, 3))
 print(island.num_animals_in_cell((3, 3)))
