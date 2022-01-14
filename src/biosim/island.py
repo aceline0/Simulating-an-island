@@ -1,6 +1,7 @@
 from biosim.landscape import Lowland, Highland, Desert, Water
 import random
 
+# method for extract heat map data for vizulation
 # letter is a class instance, then match with x and y, two for loops (one for rows, one for columns)
 class Island:
     """Class for the island, provides information about the landscape types the island contains, where these are
