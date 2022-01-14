@@ -49,6 +49,7 @@ class BioSim:
 
         img_dir and img_base must either be both None or both strings.
         """
+        self.Island = Island.map_with_landscape(island_map)
 
     def set_animal_parameters(self, species, params):
         """
@@ -85,9 +86,6 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
-        for year in range(num_years):
-
-
 
     def add_population(self, population):
         """
@@ -95,6 +93,7 @@ class BioSim:
 
         :param population: List of dictionaries specifying population
         """
+        Island.set_pop_in_location(population)
 
     @property
     def year(self):
@@ -104,11 +103,14 @@ class BioSim:
     @property
     def num_animals(self):
         """Total number of herbivores on island."""
-        total_num_animal =
+        total_num_animal = 0
+        for cell in self.something:
+            Island.get_num_herbivores_in_cell() + Island.get_num_carnivores_in_cell()
 
     @property
     def num_animals_per_species(self):
         """Number of herbivores per species in island, as dictionary."""
+
 
     def make_movie(self):
         """Create MPEG4 movie from visualization images saved."""
