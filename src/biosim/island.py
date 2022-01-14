@@ -1,5 +1,5 @@
 from biosim.landscape import Lowland, Highland, Desert, Water
-
+import random
 
 # letter is a class instance, then match with x and y, two for loops (one for rows, one for columns)
 class Island:
@@ -85,6 +85,7 @@ class Island:
     def move_animal(self):
         for coordinate in self.island_with_landscape_properties:
             target_cell = self.find_random_neighbour_cell(coordinate)
+            target_cell = self.
 
             herbivores_wants_to_move = self.island_with_landscape[coordinate].migration()
             for herbivore in herbivores_wants_to_move:
