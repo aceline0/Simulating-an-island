@@ -97,7 +97,7 @@ class BioSim:
 
         :param population: List of dictionaries specifying population
         """
-        Island.set_pop_in_location(population)
+        self.island.set_pop_in_location(population)
 
     @property
     def year(self):
