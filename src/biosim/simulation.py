@@ -49,7 +49,7 @@ class BioSim:
 
         img_dir and img_base must either be both None or both strings.
         """
-        self.Island = Island.map_with_landscape(island_map)
+        self.island = Island.map_with_landscape(island_map)
 
     def set_animal_parameters(self, species, params):
         """
@@ -98,19 +98,24 @@ class BioSim:
     @property
     def year(self):
         """Last year simulated."""
-        pass
+        # for year in range(num_years):
+        #     Island.annual_cycle()
 
     @property
     def num_animals(self):
-        """Total number of herbivores on island."""
+        """Total number of animals on island."""
         total_num_animal = 0
         for cell in self.something:
             Island.get_num_herbivores_in_cell() + Island.get_num_carnivores_in_cell()
 
     @property
     def num_animals_per_species(self):
-        """Number of herbivores per species in island, as dictionary."""
-
+        """Number of animals per species in island, as dictionary."""
+        num_animals_dict = {"Herbivore": 0, "Carnivore": 0} # is there a more general way to do this, f.ex. with if statemants?
+        for cell in self.island:
+            num_animals_dict["Herbivore"] += len(self.island[cell].get_num_herbivores())
+            num_animals_dict["Carnivore"] += len(self.island[cell].get_num_carnivores())
+        return num_animals_dict
 
     def make_movie(self):
         """Create MPEG4 movie from visualization images saved."""
