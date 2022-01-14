@@ -80,8 +80,7 @@ class BioSim:
         :param num_years: number of years to simulate
         """
         for year in range(num_years):
-
-
+            Island.annual_cycle()
 
     def add_population(self, population):
         """
@@ -89,6 +88,7 @@ class BioSim:
 
         :param population: List of dictionaries specifying population
         """
+        Island.set_pop_in_location(population)
 
     @property
     def year(self):
