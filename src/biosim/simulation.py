@@ -9,6 +9,7 @@ Template for BioSim class.
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.island import Island
+import random
 
 class BioSim:
     def __init__(self, island_map, ini_pop, seed,
