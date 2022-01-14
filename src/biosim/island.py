@@ -83,7 +83,7 @@ class Island:
         y = coordinate[0]
 
         neighbour_cells = [(y + 1,     x), (y - 1, x),
-                           (y,     x + 1), (y,      - 1)]
+                           (y,     x + 1), (y,     x - 1)]
 
         random_neighbour_cell = random.choice(neighbour_cells)
         return random_neighbour_cell
@@ -94,14 +94,14 @@ class Island:
         herbivores_wants_to_move = self.island_with_landscape[curren_position].migration()
         for herbivore in herbivores_wants_to_move:
             if self.island_with_landscape[target_cell].landscape_type != 'W':
-                self.island_with_landscape[target_cell].append(herbivore)
-                self.island_with_landscape[curren_position].remove(herbivore)
+                self.island_with_landscape[target_cell].herbivores.append(herbivore)
+                self.island_with_landscape[curren_position].herbivores.remove(herbivore)
 
         carnivores_wants_to_move = self.island_with_landscape[curren_position].migration()
         for carnivore in carnivores_wants_to_move:
             if self.island_with_landscape[target_cell].landscape_type != 'W':
-                self.island_with_landscape[target_cell].append(carnivore)
-                self.island_with_landscape[curren_position].remove(carnivore)
+                self.island_with_landscape[target_cell].carnivores.append(carnivore)
+                self.island_with_landscape[curren_position].carnivores.remove(carnivore)
 
     def procreate(self):
         pass
