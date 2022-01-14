@@ -1,5 +1,5 @@
-# from biosim.animals import Herbivore
-from biosim.landscape import Landscape
+from biosim.landscape import Lowland, Highland, Desert, Water
+from biosim.animals import Herbivore, Carnivore
 
 
 ini_herbs = [{'species': 'Herbivore',

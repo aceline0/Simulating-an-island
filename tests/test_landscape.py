@@ -151,9 +151,9 @@ def test_aging():
 def test_weight_loss(): # passed
     lowland = Lowland()
 
-    population = [{'age': 8, 'weight': 31.0},
-                  {'age': 4, 'weight': 29.0},
-                  {'age': 7, 'weight': 24.0}]
+    population = [{'species': 'Herbivore', 'age': 8, 'weight': 31.0},
+                  {'species': 'Herbivore', 'age': 4, 'weight': 29.0},
+                  {'species': 'Herbivore', 'age': 7, 'weight': 24.0}]
 
     lowland.set_population(population)
 

@@ -89,12 +89,20 @@ from biosim.animals import Herbivore, Carnivore
 # print(cell.landscape_parameters.values())
 
 cell = Lowland()
+
 population = [{"species": "Herbivore", "age": 1, "weight": 30.0},
               {"species": "Herbivore", "age": 2, "weight": 20.0},
               {"species": "Herbivore", "age": 3, "weight": 10.0},
               {"species": "Carnivore", "age": 1, "weight": 30.0},
               {"species": "Carnivore", "age": 2, "weight": 20.0},
               {"species": "Carnivore", "age": 3, "weight": 10.0}]
+cell.set_population(population)
+# cell.aging()
+age = cell.herbivores[0].age
+print(age)
+weight_before = cell.herbivores[0].weight
+print(weight_before)
+
 
 # with population2 the animals weight too little to give birth but they still do...
 population2 = [{"species": "Herbivore", "age": 1, "weight": 1},

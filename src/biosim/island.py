@@ -54,8 +54,11 @@ class Island:
         return len(self.herbivores)
         # len(self.herbivores + self.carnivores)
 
-    def set_pop_in_location(self):
-        pass
+    def set_pop_in_location(self, pop):
+        for animal in pop:
+            pop = animal["pop"]
+            loc = animal["loc"]
+            self.island_with_landscape[loc].set_population(pop)
 
     def age_the_animals(self):
         # for animal in self.landscape

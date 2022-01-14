@@ -9,8 +9,8 @@ import matplotlib.pyplot as plt
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
 
-seed = 123456789
-random.seed(seed)
+# seed = 12345678
+# random.seed(seed)
 
 ini_herbs = [{'species': 'Herbivore', 'age': 5, 'weight': 20} for _ in range(50)]
 
