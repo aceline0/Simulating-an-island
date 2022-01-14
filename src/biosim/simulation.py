@@ -49,7 +49,10 @@ class BioSim:
 
         img_dir and img_base must either be both None or both strings.
         """
-        self.island = Island.map_with_landscape(island_map)
+        random.seed(seed)
+        self.island_map = island_map
+        self.ini_pop = ini_pop
+        self.island = Island(self.island_map)
 
     def set_animal_parameters(self, species, params):
         """
@@ -104,9 +107,10 @@ class BioSim:
     @property
     def num_animals(self):
         """Total number of animals on island."""
-        total_num_animal = 0
-        for cell in self.something:
-            Island.get_num_herbivores_in_cell() + Island.get_num_carnivores_in_cell()
+        num_animals = 0
+#        for cell in self.island
+ #           num_animals +=
+
 
     @property
     def num_animals_per_species(self):
