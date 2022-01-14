@@ -5,11 +5,11 @@ Template for BioSim class.
 # The material in this file is licensed under the BSD 3-clause license
 # https://opensource.org/licenses/BSD-3-Clause
 # (C) Copyright 2021 Hans Ekkehard Plesser / NMBU
-import random
 
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.island import Island
+import random
 
 class BioSim:
     def __init__(self, island_map, ini_pop, seed,
@@ -103,7 +103,8 @@ class BioSim:
     @property
     def year(self):
         """Last year simulated."""
-        pass
+        # for year in range(num_years):
+        #     Island.annual_cycle()
 
     @property
     def num_animals(self):
@@ -115,9 +116,12 @@ class BioSim:
 
     @property
     def num_animals_per_species(self):
-        """Number of herbivores per species in island, as dictionary."""
-
-
+        """Number of animals per species in island, as dictionary."""
+        num_animals_dict = {"Herbivore": 0, "Carnivore": 0} # is there a more general way to do this, f.ex. with if statemants?
+        for cell in self.island:
+            num_animals_dict["Herbivore"] += len(self.island[cell].get_num_herbivores())
+            num_animals_dict["Carnivore"] += len(self.island[cell].get_num_carnivores())
+        return num_animals_dict
 
     def make_movie(self):
         """Create MPEG4 movie from visualization images saved."""
