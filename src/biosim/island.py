@@ -88,20 +88,20 @@ class Island:
         random_neighbour_cell = random.choice(neighbour_cells)
         return random_neighbour_cell
 
-    def move_animal(self):
+    def move_animal(self, curren_position):
+        target_cell = self.find_random_neighbour_cell(curren_position)
 
-        for coordinate in self.island_with_landscape:
-            target_cell = self.find_random_neighbour_cell(coordinate)
+        herbivores_wants_to_move = self.island_with_landscape[curren_position].migration()
+        for herbivore in herbivores_wants_to_move:
+            if self.island_with_landscape[target_cell].landscape_type != 'W':
+                self.island_with_landscape[target_cell].append(herbivore)
+                self.island_with_landscape[curren_position].remove(herbivore)
 
-            herbivores_wants_to_move = self.island_with_landscape[coordinate].migration()
-            for herbivore in herbivores_wants_to_move:
-                if self.island_with_landscape[target_cell].landscape_type != 'W':
-                    self.island_with_landscape[target_cell].append(herbivore)
-
-            carnivores_wants_to_move = self.island_with_landscape[coordinate].migration()
-            for carnivore in carnivores_wants_to_move:
-                if self.island_with_landscape[target_cell].landscape_type != 'W':
-                    self.island_with_landscape[target_cell].append(carnivore)
+        carnivores_wants_to_move = self.island_with_landscape[curren_position].migration()
+        for carnivore in carnivores_wants_to_move:
+            if self.island_with_landscape[target_cell].landscape_type != 'W':
+                self.island_with_landscape[target_cell].append(carnivore)
+                self.island_with_landscape[curren_position].remove(carnivore)
 
     def procreate(self):
         pass

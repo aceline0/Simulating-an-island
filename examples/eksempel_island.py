@@ -25,7 +25,7 @@ geogr = """\
 geogr_input = textwrap.dedent(geogr)
 island = Island(geogr_input)
 
-ini_herbs = [{'loc': (10, 10),
+ini_herbs = [{'loc': (2, 14),
               'pop': [{'species': 'Herbivore',
                        'age': 5,
                        'weight': 20}
@@ -34,6 +34,10 @@ ini_herbs = [{'loc': (10, 10),
 print(island.find_random_neighbour_cell((10, 10)))
 
 island.set_pop_in_location(ini_herbs)
-print(island.num_animals_in_cell((10, 10)))
-island.move_animal()
-print(island.num_animals_in_cell((10, 10)))
+print(island.num_animals_in_cell((2, 14)))
+island.move_animal((2, 14))
+print(island.num_animals_in_cell((2, 14)))
+
+#print(island.num_animals_in_cell((10, 10)))
+#island.move_animal((10,10))
+#print(island.num_animals_in_cell((10, 10)))
