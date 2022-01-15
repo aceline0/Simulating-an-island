@@ -54,6 +54,27 @@ class BioSim:
         self.island_map = island_map
         self.island = Island(self.island_map)
         self.ini_pop = self.add_population(ini_pop)
+        self.vis_years = vis_years
+
+        self.ymax_anaimals = ymax_animals
+        self.cmax_animals = cmax_animals
+
+        self.hist_specs = hist_specs
+        self.img_dir = img_dir
+        self.img_base = img_base
+
+        self.img_fmt = img_fmt
+
+        if img_years is None:
+            img_years = self.vis_years
+
+        if img_years % vis_years != 0:
+            raise ValueError('img_steps must be multiple of vis_steps')
+
+        self.log_file = log_file
+
+        self._year = 0
+        self._final_year = None
 
 
     def set_animal_parameters(self, species, params):
@@ -85,12 +106,13 @@ class BioSim:
         if landscape == "W":
             Water.set_parameters_l(params)
 
-    def simulate(self, num_years):
+    def simulate(self, num_years, vis_years=1, img_years=None):
         """
         Run simulation while visualizing the result.
 
         :param num_years: number of years to simulate
         """
+
 
     def add_population(self, population):
         """
@@ -103,16 +125,11 @@ class BioSim:
     @property
     def year(self):
         """Last year simulated."""
-        # for year in range(num_years):
-        #     Island.annual_cycle()
+        return self.island.cycle
 
     @property
     def num_animals(self):
         """Total number of animals on island."""
-        num_animals = 0
-#        for cell in self.island
- #           num_animals +=
-
 
     @property
     def num_animals_per_species(self):
