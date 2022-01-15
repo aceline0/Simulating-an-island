@@ -1,0 +1,28 @@
+from biosim.landscape import Lowland, Highland, Desert, Water
+from biosim.animals import Herbivore, Carnivore
+from biosim.island import Island
+from biosim.visualization import Visualization
+import matplotlib.pyplot as plt
+import numpy as np
+import textwrap
+import random
+
+geogr = """\
+               WWWWWWWWWWWWWWWWWWWWW
+               WWWWWWWWHWWWWLLLLLLLW
+               WHHHHHLLLLWWLLLLLLLWW
+               WHHHHHHHHHWWLLLLLLWWW
+               WHHHHHLLLLLLLLLLLLWWW
+               WHHHHHLLLDDLLLHLLLWWW
+               WHHLLLLLDDDLLLHHHHWWW
+               WWHHHHLLLDDLLLHWWWWWW
+               WHHHLLLLLDDLLLLLLLWWW
+               WHHHHLLLLDDLLLLWWWWWW
+               WWHHHHLLLLLLLLWWWWWWW
+               WWWHHHHLLLLLLLWWWWWWW
+               WWWWWWWWWWWWWWWWWWWWW"""
+geogr = textwrap.dedent(geogr)
+
+
+vis = Visualization()
+vis.visualize_island(geogr)
