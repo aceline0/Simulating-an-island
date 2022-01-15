@@ -112,7 +112,8 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
-
+        for year in range(num_years):
+            self.island.annual_cycle()
 
     def add_population(self, population):
         """
@@ -142,3 +143,10 @@ class BioSim:
 
     def make_movie(self):
         """Create MPEG4 movie from visualization images saved."""
+        # in lecture 07Jan_Part2: one hour and three minutes into the lecture
+        # make_movie from graphics (Randvis) can be copied as it is
+        # since the code is under MIT license, we have to refer to this as a source
+        # 1:07:30 - about taking inspiration from his code and have it as a source
+
+    def setup(self, final_step, img_step):
+        pass
