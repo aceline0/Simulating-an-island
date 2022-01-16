@@ -34,6 +34,10 @@ class Visualization:
         self._img_ctr = 0
         self._img_step = 1
 
+        self.herbivores = []
+        self.carnivores = []
+        self.years = []
+
         # General, used for all figures
         self.figure = None
 
@@ -169,13 +173,18 @@ class Visualization:
 
         return plt.show()
 
-    def animal_count_graph(self, herbivores, carnivores, years):
+    def animal_count_graph(self, herbivores, carnivores, year):
         """Total number of animals by species shown in a line graph with one line for each species.
         :param:
         :param:
         """
-        self.animal_count_figure
 
+        self.herbivores.append(herbivores)
+        self.carnivores.append(carnivores)
+        self.years.append(year)
+
+        self.herbivore_count = self.animal_count_figure.plot(self.years, self.herbivores)
+        self.carnivore_count = self.animal_count_figure.plot(self.years, self.carnivores)
 
     def population_map(self):
         pass
