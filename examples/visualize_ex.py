@@ -25,6 +25,6 @@ geogr = textwrap.dedent(geogr)
 
 
 vis = Visualization(geogr)
-vis.visualize_island()
+#vis.visualize_island()
 
 vis.set_up(img_year=1)

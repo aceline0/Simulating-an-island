@@ -90,6 +90,54 @@ class Visualization:
         self._fig.canvas.flush_events()  # ensure every thing is drawn
         plt.pause(1e-6)  # pause required to pass control to GUI
 
+    def year_count_update(self):
+        if self.year_count is None:
+            axt = self.figure.add_axes([0.4, 0.8, 0.2, 0.2])  # llx, lly, w, h
+            axt.axis('off')  # turn off coordinate system
+
+            template = 'Year: {:5d}'
+            txt = axt.text(0.5, 0.5, template.format(0),
+                           horizontalalignment='center',
+                           verticalalignment='center',
+                           transform=axt.transAxes)
+            plt.pause(0.01)  # pause required to make figure visible
+
+            input('Press ENTER to begin counting')
+
+            for k in range(30):
+                txt.set_text(template.format(k))
+                plt.pause(0.1)
+
+    def set_up(self, img_year):
+        self.img_year = img_year
+
+        # create new figure window
+        if self.figure is None:
+            self.figure = plt.figure()
+
+        if self.map_figure is None:
+            self.map_figure = self.figure.add_subplot(3, 3, 1)
+
+        if self.animal_count_figure is None:
+            self.animal_count_figure = self.figure.add_subplot(3, 3, 3)
+
+        if self.heatmap_axis_herb is None:
+            self.heatmap_axis_herb = self.figure.add_subplot(3, 3, 4)
+            self.image_axes = None
+
+        if self.heatmap_axis_carn is None:
+            self.heatmap_axis_carn = self.figure.add_subplot(3, 3, 6)
+            self.image_axes = None
+
+        if self.fitness_figure is None:
+            self.fitness_figure = self.figure.add_subplot(3, 3, 7)
+
+        if self.age_figure is None:
+            self.age_figure = self.figure.add_subplot(3, 3, 8)
+
+        if self.weight_figure is None:
+            self.weight_figure = self.figure.add_subplot(3, 3, 9)
+
     def visualize_island(self):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
                      'L': (0.0, 0.6, 0.0),  # dark green
@@ -121,49 +169,13 @@ class Visualization:
 
         return plt.show()
 
-    def set_up(self, img_year):
-        self.img_year = img_year
-
-        # create new figure window
-        if self.figure is None:
-            self.figure = plt.figure()
-
-        if self.map_figure is None:
-            self.map_figure = self.figure.add_subplot(3, 2, 1)
-
-        if self.animal_count_figure is None:
-            self.animal_count_figure = self.figure.add_subplot(3, 2, 2)
-
-        if self.heatmap_axis_herb is None:
-            self.heatmap_axis_herb = self.figure.add_subplot(2, 2, 3)
-            self.image_axes = None
-
-        if self.heatmap_axis_carn is None:
-            self.heatmap_axis_carn = self.figure.add_subplot(2, 2, 4)
-            self.image_axes = None
-
-        if self.fitness_figure is None:
-            self.fitness_figure = self.figure.add_subplot(3, 3, 5)
-
-        if self.age_figure is None:
-            self.age_figure = self.figure.add_subplot(3, 3, 6)
-
-        if self.weight_figure is None:
-            self.weight_figure = self.figure.add_subplot(3, 3, 7)
-
-    def update(self):
-        """Updates graphics with current data and save to file if necessary.
-
-        :param step: vis_years?
-        :param
-        """
-
-
     def animal_count_graph(self, herbivores, carnivores, years):
         """Total number of animals by species shown in a line graph with one line for each species.
         :param:
         :param:
         """
+        self.animal_count_figure
+
 
     def population_map(self):
         pass
