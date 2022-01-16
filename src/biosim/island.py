@@ -1,5 +1,6 @@
 from biosim.landscape import Lowland, Highland, Desert, Water
 import random
+import numpy as np
 
 # method for extract heat map data for vizulation
 # letter is a class instance, then match with x and y, two for loops (one for rows, one for columns)
@@ -43,14 +44,6 @@ class Island:
 
     def annual_cycle(self):
         """Update all landscape by one cycle"""
-        # for all_cells in self.island_with_landscape.values():
-        #     all_cells.herbivore_feeding()
-        #     all_cells.carnivore_feeding()
-        #     all_cells.giving_birth()
-        #     self.move_animal()
-        #     all_cells.aging()
-        #     all_cells.weight_loss()
-        #     all_cells.death()
         for cell_coord in self.island_with_landscape:
             self.island_with_landscape[cell_coord].herbivore_feeding()
             self.island_with_landscape[cell_coord].carnivore_feeding()
