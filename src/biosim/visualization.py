@@ -34,12 +34,61 @@ class Visualization:
         self._img_ctr = 0
         self._img_step = 1
 
-        # the following will be initialized by _setup_graphics
-        self._fig = None
-        self._map_ax = None
-        self._img_axis = None
-        self._mean_ax = None
-        self._mean_line = None
+        # General, used for all figures
+        self.figure = None
+
+        # Island map
+        self.map_figure = None
+        self.map_axis = None
+
+        # Year count
+        self.year_count = None
+
+        # Animal Count
+        self.animal_count_figure = None
+        self.herbivore_count = None
+        self.carnivore_count = None
+        self.animal_count_x_axis = None
+        self.animal_count_y_axis = None
+
+        # Heatmap herbivores
+        self.heatmap_figure_herb = None
+        self.heatmap_axis_herb = None
+        self.heatmap_legend_herb = None
+
+        # Heatmap carnivores
+        self.heatmap_figure_carn = None
+        self.heatmap_axis_carn = None
+        self.heatmap_legend_carn = None
+
+        # Fitness histogram
+        self.fitness_figure = None
+        self.fitness_herbivores = None
+        self.fitness_carnivores = None
+
+        # Age Histogram
+        self.age_figure = None
+        self.age_herbivores = None
+        self.age_carnivores = None
+
+        # Weight histogram
+        self.weight_figure = None
+        self.weight_herbivores = None
+        self.weight_carnivores = None
+
+    def update(self, year, geogr, sys_mean): #
+        """
+        Updates graphics with current data and save to file if necessary.
+
+        :param step: current time step
+        :param sys_map: current system status (2d array)
+        :param sys_mean: current mean value of system
+        """
+
+        self._update_system_map(sys_map)
+        self._update_mean_graph(step, sys_mean)
+        self._fig.canvas.flush_events()  # ensure every thing is drawn
+        plt.pause(1e-6)  # pause required to pass control to GUI
 
     def visualize_island(self):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
@@ -72,8 +121,45 @@ class Visualization:
 
         plt.show()
 
-    def set_up(self):
-        pass
+    def set_up(self, final_year, img_year):
+        self.img_year = img_year
+
+        # create new figure window
+        if self.figure is None:
+            self.figure = plt.figure()
+
+        # Add left subplot for images created with imshow().
+        # We cannot create the actual ImageAxis object before we know
+        # the size of the image, so we delay its creation.
+
+        if self.
+
+        if self.heatmap_axis_herb is None:
+            self.heatmap_axis_herb = self.figure.add_subplot(1, 2, 1)
+            self.image_axes = None
+
+
+
+        # Add right subplot for line graph of mean.
+        if self.heatmap_axis_carn is None:
+            self.heatmap_axis_carn = self.figure.add_subplot(1, 2, 2)
+            self.image_axes = None
+
+        # needs updating on subsequent calls to simulate()
+        # add 1 so we can show values for time zero and time final_step
+        self.mean_axe.set_xlim(0, final_step + 1)
+
+        if self.mean_line is None:
+            mean_plot = self.mean_axe.plot(np.arange(0, final_step + 1),
+                                           np.full(final_step + 1, np.nan))
+            self.mean_line = mean_plot[0]
+        else:
+            x_data, y_data = self.mean_line.get_data()
+            x_new = np.arange(x_data[-1] + 1, final_step + 1)
+            if len(x_new) > 0:
+                y_new = np.full(x_new.shape, np.nan)
+                self.mean_line.set_data(np.hstack((x_data, x_new)),
+                                        np.hstack((y_data, y_new)))
 
     def update(self):
         """Updates graphics with current data and save to file if necessary.
@@ -81,7 +167,7 @@ class Visualization:
         :param step: vis_years?
         :param
         """
-        pass
+
 
     def animal_count_graph(self, herbivores, carnivores, years):
         """Total number of animals by species shown in a line graph with one line for each species.
@@ -93,7 +179,7 @@ class Visualization:
         pass
 
     def herbivore_heat_map(self):
-        pass
+        coordinate =
 
     def carnivore_heat_map(self):
         pass
