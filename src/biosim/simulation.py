@@ -9,6 +9,7 @@ Template for BioSim class.
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.island import Island
+from biosim.visualization import Visualization
 import random
 
 class BioSim:
@@ -85,6 +86,10 @@ class BioSim:
         self._year = 0
         self._final_year = None
 
+        # added this because if make_movie
+        self._img_base = None
+
+
     def set_animal_parameters(self, species, params):
         """
         Set parameters for animal species.
@@ -120,7 +125,9 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
-        #for year in range(num_years):
+        Visualization.visualize_island()
+        for year in range(num_years):
+            self.island.annual_cycle()
 
     def add_population(self, population):
         """

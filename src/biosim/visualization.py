@@ -4,19 +4,30 @@ from biosim.island import Island
 import matplotlib.pyplot as plt
 import numpy as np
 import random
-# in animals: check that newborn can not give birth the same year they are born
 
-class Visualization(self):
+# from randvis project (graphics.py)
+# update this to the directory and file-name beginning
+# for the graphics files
+# _DEFAULT_GRAPHICS_DIR = os.path.join('../..', 'data')
+# _DEFAULT_GRAPHICS_NAME = 'dv'
+# _DEFAULT_IMG_FORMAT = 'png'
+# _DEFAULT_MOVIE_FORMAT = 'mp4'   # alternatives: mp4, gif
+
+class Visualization:
     """Visualization class for visualization of the biosim simulation."""
+    def __init__(self, island_map, vis_years=1):
+        self.island_map = island_map
+        self.vis_years = vis_years
+        self._img_base = None
 
-    def visualize_island(self, island_map):
+    def visualize_island(self):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
                      'L': (0.0, 0.6, 0.0),  # dark green
                      'H': (0.5, 1.0, 0.5),  # light green
                      'D': (1.0, 1.0, 0.5)}  # light yellow
 
         map_rgb = [[rgb_value[column] for column in row]
-                   for row in island_map.splitlines()]
+                   for row in self.island_map.splitlines()]
 
         fig = plt.figure()
 
@@ -40,8 +51,12 @@ class Visualization(self):
 
         plt.show()
 
-    def num_of_animals_by_species(self):
-        pass
+    def animal_count_graph(self, herbivores, carnivores, years):
+        """Total number of animals by species shown in a line graph with one line for each species.
+        :param:
+        :param:
+        """
+
 
     def population_map(self):
         pass
@@ -72,3 +87,44 @@ class Visualization(self):
 
     # def year(self, years=1, axis_lim_animal_num, color_lim_herb, color_lim_carn, hist_lims):
     #     pass
+
+    def make_movie(self, movie_fmt=None):
+        """
+                Creates MPEG4 movie from visualization images saved.
+
+                .. :note:
+                    Requires ffmpeg for MP4 and magick for GIF
+
+                The movie is stored as img_base + movie_fmt
+                """
+
+        if self._img_base is None:
+            raise RuntimeError("No filename defined.")
+
+        if movie_fmt is None:
+            movie_fmt = _DEFAULT_MOVIE_FORMAT
+
+        if movie_fmt == 'mp4':
+            try:
+                # Parameters chosen according to http://trac.ffmpeg.org/wiki/Encode/H.264,
+                # section "Compatibility"
+                subprocess.check_call([_FFMPEG_BINARY,
+                                       '-i', '{}_%05d.png'.format(self._img_base),
+                                       '-y',
+                                       '-profile:v', 'baseline',
+                                       '-level', '3.0',
+                                       '-pix_fmt', 'yuv420p',
+                                       '{}.{}'.format(self._img_base, movie_fmt)])
+            except subprocess.CalledProcessError as err:
+                raise RuntimeError('ERROR: ffmpeg failed with: {}'.format(err))
+        elif movie_fmt == 'gif':
+            try:
+                subprocess.check_call([_MAGICK_BINARY,
+                                       '-delay', '1',
+                                       '-loop', '0',
+                                       '{}_*.png'.format(self._img_base),
+                                       '{}.{}'.format(self._img_base, movie_fmt)])
+            except subprocess.CalledProcessError as err:
+                raise RuntimeError('ERROR: convert failed with: {}'.format(err))
+        else:
+            raise ValueError('Unknown movie format: ' + movie_fmt)

@@ -24,5 +24,5 @@ geogr = """\
 geogr = textwrap.dedent(geogr)
 
 
-vis = Visualization()
-vis.visualize_island(geogr)
+vis = Visualization(geogr)
+vis.visualize_island()
