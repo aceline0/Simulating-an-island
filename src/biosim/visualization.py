@@ -8,10 +8,10 @@ import random
 # from randvis project (graphics.py)
 # update this to the directory and file-name beginning
 # for the graphics files
-_DEFAULT_GRAPHICS_DIR = os.path.join('../..', 'data')
-_DEFAULT_GRAPHICS_NAME = 'dv'
-_DEFAULT_IMG_FORMAT = 'png'
-_DEFAULT_MOVIE_FORMAT = 'mp4'   # alternatives: mp4, gif
+#_DEFAULT_GRAPHICS_DIR = os.path.join('../..', 'data')
+#_DEFAULT_GRAPHICS_NAME = 'dv'
+#_DEFAULT_IMG_FORMAT = 'png'
+#_DEFAULT_MOVIE_FORMAT = 'mp4'   # alternatives: mp4, gif
 
 class Visualization:
     """Visualization class for visualization of the biosim simulation."""
@@ -21,15 +21,15 @@ class Visualization:
         self.vis_years = vis_years
 
         # from graphics.py
-        if img_name is None:
-            img_name = _DEFAULT_GRAPHICS_NAME
+        # if img_name is None:
+        #     img_name = _DEFAULT_GRAPHICS_NAME
+        #
+        # if img_dir is not None:
+        #     self._img_base = os.path.join(img_dir, img_name)
+        # else:
+        #     self._img_base = None
 
-        if img_dir is not None:
-            self._img_base = os.path.join(img_dir, img_name)
-        else:
-            self._img_base = None
-
-        self._img_fmt = img_fmt if img_fmt is not None else _DEFAULT_IMG_FORMAT
+        #self._img_fmt = img_fmt if img_fmt is not None else _DEFAULT_IMG_FORMAT
 
         self._img_ctr = 0
         self._img_step = 1
@@ -119,47 +119,37 @@ class Visualization:
                                           facecolor=rgb_value[name[0]]))
             ax_lg.text(0.35, ix * 0.2, name, transform=ax_lg.transAxes)
 
-        plt.show()
+        return plt.show()
 
-    def set_up(self, final_year, img_year):
+    def set_up(self, img_year):
         self.img_year = img_year
 
         # create new figure window
         if self.figure is None:
             self.figure = plt.figure()
 
-        # Add left subplot for images created with imshow().
-        # We cannot create the actual ImageAxis object before we know
-        # the size of the image, so we delay its creation.
+        if self.map_figure is None:
+            self.map_figure = self.figure.add_subplot(3, 2, 1)
 
-        if self.
+        if self.animal_count_figure is None:
+            self.animal_count_figure = self.figure.add_subplot(3, 2, 2)
 
         if self.heatmap_axis_herb is None:
-            self.heatmap_axis_herb = self.figure.add_subplot(1, 2, 1)
+            self.heatmap_axis_herb = self.figure.add_subplot(2, 2, 3)
             self.image_axes = None
 
-
-
-        # Add right subplot for line graph of mean.
         if self.heatmap_axis_carn is None:
-            self.heatmap_axis_carn = self.figure.add_subplot(1, 2, 2)
+            self.heatmap_axis_carn = self.figure.add_subplot(2, 2, 4)
             self.image_axes = None
 
-        # needs updating on subsequent calls to simulate()
-        # add 1 so we can show values for time zero and time final_step
-        self.mean_axe.set_xlim(0, final_step + 1)
+        if self.fitness_figure is None:
+            self.fitness_figure = self.figure.add_subplot(3, 3, 5)
 
-        if self.mean_line is None:
-            mean_plot = self.mean_axe.plot(np.arange(0, final_step + 1),
-                                           np.full(final_step + 1, np.nan))
-            self.mean_line = mean_plot[0]
-        else:
-            x_data, y_data = self.mean_line.get_data()
-            x_new = np.arange(x_data[-1] + 1, final_step + 1)
-            if len(x_new) > 0:
-                y_new = np.full(x_new.shape, np.nan)
-                self.mean_line.set_data(np.hstack((x_data, x_new)),
-                                        np.hstack((y_data, y_new)))
+        if self.age_figure is None:
+            self.age_figure = self.figure.add_subplot(3, 3, 6)
+
+        if self.weight_figure is None:
+            self.weight_figure = self.figure.add_subplot(3, 3, 7)
 
     def update(self):
         """Updates graphics with current data and save to file if necessary.
@@ -179,7 +169,7 @@ class Visualization:
         pass
 
     def herbivore_heat_map(self):
-        coordinate =
+        pass
 
     def carnivore_heat_map(self):
         pass
