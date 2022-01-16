@@ -174,8 +174,6 @@ class Visualization:
         :param:
         :param:
         """
-        self.animal_count_figure
-
 
     def population_map(self):
         pass
@@ -189,14 +187,16 @@ class Visualization:
     def make_histograms(self):
         pass
 
-    def age_histogram(self):
+    def fitness_histogram(self, herbivore_fitness, carnivore_fitness):
         pass
 
-    def weight_histogram(self):
+    def age_histogram(self, herbivore_age, carnivore_age):
         pass
 
-    def fitness_histogram(self):
-        pass
+    def weight_histogram(self, herbivore_weight, carnivore_weight):
+    weight_histogram = self.weight_figure
+
+    return weight_histogram
 
     def herbivore_histogram(self):
         pass
