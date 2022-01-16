@@ -8,17 +8,38 @@ import random
 # from randvis project (graphics.py)
 # update this to the directory and file-name beginning
 # for the graphics files
-# _DEFAULT_GRAPHICS_DIR = os.path.join('../..', 'data')
-# _DEFAULT_GRAPHICS_NAME = 'dv'
-# _DEFAULT_IMG_FORMAT = 'png'
-# _DEFAULT_MOVIE_FORMAT = 'mp4'   # alternatives: mp4, gif
+_DEFAULT_GRAPHICS_DIR = os.path.join('../..', 'data')
+_DEFAULT_GRAPHICS_NAME = 'dv'
+_DEFAULT_IMG_FORMAT = 'png'
+_DEFAULT_MOVIE_FORMAT = 'mp4'   # alternatives: mp4, gif
 
 class Visualization:
     """Visualization class for visualization of the biosim simulation."""
-    def __init__(self, island_map, vis_years=1):
+    def __init__(self, island_map, vis_years=1, img_dir=None, img_name=None, img_fmt=None):
+        # not in graphics.py
         self.island_map = island_map
         self.vis_years = vis_years
-        self._img_base = None
+
+        # from graphics.py
+        if img_name is None:
+            img_name = _DEFAULT_GRAPHICS_NAME
+
+        if img_dir is not None:
+            self._img_base = os.path.join(img_dir, img_name)
+        else:
+            self._img_base = None
+
+        self._img_fmt = img_fmt if img_fmt is not None else _DEFAULT_IMG_FORMAT
+
+        self._img_ctr = 0
+        self._img_step = 1
+
+        # the following will be initialized by _setup_graphics
+        self._fig = None
+        self._map_ax = None
+        self._img_axis = None
+        self._mean_ax = None
+        self._mean_line = None
 
     def visualize_island(self):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
