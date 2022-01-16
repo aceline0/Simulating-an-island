@@ -52,6 +52,10 @@ class Island:
             self.island_with_landscape[cell_coord].aging()
             self.island_with_landscape[cell_coord].weight_loss()
             self.island_with_landscape[cell_coord].death()
+            num_animals = self.get_num_animals_year()
+            self.count_cycles()
+
+            return num_animals
 
     def count_cycles(self):
         self.cycle += 1
@@ -68,8 +72,8 @@ class Island:
             num_carnivores_year += self.island_with_landscape[cell].get_num_carnivores()
         return num_carnivores_year
 
-    def get_num_animals_in_cell(self):
-        return self.get_num_herbivores_year() + self.get_num_carnivores_year()
+    def get_num_animals_year(self):
+        return self.get_num_herbivores_year(), self.get_num_carnivores_year()
 
     def set_pop_in_location(self, pop):
 
