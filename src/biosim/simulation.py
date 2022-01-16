@@ -53,7 +53,7 @@ class BioSim:
         random.seed(seed)
         self.island_map = island_map
         self.island = Island(self.island_map)
-        self.ini_pop = self.add_population(ini_pop)
+        self.add_population(ini_pop)
         self.vis_years = vis_years
 
         self.ymax_anaimals = ymax_animals
@@ -136,9 +136,12 @@ class BioSim:
     def num_animals_per_species(self):
         """Number of animals per species in island, as dictionary."""
         num_animals_dict = {"Herbivore": 0, "Carnivore": 0} # is there a more general way to do this, f.ex. with if statemants?
-        for cell in self.island:
-            num_animals_dict["Herbivore"] += len(self.island[cell].get_num_herbivores())
-            num_animals_dict["Carnivore"] += len(self.island[cell].get_num_carnivores())
+
+        for cell in self.island.island_with_landscape:
+            coord = self.island.island_with_landscape.keys()
+            num_animals_dict["Herbivore"] = self.island.get_num_carnivores_in_cell(coord)
+
+            # num_animals_dict["Carnivore"] += len(self.island[cell].get_num_carnivores())
         return num_animals_dict
 
     def make_movie(self):
