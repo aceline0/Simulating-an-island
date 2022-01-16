@@ -51,15 +51,23 @@ class BioSim:
 
         img_dir and img_base must either be both None or both strings.
         """
-        random.seed(seed)
         self.island_map = island_map
         self.island = Island(self.island_map)
-        self.vis = Visualization(self.island)
+        random.seed(seed)
+        self.ymax_animals = ymax_animals
+        self.cmax_animals = cmax_animals
+        self.hist_specs = hist_specs
+        self.img_dir = img_dir
+        self.img_base = img_base
+        self.img_years = img_years
+        self.log_file = log_file
 
+        # properties that were not added in template:
+        self.vis = Visualization(self.island)
         self.add_population(ini_pop)
         self.vis_years = vis_years
 
-        if ymax_anaimals is None:
+        if ymax_animals is None:
             self.ymax_animals = 40000
         else:
             self.ymax_animals = ymax_animals
@@ -90,7 +98,6 @@ class BioSim:
 
         # added this because if make_movie
         self._img_base = None
-
 
     def set_animal_parameters(self, species, params):
         """
@@ -127,13 +134,15 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
-        self.vis.ALL_METHODS
+        self.vis.set_up(img_years)
+        self.vis.visualize_island(self.island_map)
         for year in range(num_years):
-            self.vis.animal_count_graph(self.num_animals_per_species[0], self.num_animals_per_species[1])
+            self.vis.animal_count_graph(self.num_animals_per_species[0], self.num_animals_per_species[1], num_years)
             self.vis.fitness_histogram(self.fitness_histogram_data_herbivores(), self.fitness_histogram_data_carnivores())
             self.vis.age_histogram(self.age_histogram_data_herbivores(), self.age_histogram_data_carnivores())
             self.vis.weight_histogram(self.weight_histogram_data_herbivores(), self.weight_histogram_data_carnivores())
             self.island.annual_cycle()
+            # self.vis.update(vis_year, island_map, sys_mean(we dont have this one)
 
     def add_population(self, population):
         """
@@ -213,7 +222,7 @@ class BioSim:
             num_animals_dict["Carnivore"] += self.island[cell].get_num_carnivores_year()
         return num_animals_dict
 
-    def make_movie(self):
+    def make_movie(self, movie_fmt=None):
         """Create MPEG4 movie from visualization images saved."""
         # in lecture 07Jan_Part2: one hour and three minutes into the lecture
         # make_movie from graphics (Randvis) can be copied as it is

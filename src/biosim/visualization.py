@@ -45,7 +45,7 @@ class Visualization:
         self.year_count = None
 
         # Animal Count
-        self.animal_count_figure = None
+        self.animal_count_graph = None
         self.herbivore_count = None
         self.carnivore_count = None
         self.animal_count_x_axis = None
@@ -66,7 +66,7 @@ class Visualization:
         self.fitness_herbivores = None
         self.fitness_carnivores = None
 
-        # Age Histogram
+        # Age histogram
         self.age_figure = None
         self.age_herbivores = None
         self.age_carnivores = None
@@ -84,8 +84,7 @@ class Visualization:
         :param sys_map: current system status (2d array)
         :param sys_mean: current mean value of system
         """
-
-        self._update_system_map(sys_map)
+        self._update_system_map(geogr)
         self._update_mean_graph(step, sys_mean)
         self._fig.canvas.flush_events()  # ensure every thing is drawn
         plt.pause(1e-6)  # pause required to pass control to GUI
@@ -118,8 +117,8 @@ class Visualization:
         if self.map_figure is None:
             self.map_figure = self.figure.add_subplot(3, 3, 1)
 
-        if self.animal_count_figure is None:
-            self.animal_count_figure = self.figure.add_subplot(3, 3, 3)
+        if self.animal_count_graph is None:
+            self.animal_count_graph = self.figure.add_subplot(3, 3, 3)
 
         if self.heatmap_axis_herb is None:
             self.heatmap_axis_herb = self.figure.add_subplot(3, 3, 4)
@@ -138,7 +137,7 @@ class Visualization:
         if self.weight_figure is None:
             self.weight_figure = self.figure.add_subplot(3, 3, 9)
 
-    def visualize_island(self):
+    def visualize_island(self, map):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
                      'L': (0.0, 0.6, 0.0),  # dark green
                      'H': (0.5, 1.0, 0.5),  # light green
@@ -175,8 +174,8 @@ class Visualization:
         :param:
         """
 
-    def population_map(self):
-        pass
+    # def population_map(self):
+    #     pass
 
     def herbivore_heat_map(self):
         pass
@@ -194,9 +193,8 @@ class Visualization:
         pass
 
     def weight_histogram(self, herbivore_weight, carnivore_weight):
-    weight_histogram = self.weight_figure
-
-    return weight_histogram
+    # weight_histogram = self.weight_figure
+    #     return weight_histogram
 
     def herbivore_histogram(self):
         pass
