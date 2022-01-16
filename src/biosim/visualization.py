@@ -72,12 +72,22 @@ class Visualization:
 
         plt.show()
 
+    def set_up(self):
+        pass
+
+    def update(self):
+        """Updates graphics with current data and save to file if necessary.
+
+        :param step: vis_years?
+        :param
+        """
+        pass
+
     def animal_count_graph(self, herbivores, carnivores, years):
         """Total number of animals by species shown in a line graph with one line for each species.
         :param:
         :param:
         """
-
 
     def population_map(self):
         pass

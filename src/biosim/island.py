@@ -2,8 +2,6 @@ from biosim.landscape import Lowland, Highland, Desert, Water
 import random
 import numpy as np
 
-# method for extract heat map data for vizulation
-# letter is a class instance, then match with x and y, two for loops (one for rows, one for columns)
 class Island:
     """Class for the island, provides information about the landscape types the island contains, where these are
      and this class creates the island.
@@ -67,12 +65,14 @@ class Island:
         return num_herbivores_year
 
     def heat_map_data_herbivores(self):
+        """Extracting heat map data for visualization"""
         heat_map_data_herbivores = {}
         for keys in self.island_with_coordinates.keys():
             heat_map_data_herbivores[keys] = self.island_with_landscape[keys].get_num_herbivores()
         return heat_map_data_herbivores
 
     def heat_map_data_carnivore(self):
+        """Extracting heat map data for visualization"""
         heat_map_data_carnivores = {}
         for keys in self.island_with_coordinates.keys():
             heat_map_data_carnivores[keys] = self.island_with_landscape[keys].get_num_carnivores()
