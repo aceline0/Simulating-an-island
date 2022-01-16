@@ -56,26 +56,34 @@ class BioSim:
         self.add_population(ini_pop)
         self.vis_years = vis_years
 
-        self.ymax_anaimals = ymax_animals
-        self.cmax_animals = cmax_animals
+        if ymax_anaimals is None:
+            self.ymax_animals = 40000
+        else:
+            self.ymax_animals = ymax_animals
 
-        self.hist_specs = hist_specs
-        self.img_dir = img_dir
+        if cmax_animals is None:
+            self.cmax_animals = {200}
+        else:
+            self.cmax_animals = cmax_animals
+
+        if hist_specs is None:
+            self.hist_specs = {'weight': {'max': 80, 'delta': 2},
+                               'fitness': {'max': 1.0, 'delta': 0.05}}
+        else:
+           self.hist_specs = hist_specs
+
+        if img_dir is None:
+            pass
+        else:
+            self.img_dir = img_dir
+
         self.img_base = img_base
-
         self.img_fmt = img_fmt
-
-        if img_years is None:
-            img_years = self.vis_years
-
-        if img_years % vis_years != 0:
-            raise ValueError('img_steps must be multiple of vis_steps')
-
+        self.img_years = img_years
         self.log_file = log_file
 
         self._year = 0
         self._final_year = None
-
 
     def set_animal_parameters(self, species, params):
         """
@@ -112,8 +120,7 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
-        for year in range(num_years):
-            self.island.annual_cycle()
+        #for year in range(num_years):
 
     def add_population(self, population):
         """
@@ -131,17 +138,16 @@ class BioSim:
     @property
     def num_animals(self):
         """Total number of animals on island."""
+        return self.island.get_num_animals_year()
 
     @property
     def num_animals_per_species(self):
         """Number of animals per species in island, as dictionary."""
         num_animals_dict = {"Herbivore": 0, "Carnivore": 0} # is there a more general way to do this, f.ex. with if statemants?
 
-        for cell in self.island.island_with_landscape:
-            coord = self.island.island_with_landscape.keys()
-            num_animals_dict["Herbivore"] = self.island.get_num_carnivores_in_cell(coord)
-
-            # num_animals_dict["Carnivore"] += len(self.island[cell].get_num_carnivores())
+        for cell in self.island.map_with_landscape():
+            num_animals_dict["Herbivore"] += self.island[cell].get_num_herbivores_year()
+            num_animals_dict["Carnivore"] += self.island[cell].get_num_carnivores_year()
         return num_animals_dict
 
     def make_movie(self):

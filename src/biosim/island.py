@@ -1,5 +1,6 @@
 from biosim.landscape import Lowland, Highland, Desert, Water
 import random
+import numpy as np
 
 # method for extract heat map data for vizulation
 # letter is a class instance, then match with x and y, two for loops (one for rows, one for columns)
@@ -43,14 +44,6 @@ class Island:
 
     def annual_cycle(self):
         """Update all landscape by one cycle"""
-        # for all_cells in self.island_with_landscape.values():
-        #     all_cells.herbivore_feeding()
-        #     all_cells.carnivore_feeding()
-        #     all_cells.giving_birth()
-        #     self.move_animal()
-        #     all_cells.aging()
-        #     all_cells.weight_loss()
-        #     all_cells.death()
         for cell_coord in self.island_with_landscape:
             self.island_with_landscape[cell_coord].herbivore_feeding()
             self.island_with_landscape[cell_coord].carnivore_feeding()
@@ -59,22 +52,28 @@ class Island:
             self.island_with_landscape[cell_coord].aging()
             self.island_with_landscape[cell_coord].weight_loss()
             self.island_with_landscape[cell_coord].death()
+            num_animals = self.get_num_animals_year()
+            self.count_cycles()
+
+            return num_animals
 
     def count_cycles(self):
         self.cycle += 1
 
-    def get_num_herbivores_in_cell(self, coord):
-        num_herbivores_in_cell = self.island_with_landscape[coord].get_num_herbivores()
-        return num_herbivores_in_cell
+    def get_num_herbivores_year(self):
+        num_herbivores_year = 0
+        for cell in self.island_with_landscape:
+            num_herbivores_year += self.island_with_landscape[cell].get_num_herbivores()
+        return num_herbivores_year
 
-    def get_num_carnivores_in_cell(self, coord):
-        num_carnivores_in_cell = self.island_with_landscape[coord].get_num_carnivores()
-        return num_carnivores_in_cell
+    def get_num_carnivores_year(self):
+        num_carnivores_year = 0
+        for cell in self.island_with_landscape:
+            num_carnivores_year += self.island_with_landscape[cell].get_num_carnivores()
+        return num_carnivores_year
 
-    def get_num_animals_in_cell(self, coord):
-        num_animals_in_cell = self.island_with_landscape[coord].get_num_carnivores() \
-                                + self.island_with_landscape[coord].get_num_herbivores()
-        return num_animals_in_cell
+    def get_num_animals_year(self):
+        return self.get_num_herbivores_year(), self.get_num_carnivores_year()
 
     def set_pop_in_location(self, pop):
 
