@@ -1,6 +1,7 @@
 import random
 import matplotlib.pyplot as plt
 import numpy as np
+import scipy as sp
 import textwrap
 
 from biosim.animals import Herbivore, Carnivore
@@ -157,7 +158,7 @@ class Landscape:
         # Remove this animal from cell it migrates from. Add it to the new cell.
         # Find the naborcells, the island knows this.
         # Cell wants to know its neighbours, ask the island, witch neighbours
-        # Island sends a list with neighbours that the cell has
+        # island sends a list with neighbours that the cell has
         # In the cell we can pick one of those, lets say we pick one dest
         # The current cell would say to the target cell: take this animal
         # The destination cell would add it to its population
