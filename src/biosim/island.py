@@ -66,6 +66,18 @@ class Island:
             num_herbivores_year += self.island_with_landscape[cell].get_num_herbivores()
         return num_herbivores_year
 
+    def heat_map_data_herbivores(self):
+        heat_map_data_herbivores = {}
+        for keys in self.island_with_coordinates.keys():
+            heat_map_data_herbivores[keys] = self.island_with_landscape[keys].get_num_herbivores()
+        return heat_map_data_herbivores
+
+    def heat_map_data_carnivore(self):
+        heat_map_data_carnivores = {}
+        for keys in self.island_with_coordinates.keys():
+            heat_map_data_carnivores[keys] = self.island_with_landscape[keys].get_num_carnivores()
+        return heat_map_data_carnivores
+
     def get_num_carnivores_year(self):
         num_carnivores_year = 0
         for cell in self.island_with_landscape:
