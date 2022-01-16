@@ -53,7 +53,7 @@ plt.plot(num_carnivores,  label='Carnivores')
 plt.xlabel('År')
 plt.ylabel('Antall dyr')
 plt.legend(loc='lower right')
-plt.rcParams["figure.figsize"] = 15, 10
+plt.rcParams["_figure.figsize"] = 15, 10
 plt.grid()
 plt.show()
 

@@ -28,8 +28,4 @@ geogr = textwrap.dedent(geogr)
 vis = Visualization(geogr)
 #vis.visualize_island()
 
-vis.set_up(img_year=1)
-
-sim = BioSim()
-
-sim.simulate(10, in vis_years=1)
+vis.set_up()

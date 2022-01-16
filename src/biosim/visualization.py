@@ -39,46 +39,46 @@ class Visualization:
         self.years = []
 
         # General, used for all figures
-        self.figure = None
+        self._figure = None
 
         # Island map
-        self.map_figure = None
-        self.map_axis = None
+        self._map_figure = None
+        self._map_axis = None
 
         # Year count
-        self.year_count = None
+        self._year_count = None
 
         # Animal Count
-        self.animal_count_graph = None
-        self.herbivore_count = None
-        self.carnivore_count = None
-        self.animal_count_x_axis = None
-        self.animal_count_y_axis = None
+        self._animal_count_figure = None
+        self._herbivore_count = None
+        self._carnivore_count = None
+        self._animal_count_x_axis = None
+        self._animal_count_y_axis = None
 
         # Heatmap herbivores
-        self.heatmap_figure_herb = None
-        self.heatmap_axis_herb = None
-        self.heatmap_legend_herb = None
+        self._heatmap_figure_herb = None
+        self._heatmap_axis_herb = None
+        self._heatmap_legend_herb = None
 
         # Heatmap carnivores
-        self.heatmap_figure_carn = None
-        self.heatmap_axis_carn = None
-        self.heatmap_legend_carn = None
+        self._heatmap_figure_carn = None
+        self._heatmap_axis_carn = None
+        self._heatmap_legend_carn = None
 
         # Fitness histogram
-        self.fitness_figure = None
-        self.fitness_herbivores = None
-        self.fitness_carnivores = None
+        self._fitness_figure = None
+        self._fitness_herbivores = None
+        self._fitness_carnivores = None
 
-        # Age histogram
-        self.age_figure = None
-        self.age_herbivores = None
-        self.age_carnivores = None
+        # Age Histogram
+        self._age_figure = None
+        self._age_herbivores = None
+        self._age_carnivores = None
 
         # Weight histogram
-        self.weight_figure = None
-        self.weight_herbivores = None
-        self.weight_carnivores = None
+        self._weight_figure = None
+        self._weight_herbivores = None
+        self._weight_carnivores = None
 
     def update(self, year, geogr, sys_mean): #
         """
@@ -88,58 +88,43 @@ class Visualization:
         :param sys_map: current system status (2d array)
         :param sys_mean: current mean value of system
         """
-        self._update_system_map(geogr)
+
+        self._update_system_map(sys_map)
         self._update_mean_graph(step, sys_mean)
         self._fig.canvas.flush_events()  # ensure every thing is drawn
         plt.pause(1e-6)  # pause required to pass control to GUI
 
     def year_count_update(self):
-        if self.year_count is None:
-            axt = self.figure.add_axes([0.4, 0.8, 0.2, 0.2])  # llx, lly, w, h
-            axt.axis('off')  # turn off coordinate system
+        pass
 
-            template = 'Year: {:5d}'
-            txt = axt.text(0.5, 0.5, template.format(0),
-                           horizontalalignment='center',
-                           verticalalignment='center',
-                           transform=axt.transAxes)
-            plt.pause(0.01)  # pause required to make figure visible
+    def set_up(self):
+        # create new _figure window
+        if self._figure is None:
+            self._figure = plt.figure()
 
-            input('Press ENTER to begin counting')
+        if self._map_figure is None:
+            self._map_figure = self._figure.add_subplot(3, 3, 1)
+            #self._map_figure.title("Island")
 
-            for k in range(30):
-                txt.set_text(template.format(k))
-                plt.pause(0.1)
+        if self._animal_count_figure is None:
+            self._animal_count_figure = self._figure.add_subplot(3, 3, 3)
 
-    def set_up(self, img_year):
-        self.img_year = img_year
-
-        # create new figure window
-        if self.figure is None:
-            self.figure = plt.figure()
-
-        if self.map_figure is None:
-            self.map_figure = self.figure.add_subplot(3, 3, 1)
-
-        if self.animal_count_graph is None:
-            self.animal_count_graph = self.figure.add_subplot(3, 3, 3)
-
-        if self.heatmap_axis_herb is None:
-            self.heatmap_axis_herb = self.figure.add_subplot(3, 3, 4)
+        if self._heatmap_figure_herb is None:
+            self._heatmap_figure_herb = self._figure.add_subplot(3, 3, 4)
             self.image_axes = None
 
-        if self.heatmap_axis_carn is None:
-            self.heatmap_axis_carn = self.figure.add_subplot(3, 3, 6)
+        if self._heatmap_figure_carn is None:
+            self._heatmap_figure_carn = self._figure.add_subplot(3, 3, 6)
             self.image_axes = None
 
-        if self.fitness_figure is None:
-            self.fitness_figure = self.figure.add_subplot(3, 3, 7)
+        if self._fitness_figure is None:
+            self._fitness_figure = self._figure.add_subplot(3, 3, 7)
 
-        if self.age_figure is None:
-            self.age_figure = self.figure.add_subplot(3, 3, 8)
+        if self._age_figure is None:
+            self._age_figure = self._figure.add_subplot(3, 3, 8)
 
-        if self.weight_figure is None:
-            self.weight_figure = self.figure.add_subplot(3, 3, 9)
+        if self._weight_figure is None:
+            self._weight_figure = self._figure.add_subplot(3, 3, 9)
 
     def visualize_island(self, map):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
@@ -180,10 +165,10 @@ class Visualization:
 
         self.herbivores.append(herbivores)
         self.carnivores.append(carnivores)
-        self.years.append(year)
+        self.years.append(years)
 
-        self.herbivore_count = self.animal_count_figure.plot(self.years, self.herbivores)
-        self.carnivore_count = self.animal_count_figure.plot(self.years, self.carnivores)
+        self._herbivore_count = self._animal_count_figure.plot(self.years, self.herbivores)
+        self._carnivore_count = self._animal_count_figure.plot(self.years, self.carnivores)
 
     def population_map(self):
         pass
