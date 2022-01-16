@@ -54,7 +54,7 @@ class BioSim:
         random.seed(seed)
         self.island_map = island_map
         self.island = Island(self.island_map)
-        self.vis_methods = Visualization(self.island)
+        self.vis = Visualization(self.island)
 
         self.add_population(ini_pop)
         self.vis_years = vis_years
@@ -127,9 +127,12 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
-        self.vis_methods.ALL_METHODS
+        self.vis.ALL_METHODS
         for year in range(num_years):
-            self.vis_methods.weight_histogram()
+            self.vis.animal_count_graph(self.num_animals_per_species[0], self.num_animals_per_species[1])
+            self.vis.fitness_histogram(self.fitness_histogram_data_herbivores(), self.fitness_histogram_data_carnivores())
+            self.vis.age_histogram(self.age_histogram_data_herbivores(), self.age_histogram_data_carnivores())
+            self.vis.weight_histogram(self.weight_histogram_data_herbivores(), self.weight_histogram_data_carnivores())
             self.island.annual_cycle()
 
     def add_population(self, population):
@@ -140,6 +143,7 @@ class BioSim:
         """
         self.island.set_pop_in_location(population)
 
+    # extracting all histogram data
     def fitness_histogram_data_herbivores(self):
         fitness_herbivores = []
         for cells in self.island.island_with_landscape:
