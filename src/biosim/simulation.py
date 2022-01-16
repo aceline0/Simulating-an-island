@@ -54,6 +54,8 @@ class BioSim:
         random.seed(seed)
         self.island_map = island_map
         self.island = Island(self.island_map)
+        self.vis_methods = Visualization(self.island)
+
         self.add_population(ini_pop)
         self.vis_years = vis_years
 
@@ -125,8 +127,9 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
-        Visualization.visualize_island()
+        self.vis_methods.ALL_METHODS
         for year in range(num_years):
+            self.vis_methods.weight_histogram()
             self.island.annual_cycle()
 
     def add_population(self, population):
@@ -136,6 +139,55 @@ class BioSim:
         :param population: List of dictionaries specifying population
         """
         self.island.set_pop_in_location(population)
+
+    def fitness_histogram_data_herbivores(self):
+        fitness_herbivores = []
+        for cells in self.island.island_with_landscape:
+            landscape = self.island.island_with_landscape[cells]
+            for herbivore in landscape.herbivores:
+                fitness_herbivores.append(herbivore.fitness)
+        return fitness_herbivores
+
+    def fitness_histogram_data_carnivores(self):
+        fitness_carnivores = []
+        for cells in self.island.island_with_landscape:
+            landscape = self.island.island_with_landscape[cells]
+            for carnivore in landscape.carnivores:
+                fitness_carnivores.append(carnivore.fitness)
+        return fitness_carnivores
+
+    def age_histogram_data_herbivores(self):
+        age_herbivores = []
+        for cells in self.island.island_with_landscape:
+            landscape = self.island.island_with_landscape[cells]
+            for herbivore in landscape.herbivores:
+                age_herbivores.append(herbivore.age)
+        return age_herbivores
+
+    def age_histogram_data_carnivores(self):
+        age_carnivores = []
+        for cells in self.island.island_with_landscape:
+            landscape = self.island.island_with_landscape[cells]
+            for carnivore in landscape.carnivores:
+                age_carnivores.append(carnivore.age)
+        return age_carnivores
+
+    def weight_histogram_data_herbivores(self):
+        weight_herbivores = []
+        for cells in self.island.island_with_landscape:
+            landscape = self.island.island_with_landscape[cells]
+            for herbivore in landscape.herbivores:
+                weight_herbivores.append(herbivore.weight)
+        return weight_herbivores
+
+    def weight_histogram_data_carnivores(self):
+        weight_carnivores = []
+        for cells in self.island.island_with_landscape:
+            landscape = self.island.island_with_landscape[cells]
+            for carnivore in landscape.carnivores:
+                weight_carnivores.append(carnivore.weight)
+        return weight_carnivores
+
 
     @property
     def year(self):
@@ -163,6 +215,3 @@ class BioSim:
         # make_movie from graphics (Randvis) can be copied as it is
         # since the code is under MIT license, we have to refer to this as a source
         # 1:07:30 - about taking inspiration from his code and have it as a source
-
-    def setup(self, final_step, img_step):
-        pass
