@@ -57,10 +57,6 @@ class BioSim:
         self.ymax_animals = ymax_animals
         self.cmax_animals = cmax_animals
         self.hist_specs = hist_specs
-        self.img_dir = img_dir
-        self.img_base = img_base
-        self.img_years = img_years
-        self.log_file = log_file
 
         # properties that were not added in template:
         self.vis = Visualization(self.island)
@@ -88,16 +84,9 @@ class BioSim:
         else:
             self.img_dir = img_dir
 
-        self.img_base = img_base
-        self.img_fmt = img_fmt
-        self.img_years = img_years
-        self.log_file = log_file
 
         self._year = 0
         self._final_year = None
-
-        # added this because if make_movie
-        self._img_base = None
 
     def set_animal_parameters(self, species, params):
         """
@@ -139,26 +128,8 @@ class BioSim:
 
         for _ in range(num_years):
             print("Herbivores: {}, Carnivores: {}, Total: {}, Year: {}"
-                  .format(self.island.get_num_herbivores_year(), self.island.get_num_carnivores_year(),
-                          self.island.get_num_animals_year(), self.island.cycle))
-            self.vis.animal_count_graph(self.num_herbivores(),
-                                        self.num_carnivores(),
-                                        self.island.cycle)
-            self.island.annual_cycle()
-
-
-        # get y data og set y data for å oppdatere (uten å lage nytt plot for hver gang)
-        # mean line i randvis = self.herbivore.count
-        # imshow kalles en gang, brukt set_data
-        # self.vis.set_up(img_years)
-        # self.vis.visualize_island(self.island_map)
-        # for year in range(num_years):
-        #     self.vis.animal_count_graph(self.num_animals_per_species[0], self.num_animals_per_species[1], num_years)
-        #     self.vis.fitness_histogram(self.fitness_histogram_data_herbivores(), self.fitness_histogram_data_carnivores())
-        #     self.vis.age_histogram(self.age_histogram_data_herbivores(), self.age_histogram_data_carnivores())
-        #     self.vis.weight_histogram(self.weight_histogram_data_herbivores(), self.weight_histogram_data_carnivores())
-        #     self.island.annual_cycle()
-            # self.vis.update(vis_year, island_map, sys_mean(we dont have this one)
+                  .format(self.isl.number_of_animals()[0], self.isl.number_of_animals()[1],
+                          self.isl.number_of_animals()[2], self.isl.year))
 
     def add_population(self, population):
         """

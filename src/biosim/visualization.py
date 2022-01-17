@@ -15,24 +15,9 @@ import random
 
 class Visualization:
     """Visualization class for visualization of the biosim simulation."""
-    def __init__(self, island_map, vis_years=1, img_dir=None, img_name=None, img_fmt=None):
+    def __init__(self, island_map, img_dir=None, img_name=None, img_fmt=None):
         # not in graphics.py
         self.island_map = island_map
-        self.vis_years = vis_years
-
-        # from graphics.py
-        # if img_name is None:
-        #     img_name = _DEFAULT_GRAPHICS_NAME
-        #
-        # if img_dir is not None:
-        #     self._img_base = os.path.join(img_dir, img_name)
-        # else:
-        #     self._img_base = None
-
-        #self._img_fmt = img_fmt if img_fmt is not None else _DEFAULT_IMG_FORMAT
-
-        self._img_ctr = 0
-        self._img_step = 1
 
         self.herbivores = []
         self.carnivores = []
@@ -156,7 +141,7 @@ class Visualization:
     def year_count_update(self):
         self._year_txt.set_text(f"Year: {island_year}")
 
-    def animal_count_graph(self, herbivores: object, carnivores: object, years: object) -> object:
+    def animal_count_graph(self, herbivores, carnivores, years):
         """Total number of animals by species shown in a line graph with one line for each species.
         :param:
         :param:
