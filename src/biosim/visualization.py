@@ -124,27 +124,31 @@ class Visualization:
 
         if self._herbivore_line is None:
             herbivore_plot = self._animal_count_figure.plot(np.arange(0, 200),
-                                           np.full(200, np.nan), label="Herbivore", color="purple")
+                                                            np.full(200, np.nan),
+                                                            label="Herbivore",
+                                                            color="purple")
             self._herbivore_line = herbivore_plot[0]
         else:
             x_data, y_data = self._herbivore_line.get_data()
-            x_new = np.arange(x_data[-1] + 1, final_year + 1)
+            x_new = np.arange(x_data[-1] + 1, 200)
             if len(x_new) > 0:
                 y_new = np.full(x_new.shape, np.nan)
-                self._mean_line.set_data(np.hstack((x_data, x_new)),
-                                         np.hstack((y_data, y_new)))
+                self._herbivore_line.set_data(np.hstack((x_data, x_new)),
+                                              np.hstack((y_data, y_new)))
 
         if self._carnivore_line is None:
-            carnivore_plot = self._animal_count_figure.plot(np.arange(0, final_year + 200),
-                                           np.full(final_year + 200, np.nan))
+            carnivore_plot = self._animal_count_figure.plot(np.arange(0, 200),
+                                                            np.full(200, np.nan),
+                                                            label="Carnivore",
+                                                            color="green")
             self._carnivore_line = carnivore_plot[0]
         else:
             x_data, y_data = self._carnivore_line.get_data()
-            x_new = np.arange(x_data[-1] + 1, final_year + 1)
+            x_new = np.arange(x_data[-1] + 1, 200)
             if len(x_new) > 0:
                 y_new = np.full(x_new.shape, np.nan)
-                self._mean_line.set_data(np.hstack((x_data, x_new)),
-                                         np.hstack((y_data, y_new)))
+                self._carnivore_line.set_data(np.hstack((x_data, x_new)),
+                                              np.hstack((y_data, y_new)))
 
         ############################################################
         if self._heatmap_figure_herb is None:
