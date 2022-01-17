@@ -136,6 +136,17 @@ class BioSim:
         """
         self.vis.set_up()
         self.vis.visualize_island(self.island_map)
+
+        for _ in range(num_years):
+            print("Herbivores: {}, Carnivores: {}, Total: {}, Year: {}"
+                  .format(self.island.get_num_herbivores_year(), self.island.get_num_carnivores_year(),
+                          self.island.get_num_animals_year(), self.island.cycle))
+            self.vis.animal_count_graph(self.num_herbivores(),
+                                        self.num_carnivores(),
+                                        self.island.cycle)
+            self.island.annual_cycle()
+
+
         # get y data og set y data for å oppdatere (uten å lage nytt plot for hver gang)
         # mean line i randvis = self.herbivore.count
         # imshow kalles en gang, brukt set_data
@@ -166,6 +177,16 @@ class BioSim:
     def num_animals(self):
         """Total number of animals on island."""
         return self.island.get_num_animals_year()
+
+    @property
+    def num_herbivores(self):
+        """Total number of animals on island."""
+        return self.island.get_num_herbivores_year()
+
+    @property
+    def num_carnivores(self):
+        """Total number of animals on island."""
+        return self.island.get_num_carnivores_year()
 
     @property
     def num_animals_per_species(self):
