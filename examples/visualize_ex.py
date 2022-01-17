@@ -40,5 +40,7 @@ sim = BioSim(geogr, ini_herbs, 1234, vis_years=1)
 
 sim.simulate(10, vis_years=1)
 
+sim.make_movie()
+
 #island = Island(geogr)
 
