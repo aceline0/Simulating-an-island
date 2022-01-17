@@ -9,7 +9,7 @@ import math
 
 class Animal:
     """
-    Implements an animal.
+    An animal can be either herbivore or carnivore.
     """
 
     animal_parameters = {}
@@ -19,16 +19,12 @@ class Animal:
         """
         Set class parameters.
 
-        Parameters
-        ----------
-        new_parameters_a : dict
-            Legal keys: 'w_birth', 'sigma_birth', 'beta', 'eta',
-                           'a_half', 'phi_age', 'w_half', 'phi_weight',
-                           'mu', 'gamma', 'zeta', 'xi', 'omega', 'F', 'DeltaPhiMax'
-
-        Raises
-        ------
-        ValueError, KeyError
+        :param new_parameters_a : dict
+                                Legal keys are:
+                                'w_birth', 'sigma_birth', 'beta', 'eta', 'a_half',
+                                'phi_age', 'w_half', 'phi_weight','mu', 'gamma',
+                                'zeta', 'xi', 'omega', 'F', 'DeltaPhiMax'
+        :raises: ValueError, KeyError
         """
         for key in new_parameters_a:
             if key not in cls.animal_parameters:
@@ -46,7 +42,9 @@ class Animal:
                 cls.animal_parameters.update(new_parameters_a)
 
     def __init__(self, age=0, weight=None, fitness=None):
-        """Create animal with age 0."""
+        """
+        Create animal with age, weight and fitness.
+        """
         self.age = age
         self.weight = weight
         self.fitness = fitness
@@ -65,18 +63,24 @@ class Animal:
             raise ValueError('Fitness must be positive')
 
     def age_animal(self):
-        """Herbivore ages by one year."""
+        """
+        Herbivore ages by one year.
+        """
         self.age += 1
         self.calculate_fitness()
 
     def lose_weight(self):
-        """Every year, the weight of an animal decreases by eta*weight"""
+        """
+        Every year, the weight of an animal decreases by eta*weight.
+        """
         self.weight -= self.animal_parameters["eta"] * self.weight
         self.fitness = self.calculate_fitness()
 
     def calculate_fitness(self):
-        """Fitness is calculated based on age and weight using formula from task description."""
-
+        """
+        Fitness is calculated based on age and weight using formula from task description.
+        :return: fitness, float between 0 and 1.
+        """
         a_half = self.animal_parameters["a_half"]
         phi_age = self.animal_parameters["phi_age"]
         w_half = self.animal_parameters["w_half"]
@@ -85,7 +89,7 @@ class Animal:
             q_plus = 1 / (1 + math.exp(phi_age * (self.age - a_half)))
             q_minus = 1 / (1 + math.exp((-phi_weight) * (self.weight - w_half)))
         except OverflowError:
-            print("overflow")
+            print("Overflow")
             print(phi_age, self.age, a_half, phi_weight, self.weight, w_half)
 
         fitness = q_plus * q_minus
@@ -94,18 +98,23 @@ class Animal:
         return self.fitness
 
     def migrate(self):
+        """"
+        Animals migrate with probability mu*fitness.
+        """
         probability_of_migrating = self.animal_parameters["mu"] * self.fitness
         return random.random() < probability_of_migrating
 
-
     def calc_birth_weight(self):
+        """
+        When animals are born, birth weight is calculated from a Gaussian distribution.
+        """
         birth_weight = random.gauss(self.animal_parameters["w_birth"], self.animal_parameters["sigma_birth"])
         return birth_weight
 
-
     def give_birth(self, number_of_animals_in_cell):
-        """Decide whether animal gives birth. Returns True if new animal is born"""
-
+        """Decide whether animal gives birth.
+        :return: True if new animal is born
+        """
         check_weight_demand = (self.animal_parameters["zeta"]
                       * (self.animal_parameters["w_birth"]
                          + self.animal_parameters["sigma_birth"]))
@@ -125,9 +134,10 @@ class Animal:
             return None
 
     def dies(self):
-        """An animal dies if its weight reaches zero,
-        otherwise the probability of dying is omega*(1-fitness)"""
-
+        """
+        An animal dies if its weight reaches zero, otherwise the probability of dying is omega*(1-fitness).
+        :return: True if animal dies, False if not.
+        """
         prob_death = self.animal_parameters["omega"] * (1 - self.fitness)
 
         if self.weight == 0:
@@ -138,7 +148,7 @@ class Animal:
 
 class Herbivore(Animal):
     """
-    Implements a herbivores individual.
+    Implements a herbivore individual.
     """
     animal_parameters = {
         "w_birth": 8.0,
@@ -162,14 +172,19 @@ class Herbivore(Animal):
         super().__init__(age, weight, fitness)
 
     def herbivore_eat(self):
-        """Eating makes the weight increase by beta*amount of available_fodder"""
-
+        """
+        Eating makes the weight increase by beta*amount of available_fodder.
+        :return: updated weight for herbivore that ate.
+        """
         self.weight += self.animal_parameters["beta"] * self.animal_parameters["F"]
         self.fitness = self.calculate_fitness()
         return self.weight
 
 
 class Carnivore(Animal):
+    """
+    Implements a carnivore individual.
+    """
     animal_parameters = {"w_birth": 6.0,
                          "sigma_birth": 1.0,
                          "beta": 0.75,
@@ -191,6 +206,11 @@ class Carnivore(Animal):
         super().__init__(age, weight, fitness)
 
     def calc_prob_to_kill(self, herbivore):
+        """
+        Calculates the probability for a carnivore to kill a herbivore.
+        :param herbivore: the herbivore individual that its destiny is calculated.
+        :return: probability
+        """
 
         if self.fitness <= herbivore.fitness:
             probability_to_kill = 0
@@ -202,6 +222,11 @@ class Carnivore(Animal):
         return random.random() < probability_to_kill
 
     def carnivore_eat(self, weight_killed_herbivore):
+        """
+        When a carnivore eats a herbivore, its weight increases.
+        :param weight_killed_herbivore: the weight of the killed herbivore.
+        :return: updated weight for carnivore that ate.
+        """
         self.weight += self.animal_parameters["beta"] * weight_killed_herbivore
         self.fitness = self.calculate_fitness()
         return self.weight
