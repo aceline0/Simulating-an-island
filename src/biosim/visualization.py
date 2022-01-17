@@ -15,24 +15,9 @@ import random
 
 class Visualization:
     """Visualization class for visualization of the biosim simulation."""
-    def __init__(self, island_map, vis_years=1, img_dir=None, img_name=None, img_fmt=None):
+    def __init__(self, island_map, img_dir=None, img_name=None, img_fmt=None):
         # not in graphics.py
         self.island_map = island_map
-        self.vis_years = vis_years
-
-        # from graphics.py
-        # if img_name is None:
-        #     img_name = _DEFAULT_GRAPHICS_NAME
-        #
-        # if img_dir is not None:
-        #     self._img_base = os.path.join(img_dir, img_name)
-        # else:
-        #     self._img_base = None
-
-        #self._img_fmt = img_fmt if img_fmt is not None else _DEFAULT_IMG_FORMAT
-
-        self._img_ctr = 0
-        self._img_step = 1
 
         self.herbivores = []
         self.carnivores = []
@@ -48,6 +33,7 @@ class Visualization:
 
         # Year count
         self._year_count = None
+        self._year_txt = None
 
         # Animal Count
         self._animal_count_figure = None
@@ -94,8 +80,24 @@ class Visualization:
             self._map_figure.set_ylim(0, 21)
             self._map_figure.set_xlim(0, 21)
 
+        if self._year_count is None:
+            axt = self._window.add_axes([0.4, 0.8, 0.2, 0.2])  # llx, lly, w, h
+            axt.axis('off')  # turn off coordinate system
+
+            template = 'Count: {:5d}'
+            self._year_txt = axt.text(0.5, 0.5, template.format(0),
+                           horizontalalignment='center',
+                           verticalalignment='center',
+                           transform=axt.transAxes)  # relative coordinates
+
+            plt.pause(0.01)  # pause required to make figure visible
+
         if self._animal_count_figure is None:
             self._animal_count_figure = self._window.add_subplot(3, 3, 3)
+            self._animal_count_figure.set_title("Animal Count")
+
+            self._animal_count_figure.set_ylabel("Number of animals")
+            self._animal_count_figure.set_xlabel("Years simulated")
 
         if self._heatmap_figure_herb is None:
             self._heatmap_figure_herb = self._window.add_subplot(3, 3, 4)
@@ -125,7 +127,7 @@ class Visualization:
         map_rgb = [[rgb_value[column] for column in row]
                    for row in map.splitlines()]
 
-        ax_im = fig.add_axes([0.1, 0.1, 0.7, 0.8])  # llx, lly, w, h
+        self._map_figure.imshow(map_rgb)
 
         ax_lg = self._window.add_axes([0.39, 0.7, 0.05, 0.2])  # llx, lly, w, h
         ax_lg.axis('off')
@@ -137,30 +139,25 @@ class Visualization:
             ax_lg.text(0.35, ix * 0.2, name, transform=ax_lg.transAxes)
 
     def year_count_update(self):
-        pass
+        self._year_txt.set_text(f"Year: {island_year}")
 
-    # def animal_count_graph(self, herbivores, carnivores, years):
-    #     """Total number of animals by species shown in a line graph with one line for each species.
-    #     :param:
-    #     :param:
-    #     """
-    #
-    #     self.herbivores.append(herbivores)
-    #     self.carnivores.append(carnivores)
-    #     self.years.append(years)
-    #
-    #     self._herbivore_count # mean line = self._animal_count_figure.plot(self.years, self.herbivores)
-    #     # lage plot object tar lang tid, gjør i setup
-    #     self._carnivore_count = self._animal_count_figure.plot(self.years, self.carnivores)
+    def animal_count_graph(self, herbivores, carnivores, years):
+        """Total number of animals by species shown in a line graph with one line for each species.
+        :param:
+        :param:
+        """
+
+        self.herbivores.append(herbivores)
+        self.carnivores.append(carnivores)
+        self.years.append(years)
+
+        self._herbivore_count = self._animal_count_figure.plot(self.years, self.herbivores)
+        self._carnivore_count = self._animal_count_figure.plot(self.years, self.carnivores)
 
     def population_map(self):
         pass
 
     def herbivore_heat_map(self):
-        """takes a dict with cords and number of herbivores
-        :return heat map of herbivores"""
-        # self._heatmap_figure_herb.set_xticks(#is it possible to say the size is last tulpe times each other)
-        # for data in self.island_map.heat_map_data_herbivores():
         pass
 
     def carnivore_heat_map(self):
