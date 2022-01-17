@@ -9,7 +9,7 @@ __author__ = 'Hans Ekkehard Plesser, NMBU'
 import textwrap
 from biosim.simulation import BioSim
 from biosim.animals import Herbivore
-from biosim.landscape import Lowland
+from biosim.landscape import Landscape
 
 geogr = """\
            WWW
@@ -25,7 +25,7 @@ ini_herbs = [{'loc': (2, 2),
                        'weight': 20}
                       for _ in range(50)]}]
 
-Lowland.set_population(ini_herbs)
+Landscape.set_population(ini_herbs)
 
 for seed in range(100, 103):
     sim = BioSim(geogr, ini_herbs, seed=seed,
