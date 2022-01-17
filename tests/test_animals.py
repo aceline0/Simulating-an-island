@@ -85,18 +85,18 @@ def test_animal_age():
 def test_eat():
     herbivore = Herbivore(0, weight=None, fitness=None)
     herbivore_weight_before = herbivore.weight
-    herbivore.herbivore_eat(10)
+    herbivore.herbivore_eat()
     herbivore_weight_after = herbivore.weight
 
     carnivore = Carnivore(0, weight=None, fitness=None)
     carnivore_weight_before = carnivore.weight
-    carnivore.carnivore_eat(10)
+    carnivore.carnivore_eat(herbivore.weight)
     carnivore_weight_after = carnivore.weight
 
     assert herbivore_weight_after > herbivore_weight_before, carnivore_weight_after > carnivore_weight_before
 
 def test_calc_prob_to_kill(mocker):
-    mocker.patch('random.random', value=0)
+    mocker.patch('random.random', value=1)
     carnivore = Carnivore(20, 2)
     herbivore = Herbivore(2, 20)
     carnivore.calc_prob_to_kill(herbivore)
@@ -193,7 +193,5 @@ def test_animal_dies(mocker):
     herbivore = Herbivore(2, 10)
     carnivore = Carnivore(4, 30)
     assert herbivore.dies() is True  and carnivore.dies() is True
-
-    # carnivore = Carnivore(2, 2, 0.375)  # when fitness is 0.375, prob_death= 0.5 --> in half of the cases the animal should die
-    # dies = carnivore.dies()
-    # assert dies is True
+    # carnivore = Carnivore(2, 2, 0.375)
+    # when fitness is 0.375, prob_death= 0.5 --> in half of the cases the animal should die

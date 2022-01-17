@@ -209,9 +209,8 @@ class Carnivore(Animal):
         """
         Calculates the probability for a carnivore to kill a herbivore.
         :param herbivore: the herbivore individual that its destiny is calculated.
-        :return: probability
+        :return: True if carnivore kills, False if not
         """
-
         if self.fitness <= herbivore.fitness:
             probability_to_kill = 0
         elif 0 < self.fitness - herbivore.fitness < self.animal_parameters["DeltaPhiMax"]:
