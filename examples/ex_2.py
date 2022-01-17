@@ -154,13 +154,3 @@ print(new_number_of_herbivores, new_number_of_carnivores)
 
 # to prevent animals from migrating twice
 # try to make another list that you appende to somthne later
-
-# the probability to kill: random number < prob
-# is the apetite under control?
-# do you leave that loop soon enought when carn has eaten what it wants
-
-# challenge with dictianary in list for animals
-
-
-# overheard from sanjay:
-# (1, 1) is (0, 0) in python

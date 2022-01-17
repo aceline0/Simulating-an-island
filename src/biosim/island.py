@@ -64,20 +64,6 @@ class Island:
             num_herbivores_year += self.island_with_landscape[cell].get_num_herbivores()
         return num_herbivores_year
 
-    def heat_map_data_herbivores(self):
-        """Extracting heat map data for visualization"""
-        heat_map_data_herbivores = {}
-        for keys in self.island_with_coordinates.keys():
-            heat_map_data_herbivores[keys] = self.island_with_landscape[keys].get_num_herbivores()
-        return heat_map_data_herbivores
-
-    def heat_map_data_carnivore(self):
-        """Extracting heat map data for visualization"""
-        heat_map_data_carnivores = {}
-        for keys in self.island_with_coordinates.keys():
-            heat_map_data_carnivores[keys] = self.island_with_landscape[keys].get_num_carnivores()
-        return heat_map_data_carnivores
-
     def get_num_carnivores_year(self):
         num_carnivores_year = 0
         for cell in self.island_with_landscape:
@@ -93,6 +79,66 @@ class Island:
             pop = animal["pop"]
             loc = animal["loc"]
             self.island_with_landscape[loc].set_population(pop)
+
+
+    # histogram data
+    def fitness_histogram_data_carnivores(self):
+        fitness_carnivores = []
+        for cells in self.island_with_landscape:
+            landscape = self.island_with_landscape[cells]
+            for carnivore in landscape.carnivores:
+                fitness_carnivores.append(carnivore.fitness)
+        return fitness_carnivores
+
+    def age_histogram_data_herbivores(self):
+        age_herbivores = []
+        for cells in self.island_with_landscape:
+            landscape = self.island_with_landscape[cells]
+            for herbivore in landscape.herbivores:
+                age_herbivores.append(herbivore.age)
+        return age_herbivores
+
+    def age_histogram_data_carnivores(self):
+        age_carnivores = []
+        for cells in self.island_with_landscape:
+            landscape = self.island_with_landscape[cells]
+            for carnivore in landscape.carnivores:
+                age_carnivores.append(carnivore.age)
+        return age_carnivores
+
+    def weight_histogram_data_herbivores(self):
+        weight_herbivores = []
+        for cells in self.island_with_landscape:
+            landscape = self.island_with_landscape[cells]
+            for herbivore in landscape.herbivores:
+                weight_herbivores.append(herbivore.weight)
+        return weight_herbivores
+
+    def weight_histogram_data_carnivores(self):
+        weight_carnivores = []
+        for cells in self.island_with_landscape:
+            landscape = self.island_with_landscape[cells]
+            for carnivore in landscape.carnivores:
+                weight_carnivores.append(carnivore.weight)
+        return weight_carnivores
+
+    #heatmap data
+    def heat_map_data_herbivores(self):
+        """Extracting heat map data for visualization"""
+        # is it easier if i store this in a numpy array instead?
+        data = np.zeros(self.island_with_coordinates.keys()[-1])
+        heat_map_data_herbivores = {}
+        for keys in self.island_with_coordinates.keys():
+            heat_map_data_herbivores[keys] = self.island_with_landscape[keys].get_num_herbivores()
+        return heat_map_data_herbivores
+
+    def heat_map_data_carnivore(self):
+        """Extracting heat map data for visualization"""
+        heat_map_data_carnivores = {}
+        for keys in self.island_with_coordinates.keys():
+            heat_map_data_carnivores[keys] = self.island_with_landscape[keys].get_num_carnivores()
+        return heat_map_data_carnivores
+
 
     @staticmethod
     def find_random_neighbour_cell(coordinate):
@@ -121,5 +167,3 @@ class Island:
             if self.island_with_landscape[target_cell].landscape_type != 'W':
                 self.island_with_landscape[target_cell].carnivores.append(carnivore)
                 self.island_with_landscape[current_position].carnivores.remove(carnivore)
-
-    # Collect heat map data
