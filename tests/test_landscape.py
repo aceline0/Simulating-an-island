@@ -1,30 +1,40 @@
 """
 Tests for the Landscape class.
 """
-__author__ = ''
+__author__ = 'Mathilde & Anne Celine'
 __email__ = ''
 
 import pytest
 import pytest_mock
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
-from biosim.animals import Animal
 
 SEED = 12345678
-ALPHA = 0.001
+ALPHA = 0.01
 
 
 @pytest.fixture
 def set_parameters_l(request):
-    Landscape.set_parameters_l(request.param)
+    # Landscape.set_parameters_l(request.param)
+    Lowland.set_parameters_l(request)
+    Highland.set_parameters_l(request)
+    Desert.set_parameters_l(request)
+    Water.set_parameters_l(request)
     yield
-    Landscape.set_parameters_l(Landscape.landscape_parameters)
+    # Landscape.set_parameters_l(Landscape.landscape_parameters)
+    Lowland.set_parameters_l(Lowland.set_parameters_l())
 
 
-def test_set_population(): # passed
-    """
-    Test that population is larger after adding animals.
-    """
+def test_set_parameters_key_error():
+    """Invalid parameter name must raise error."""
+    with pytest.raises(KeyError):
+        land = Lowland()
+        new_parameter = {"test": 1}
+        land.set_parameters_l(new_parameter)
+
+
+def test_set_population():
+    """Population should be larger after adding animals."""
     cell = Lowland()
     population_before_population_add = cell.get_num_herbivores()
     population = [{'species': 'Herbivore', 'age': 8, 'weight': 31.0},
@@ -35,9 +45,8 @@ def test_set_population(): # passed
     assert population_after_population_add > population_before_population_add
 
 
-def test_get_num_herbivores(): # passed
-    """Test get_num_herbivores to see if it returns
-    the number of herbivores in one cell"""
+def test_get_num_herbivores():
+    """Test that get_num_herbivores returns the number of herbivores in one cell."""
     cell = Lowland()
     population = [{'species': 'Herbivore', 'age': 8, 'weight': 31.0},
                   {'species': 'Herbivore', 'age': 4, 'weight': 29.0},
@@ -46,20 +55,14 @@ def test_get_num_herbivores(): # passed
     assert cell.get_num_herbivores() == len(population)
 
 
-def test_get_num_carnivores(): # passed
-    """
-    Test get_num_carnivores
-    :return: the length of given population
-    """
+def test_get_num_carnivores():
+    """get_num_carnivores must return 0 when there are no carnivores in the cell."""
     landscape = Lowland()
     assert landscape.get_num_carnivores() == 0
 
 
 def test_herbivore_feeding():
-    """
-    Test that amount of food in cell is less after herbivore has eaten
-    :return:
-    """
+    """Test that amount of food in cell is less after herbivore has eaten."""
     cell = Lowland()
 
     population = [{"species": "Herbivore", "age": 1, "weight": 30.0},
@@ -78,21 +81,40 @@ def test_herbivore_feeding():
     assert weight_before_feeding < weight_after_feeding
 
 
+def test_herbivore_feeding_small_apetite():
+    """If there is less fodder left than what a herbivore wants, it eats what is left."""
+    cell = Highland()
+    new_parameter = {"f_max": 5}
+    cell.set_parameters_l(new_parameter)
+    available_fodder = cell.landscape_parameters["f_max"]
+    cell.herbivore_feeding()
+    assert available_fodder == 0
+
+
 def test_carnivore_feeding():
     """Test that number of herbivores decreases after carnivore has eaten"""
-    # new_number_of_herbivores = []
-    # assert Landscape.get_num_herbivores() < new_number_of_herbivores
-    pass
+    cell = Lowland()
+    population = [{"species": "Herbivore", "age": 20, "weight": 15},
+                  {"species": "Herbivore", "age": 20, "weight": 15},
+                  {"species": "Herbivore", "age": 20, "weight": 15},
+                  {"species": "Carnivore", "age": 1, "weight": 10.0},
+                  {"species": "Carnivore", "age": 2, "weight": 20.0},
+                  {"species": "Carnivore", "age": 3, "weight": 10.0}]
+    cell.set_population(population)
+    number_of_herbivores = cell.get_num_herbivores()
+    cell.carnivore_feeding()
+    new_number_of_herbivores = cell.get_num_herbivores()
+    assert number_of_herbivores > new_number_of_herbivores
 
 
 def test_giving_birth(mocker):
     mocker.patch('random.random', return_value=0)
     cell = Lowland()
-    # herb = Herbivore(cell)
     cell.giving_birth()
     assert True
 
-def test_giving_birth_without_mocker(): # passed...but how
+
+def test_giving_birth_without_mocker(): # passed...but how and why
     cell = Lowland()
     population = [{"species": "Herbivore", "age": 1, "weight": 30.0},
                   {"species": "Herbivore", "age": 2, "weight": 20.0},
@@ -112,25 +134,6 @@ def test_giving_birth_without_mocker(): # passed...but how
            and number_of_carnivores < new_number_of_carnivores
 
 
-# def test_giving_birth(mocker):
-#
-#     mocker.patch('random.random', return_value=0)
-#
-#     lowland = Lowland(800, 0)
-#
-#     population = [{'age': 8, 'weight': 31.0},
-#                   {'age': 4, 'weight': 29.0},
-#                   {'age': 7, 'weight': 24.0}]
-#
-#     lowland.set_population(population)
-#
-#     amount_of_herbivores_before_birth = lowland.get_num_animals()
-#
-#     amount_of_herbivores_after_birth = lowland.get_num_animals()
-#
-#     assert amount_of_herbivores_after_birth > amount_of_herbivores_before_birth
-
-
 def test_migration():
     pass
 
@@ -138,19 +141,16 @@ def test_migration():
 def test_aging():
     """Test that herbivore in cell age by one year."""
     lowland = Lowland()
-
     population = [{'species': 'Herbivore', 'age': 8, 'weight': 31.0},
-                  {'species': 'Herbivore', 'age': 4, 'weight': 29.0},
-                  {'species': 'Herbivore', 'age': 7, 'weight': 24.0}]
+                  {'species': 'Carnivore', 'age': 4, 'weight': 29.0}]
 
     lowland.set_population(population)
     lowland.aging()
-    assert lowland.herbivores[0].age == 9
+    assert lowland.herbivores[0].age == 9, lowland.carnivores[1].age == 5
 
 
-def test_weight_loss(): # passed
+def test_weight_loss():
     lowland = Lowland()
-
     population = [{'species': 'Herbivore', 'age': 8, 'weight': 31.0},
                   {'species': 'Herbivore', 'age': 4, 'weight': 29.0},
                   {'species': 'Herbivore', 'age': 7, 'weight': 24.0}]
@@ -184,5 +184,3 @@ def test_death(mocker):
     population_after_death = lowland.get_num_herbivores()
 
     assert population_before_death > population_after_death
-
-

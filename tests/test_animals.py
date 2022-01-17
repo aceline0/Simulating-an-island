@@ -18,9 +18,7 @@ ALPHA = 0.01
 
 
 def test_set_parameters_a():
-    """
-    Testing the parameter_set function are able to update parameters
-    """
+    """Testing the parameter_set function are able to update parameters."""
     new_parameters_a = {"a_half": 100, "F": 2}
     present_parameters_a = Herbivore.animal_parameters
     set_new_parameters_a = Herbivore.set_parameters_a(new_parameters_a)
@@ -28,6 +26,7 @@ def test_set_parameters_a():
 
 
 def test_set_parameters_a_key_error():
+    """Invalid parameter name must raise error."""
     with pytest.raises(KeyError):
         herb = Herbivore()
         new_parameter = {"test": 1}
@@ -35,9 +34,7 @@ def test_set_parameters_a_key_error():
 
 
 def test_set_parameters_value_error_non_neg():
-    """
-    Testing the parameter_set function are able to update parameters
-    """
+    """Negative parameter value must raise error."""
     with pytest.raises(ValueError):
         herb = Herbivore()
         new_parameter = {"a_half": -2}
@@ -45,9 +42,7 @@ def test_set_parameters_value_error_non_neg():
 
 
 def test_set_parameters_value_error_deltaphimax():
-    """
-    Testing the parameter_set function are able to update parameters
-    """
+    """Negative or 0 deltaphimax must raise error."""
     with pytest.raises(ValueError):
         herb = Herbivore()
         new_parameter = {"DeltaPhiMax": 0}
@@ -55,16 +50,32 @@ def test_set_parameters_value_error_deltaphimax():
 
 
 def test_set_parameters_value_error_eta():
-    """
-    Testing the parameter_set function are able to update parameters
-    """
+    """Parameter eta not 1 or smaller than one must raise error."""
     with pytest.raises(ValueError):
         herb = Herbivore()
-        new_parameter = {"DeltaPhiMax": 0}
+        new_parameter = {"eta": 2}
         herb.set_parameters_a(new_parameter)
 
 
-def test_animal_create():  # Passed
+def test_age_value_error():
+    """Test that ValueError is raised if age is negative."""
+    with pytest.raises(ValueError):
+        Herbivore(-3)
+
+
+def test_weight_value_error():
+    """Test that ValueError is raised if weight is negative."""
+    with pytest.raises(ValueError):
+        Herbivore(2, -3)
+
+
+def test_fit_value_error():
+    """Test that ValueError is raised if fitness is negative."""
+    with pytest.raises(ValueError):
+        Herbivore(2, 3, -1)
+
+
+def test_animal_create():
     """
     Test that a new bacterium has age 0.
     """
@@ -75,7 +86,7 @@ def test_animal_create():  # Passed
 
 
 def test_animal_age():
-    """Test that a new animal has age 0"""
+    """Test that a new animal has age 0."""
     herbivore = Herbivore(0, weight=None, fitness=None)
     carnivore = Carnivore(0, weight=None, fitness=None)
     herbivore.age_animal()
@@ -83,6 +94,7 @@ def test_animal_age():
     assert herbivore.age == 1, carnivore.age == 1
 
 def test_eat():
+    """Test that animals gain weight when eating."""
     herbivore = Herbivore(0, weight=None, fitness=None)
     herbivore_weight_before = herbivore.weight
     herbivore.herbivore_eat()
@@ -96,14 +108,20 @@ def test_eat():
     assert herbivore_weight_after > herbivore_weight_before, carnivore_weight_after > carnivore_weight_before
 
 def test_calc_prob_to_kill(mocker):
-    mocker.patch('random.random', value=1)
-    carnivore = Carnivore(20, 2)
-    herbivore = Herbivore(2, 20)
-    carnivore.calc_prob_to_kill(herbivore)
-    assert carnivore.calc_prob_to_kill() is True
-    # assert round(prob) == False # or: 0, is None, carnivore.calc_prob_to_kill() is True
+    """Test that carnivore kills when probability is 1."""
+    mocker.patch("random.random", return_value=0)
+    herbivore = Herbivore(2, 8)
+    carnivore = Carnivore(4, 30)
+    assert carnivore.calc_prob_to_kill(herbivore) is True
+
+def test_calc_prob_to_kill_fit_herb():
+    """Test that carnivores dont kill herbivores who are more fit than themselves."""
+    herbivore = Herbivore(2, 30)
+    carnivore = Carnivore(20, 5)
+    assert carnivore.calc_prob_to_kill(herbivore) is False
 
 def test_lose_weight():
+    """Test that animals lose weight every year."""
     herbivore = Herbivore(0, weight=None, fitness=None)
     herbivore_weight_before = herbivore.weight
     herbivore.lose_weight()
@@ -151,11 +169,14 @@ def test_give_birth_when_weight_is_too_little():
     birth_herbivore = animal.give_birth(number_of_animals)
     assert birth_herbivore is None
 
+def test_give_birth_value_error():
+    with pytest.raises(ValueError):
+        herb = Herbivore()
+        herb.give_birth(20)
+        # how do i refer to the local variable prob_birth
 
 def test_give_birth_with_one_animal():
-    """
-    Testing if the give_baby function returns None if the number animal is 1 or less.
-    """
+    """Testing if the give_baby function returns None if the number animal is 1 or less."""
     animal = Herbivore(10, 8.0)
     number_of_animals = 1
     birth_herbivore = animal.give_birth(number_of_animals)
@@ -163,6 +184,7 @@ def test_give_birth_with_one_animal():
 
 
 def test_give_birth_prob_less_than_random_value(mocker):
+    """Test that an animals does not give birth when the probability is small."""
     mocker.patch("random.random", value=0)
     herbivores = Herbivore(2, 20)
     num = 10
@@ -171,21 +193,13 @@ def test_give_birth_prob_less_than_random_value(mocker):
 
 
 def test_dies_when_weight_is_zero():
-    """
-    Test if the death function gives True when the weight of the animal is zero.
-    """
+    """Test if the death function gives True when the weight of the animal is zero."""
     herbivore = Herbivore(2, 10)
     herbivore.weight = 0
 
     carnivore = Carnivore(20, 40)
     carnivore.weight = 0
     assert carnivore.dies() is True and herbivore.dies() is True
-
-# @pytest.mark.parametrize('set_animal_parameters', [{'prob_death': 1.0}], indirect=True)
-# def test_animal_certain_death(set_animal_parameters):
-#     h = Herbivore()
-#     for _ in range(100):
-#         assert h.dies()
 
 def test_animal_dies(mocker):
     """Test that dies method gives true if the random.random() is lower than the probability"""
