@@ -40,6 +40,7 @@ class Visualization:
 
         # General, used for all figures
         self._window = None
+        self._grids = None
 
         # Island map
         self._map_figure = None
@@ -84,9 +85,11 @@ class Visualization:
 
         if self._window is None:
             self._window = plt.figure(constrained_layout=True, figsize=(9, 7))
+            self._grids = self._window.add_gridspec(8, 12)
 
         if self._map_figure is None:
             self._map_figure = self._window.add_subplot(3, 3, 1)
+            self._map_figure.axis("off")
             self._map_figure.set_title("Island")
             self._map_figure.set_ylim(0, 21)
             self._map_figure.set_xlim(0, 21)
@@ -113,9 +116,6 @@ class Visualization:
         if self._weight_figure is None:
             self._weight_figure = self._window.add_subplot(3, 3, 9)
 
-    def update(self): #
-        pass
-
     def visualize_island(self, map):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
                      'L': (0.0, 0.6, 0.0),  # dark green
@@ -127,13 +127,7 @@ class Visualization:
 
         self._map_figure.imshow(map_rgb)
 
-        # ax_im = fig.add_axes([0.1, 0.1, 0.7, 0.8])  # llx, lly, w, h
-        # ax_im.set_xticks(range(len(map_rgb[0])))
-        # ax_im.set_xticklabels(range(1, 1 + len(map_rgb[0])))
-        # ax_im.set_yticks(range(len(map_rgb)))
-        # ax_im.set_yticklabels(range(1, 1 + len(map_rgb)))
-
-        ax_lg = self._window.add_axes([0.85, 0.1, 0.1, 0.8])  # llx, lly, w, h
+        ax_lg = self._window.add_axes([0.39, 0.7, 0.05, 0.2])  # llx, lly, w, h
         ax_lg.axis('off')
         for ix, name in enumerate(('Water', 'Lowland',
                                    'Highland', 'Desert')):
