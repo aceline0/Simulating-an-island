@@ -1,9 +1,8 @@
+"""
+This module provides classes implementing landscapes, which types are lowland, highland, dessert and water.
+Parameters are given in the subclasses.
+"""
 import random
-import matplotlib.pyplot as plt
-import numpy as np
-import scipy as sp
-import textwrap
-
 from biosim.animals import Herbivore, Carnivore
 
 
@@ -17,8 +16,12 @@ class Landscape:
     @classmethod
     def set_parameters_l(cls, new_parameters_l):
         """
-        Class method that sets parameters that apply to all members of the Landscape class.
-        Updates the parameters.
+        Set class parameters that apply to all members of the Landscape class.
+        ############################## does it update too?###################
+        :param new_parameters_l : dict
+                                Legal key is:
+                                "f_max"
+        :raises: KeyError
         """
         for key in new_parameters_l:
             if key not in cls.landscape_parameters:
@@ -28,22 +31,19 @@ class Landscape:
 
     def __init__(self):
         """
-               Parameters
-               ----------
-               fodder : int
-                   Amount of food available in the cell
-               herbivores : int
-                   Number of herbivores in the cell
-               """
+        Create landscape cell with amount of fodder and number of animals.
+        fodder : int, amount of food available in the cell
+        herbivores : int, number of herbivores in the cell
+        carnivores : int, number of carnivores in the cell
+        """
         self.fodder = self.landscape_parameters['f_max']
-        self.herbivores = []  # check object type
-        self.carnivores = []  # check dict, because animal is dict, if herb, create list with herb, else carn
+        self.herbivores = []  # check object type?
+        self.carnivores = []  # check dict, because animal is dict, if herb, create list with herb
 
-    def set_population(self, ini_population):  # if migrate, if born, this function add to existing list
+    def set_population(self, ini_population):
         """
         Sets a population for given population with the two species. Adds carnivore to carnivore
         population and herbivore to herbivore population.
-        :return: population in given cell (location)
         """
         for herbivore in ini_population:
             if herbivore["species"] == "Herbivore":
@@ -61,7 +61,7 @@ class Landscape:
 
     def get_num_carnivores(self):
         """
-        Return number of carnivores in one cell.
+        :return: number of carnivores in one cell.
         """
         return len(self.carnivores)
 
@@ -82,7 +82,8 @@ class Landscape:
                 herbivore.herbivore_eat()
 
     def carnivore_feeding(self):
-        """When a carnivore eats, ...
+        """
+        In addition to increased weight for the carbivore that ate, a herbivore is killed.
         """
         self.herbivores = sorted(self.herbivores, key=lambda x: x.fitness)
         random.shuffle(self.carnivores)
@@ -107,12 +108,11 @@ class Landscape:
             self.herbivores = [herbi for herbi in self.herbivores if herbi not in killed_herbivores]
 
     def giving_birth(self):
-        """ Animals can mate under following conditions
-        -
-        -
+        """ Animals can mate under following conditions:
+        - probability must be high enough
+        - mother animal must weigh enough
         New herbivores are appended to the list.
         """
-
         newborn_herbivores = []
         newborn_carnivores = []
 
@@ -132,10 +132,9 @@ class Landscape:
 
     def migrate_herbivores(self):
         """
-        Add migrating animals to list.
-        :return list with migrating herbivores
+        Add migrating herbivores to list.
+        :return: list with migrating herbivores.
         """
-
         herbivores_wants_to_move = []
 
         for herbivore in self.herbivores:
@@ -145,7 +144,10 @@ class Landscape:
         return herbivores_wants_to_move
 
     def migrate_carnivores(self):
-
+        """
+        Add migrating carnivores to list.
+        :return: list with migrating carnivores.
+        """
         carnivores_wants_to_move = []
 
         for carnivore in self.carnivores:
@@ -168,7 +170,7 @@ class Landscape:
     def weight_loss(self):
         """
         Every year, the weight of an animal decreases.
-        :return animal with its new weight????????????????????
+        :return weight updated.
         """
         for herbivore in self.herbivores:
             herbivore.lose_weight()
