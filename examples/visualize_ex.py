@@ -33,14 +33,16 @@ ini_herbs = [{'loc': (3, 3),
 
 #vis = Visualization(geogr)
 
+
 #vis.set_up()
 #vis.visualize_island()
 
-sim = BioSim(geogr, ini_herbs, 1234, vis_years=1)
+sim = BioSim(geogr, ini_herbs, 1234, vis_steps=1)
 
-sim.simulate(10, vis_years=1)
+sim.simulate(10, vis_steps=1)
 
-sim.make_movie()
+
+#sim.make_movie()
 
 #island = Island(geogr)
 

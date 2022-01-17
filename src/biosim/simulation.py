@@ -14,8 +14,8 @@ import random
 
 class BioSim:
     def __init__(self, island_map, ini_pop, seed,
-                 vis_years=1, ymax_animals=None, cmax_animals=None, hist_specs=None,
-                 img_dir=None, img_base=None, img_fmt='png', img_years=None,
+                 vis_steps=1, ymax_animals=None, cmax_animals=None, hist_specs=None,
+                 img_dir=None, img_base=None, img_fmt='png', img_steps=None,
                  log_file=None):
 
         """
@@ -25,11 +25,11 @@ class BioSim:
         :param ymax_animals: Number specifying y-axis limit for graph showing animal numbers
         :param cmax_animals: Dict specifying color-code limits for animal densities
         :param hist_specs: Specifications for histograms, see below
-        :param vis_years: years between visualization updates (if 0, disable graphics)
+        :param vis_steps: years between visualization updates (if 0, disable graphics)
         :param img_dir: String with path to directory for figures
         :param img_base: String with beginning of file name for figures
         :param img_fmt: String with file type for figures, e.g. 'png'
-        :param img_years: years between visualizations saved to files (default: vis_years)
+        :param img_years: years between visualizations saved to files (default: vis_steps)
         :param log_file: If given, write animal counts to this file
 
         If ymax_animals is None, the y-axis limit should be adjusted automatically.
@@ -61,7 +61,7 @@ class BioSim:
         # properties that were not added in template:
         self.vis = Visualization(self.island)
         self.add_population(ini_pop)
-        self.vis_years = vis_years
+        self.vis_steps = vis_steps
 
         if ymax_animals is None:
             self.ymax_animals = 40000
@@ -117,21 +117,30 @@ class BioSim:
         if landscape == "W":
             Water.set_parameters_l(params)
 
-    def simulate(self, num_years, vis_years=1, img_years=None):
+    def simulate(self, num_years, vis_steps=1, img_steps=None):
         """
         Run simulation while visualizing the result.
 
         :param num_years: number of years to simulate
         """
-        self.vis.set_up()
-        self.vis.visualize_island(self.island_map)
+        if img_steps is None:
+            img_steps = vis_steps
 
-        for _ in range(num_years):
-            print("Herbivores: {}, Carnivores: {}, Total: {}, Year: {}"
-                  .format(self.island.get_num_herbivores_year(), self.island.get_num_carnivores_year(),
-                          self.island.get_num_animals_year(), self.island.count_cycles()))
-            self.vis.herbivore_heat_map(self.num_herbivores_per_cell)
-            self.island.annual_cycle()
+        if img_steps % vis_steps != 0:
+            raise ValueError('img_steps must be multiple of vis_steps')
+
+        self._final_year = self._year + num_years
+        self.vis.set_up(self._final_year, img_steps)
+
+        while self._year < self._final_year:
+            self.island.annual_cycle() # et år på øya
+            self._year += 1
+
+            if self._year % vis_steps == 0:
+                self.vis.update_all_plots(self.island_map,
+                                          self._year,
+                                          self.num_herbivores,
+                                          self.num_carnivores)
 
     def add_population(self, population):
         """
@@ -162,17 +171,6 @@ class BioSim:
         return self.island.get_num_carnivores_year()
 
     @property
-    def num_herbivores_per_cell(self):
-        num_herbivores_nested = []
-
-        for x in range(self.length_x):
-            num_herbivores_nested.append([])
-            for y in range(self.length_y):
-                num_herbivores_nested[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_herbivores())
-
-        return num_herbivores_nested
-
-    @property
     def num_animals_per_species(self):
         """Number of animals per species in island, as dictionary."""
         num_animals_dict = {"Herbivore": 0, "Carnivore": 0} # is there a more general way to do this, f.ex. with if statemants?
@@ -183,7 +181,17 @@ class BioSim:
         return num_animals_dict
 
     def make_movie(self, movie_fmt=None):
-        """Create MPEG4 movie from visualization images saved."""
+        """
+        Creates MPEG4 movie from visualization images saved.
+
+        .. :note:
+            Requires ffmpeg for MP4 and magick for GIF
+
+        The movie is stored as img_base + movie_fmt.
+        """
+
+        self.vis.make_movie(movie_fmt)
+
         # in lecture 07Jan_Part2: one hour and three minutes into the lecture
         # make_movie from graphics (Randvis) can be copied as it is
         # since the code is under MIT license, we have to refer to this as a source
