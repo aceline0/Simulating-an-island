@@ -157,14 +157,6 @@ class BioSim:
         """
         self.island.set_pop_in_location(population)
 
-    def fitness_histogram_data_herbivores(self):
-        fitness_herbivores = []
-        for cells in self.island.island_with_landscape:
-            landscape = self.island.island_with_landscape[cells]
-            for herbivore in landscape.herbivores:
-                fitness_herbivores.append(herbivore.fitness)
-        return fitness_herbivores
-
     @property
     def year(self):
         """Last year simulated."""

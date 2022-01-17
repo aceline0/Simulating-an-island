@@ -82,6 +82,14 @@ class Island:
 
 
     # histogram data
+    def fitness_histogram_data_herbivores(self):
+        fitness_herbivores = []
+        for cells in self.island_with_landscape:
+            landscape = self.island_with_landscape[cells]
+            for herbivore in landscape.herbivores:
+                fitness_herbivores.append(herbivore.fitness)
+        return fitness_herbivores
+
     def fitness_histogram_data_carnivores(self):
         fitness_carnivores = []
         for cells in self.island_with_landscape:
