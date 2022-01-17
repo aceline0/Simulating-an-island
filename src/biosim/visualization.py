@@ -16,7 +16,6 @@ import random
 class Visualization:
     """Visualization class for visualization of the biosim simulation."""
     def __init__(self, island_map, img_dir=None, img_name=None, img_fmt=None):
-        # not in graphics.py
         self.island_map = island_map
 
         self.herbivores = []
@@ -99,9 +98,12 @@ class Visualization:
             self._animal_count_figure.set_ylabel("Number of animals")
             self._animal_count_figure.set_xlabel("Years simulated")
 
+        ############################################################
         if self._heatmap_figure_herb is None:
             self._heatmap_figure_herb = self._window.add_subplot(3, 3, 4)
             self.image_axes = None
+        if self._heatmap_axis_herb is None:
+            self._heatmap_axis_herb = self._window.add_subplot(3, 3, 4)
 
         if self._heatmap_figure_carn is None:
             self._heatmap_figure_carn = self._window.add_subplot(3, 3, 6)
@@ -117,6 +119,26 @@ class Visualization:
 
         if self._weight_figure is None:
             self._weight_figure = self._window.add_subplot(3, 3, 9)
+    # from randvis:
+    def _update_heat_maps(self, sys_map):
+        """Update the heat maps."""
+        if self.image_axes is not None:
+            self.image_axes.set_data(sys_map)
+        else:
+            self.image_axes = self._heatmap_axis_herb.imshow(sys_map,
+                                                  interpolation='nearest',
+                                                  vmin=-0.25, vmax=0.25)
+            plt.colorbar(self.image_axes, ax=self._heatmap_axis_herb,
+                         orientation='horizontal')
+
+    def _update_histogram_fitness(self):
+        pass
+
+    def _update_histogram_age(self):
+        pass
+
+    def _update_histogram_weight(self):
+        pass
 
     def visualize_island(self, map):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
@@ -143,8 +165,9 @@ class Visualization:
 
     def animal_count_graph(self, herbivores, carnivores, years):
         """Total number of animals by species shown in a line graph with one line for each species.
-        :param:
-        :param:
+        :param: herbivores
+        :param: carnivores
+        :param: years
         """
 
         self.herbivores.append(herbivores)
