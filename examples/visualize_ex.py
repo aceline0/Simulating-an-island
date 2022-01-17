@@ -24,8 +24,21 @@ geogr = """\
                WWWWWWWWWWWWWWWWWWWWW"""
 geogr = textwrap.dedent(geogr)
 
+ini_herbs = [{'loc': (3, 3),
+              'pop': [{'species': 'Herbivore',
+                       'age': 5,
+                       'weight': 20}
+                      for _ in range(150)]}]
 
-vis = Visualization(geogr)
+
+#vis = Visualization(geogr)
+
+#vis.set_up()
 #vis.visualize_island()
 
-vis.set_up()
+sim = BioSim(geogr, ini_herbs, 1234, vis_years=1)
+
+sim.simulate(10, vis_years=1)
+
+#island = Island(geogr)
+

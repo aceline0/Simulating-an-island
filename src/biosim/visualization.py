@@ -39,7 +39,8 @@ class Visualization:
         self.years = []
 
         # General, used for all figures
-        self._figure = None
+        self._window = None
+        self._grids = None
 
         # Island map
         self._map_figure = None
@@ -80,51 +81,40 @@ class Visualization:
         self._weight_herbivores = None
         self._weight_carnivores = None
 
-    def update(self, year, geogr, sys_mean): #
-        """
-        Updates graphics with current data and save to file if necessary.
-
-        :param step: current time step
-        :param sys_map: current system status (2d array)
-        :param sys_mean: current mean value of system
-        """
-
-        self._update_system_map(sys_map)
-        self._update_mean_graph(step, sys_mean)
-        self._fig.canvas.flush_events()  # ensure every thing is drawn
-        plt.pause(1e-6)  # pause required to pass control to GUI
-
-    def year_count_update(self):
-        pass
-
     def set_up(self):
-        # create new _figure window
-        if self._figure is None:
-            self._figure = plt.figure()
+
+        if self._window is None:
+            self._window = plt.figure(constrained_layout=True, figsize=(9, 7))
+            self._grids = self._window.add_gridspec(8, 12)
 
         if self._map_figure is None:
-            self._map_figure = self._figure.add_subplot(3, 3, 1)
-            #self._map_figure.title("Island")
+            self._map_figure = self._window.add_subplot(3, 3, 1)
+            self._map_figure.axis("off")
+            self._map_figure.set_title("Island")
+            self._map_figure.set_ylim(0, 21)
+            self._map_figure.set_xlim(0, 21)
 
         if self._animal_count_figure is None:
-            self._animal_count_figure = self._figure.add_subplot(3, 3, 3)
+            self._animal_count_figure = self._window.add_subplot(3, 3, 3)
 
         if self._heatmap_figure_herb is None:
-            self._heatmap_figure_herb = self._figure.add_subplot(3, 3, 4)
+            self._heatmap_figure_herb = self._window.add_subplot(3, 3, 4)
             self.image_axes = None
 
         if self._heatmap_figure_carn is None:
-            self._heatmap_figure_carn = self._figure.add_subplot(3, 3, 6)
+            self._heatmap_figure_carn = self._window.add_subplot(3, 3, 6)
             self.image_axes = None
 
         if self._fitness_figure is None:
-            self._fitness_figure = self._figure.add_subplot(3, 3, 7)
+            self._fitness_figure = self._window.add_subplot(3, 3, 7)
+            self._fitness_herbivores = None
+            self._fitness_carnivores = None
 
         if self._age_figure is None:
-            self._age_figure = self._figure.add_subplot(3, 3, 8)
+            self._age_figure = self._window.add_subplot(3, 3, 8)
 
         if self._weight_figure is None:
-            self._weight_figure = self._figure.add_subplot(3, 3, 9)
+            self._weight_figure = self._window.add_subplot(3, 3, 9)
 
     def visualize_island(self, map):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
@@ -133,20 +123,11 @@ class Visualization:
                      'D': (1.0, 1.0, 0.5)}  # light yellow
 
         map_rgb = [[rgb_value[column] for column in row]
-                   for row in self.island_map.splitlines()]
+                   for row in map.splitlines()]
 
-        fig = plt.figure()
+        self._map_figure.imshow(map_rgb)
 
-        ax_im = fig.add_axes([0.1, 0.1, 0.7, 0.8])  # llx, lly, w, h
-
-        ax_im.imshow(map_rgb)
-
-        ax_im.set_xticks(range(len(map_rgb[0])))
-        ax_im.set_xticklabels(range(1, 1 + len(map_rgb[0])))
-        ax_im.set_yticks(range(len(map_rgb)))
-        ax_im.set_yticklabels(range(1, 1 + len(map_rgb)))
-
-        ax_lg = fig.add_axes([0.85, 0.1, 0.1, 0.8])  # llx, lly, w, h
+        ax_lg = self._window.add_axes([0.39, 0.7, 0.05, 0.2])  # llx, lly, w, h
         ax_lg.axis('off')
         for ix, name in enumerate(('Water', 'Lowland',
                                    'Highland', 'Desert')):
@@ -155,20 +136,21 @@ class Visualization:
                                           facecolor=rgb_value[name[0]]))
             ax_lg.text(0.35, ix * 0.2, name, transform=ax_lg.transAxes)
 
-        return plt.show()
+    def year_count_update(self):
+        pass
 
-    def animal_count_graph(self, herbivores, carnivores, years):
-        """Total number of animals by species shown in a line graph with one line for each species.
-        :param:
-        :param:
-        """
-
-        self.herbivores.append(herbivores)
-        self.carnivores.append(carnivores)
-        self.years.append(years)
-
-        self._herbivore_count = self._animal_count_figure.plot(self.years, self.herbivores)
-        self._carnivore_count = self._animal_count_figure.plot(self.years, self.carnivores)
+    # def animal_count_graph(self, herbivores, carnivores, years):
+    #     """Total number of animals by species shown in a line graph with one line for each species.
+    #     :param:
+    #     :param:
+    #     """
+    #
+    #     self.herbivores.append(herbivores)
+    #     self.carnivores.append(carnivores)
+    #     self.years.append(years)
+    #
+    #     self._herbivore_count # mean line = self._animal_count_figure.plot(self.years, self.herbivores)
+    #     self._carnivore_count = self._animal_count_figure.plot(self.years, self.carnivores)
 
     def population_map(self):
         pass
@@ -177,9 +159,6 @@ class Visualization:
         pass
 
     def carnivore_heat_map(self):
-        pass
-
-    def make_histograms(self):
         pass
 
     def fitness_histogram(self, herbivore_fitness, carnivore_fitness):
@@ -191,6 +170,7 @@ class Visualization:
     def weight_histogram(self, herbivore_weight, carnivore_weight):
     # weight_histogram = self.weight_figure
     #     return weight_histogram
+        pass
 
     def herbivore_histogram(self):
         pass

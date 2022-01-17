@@ -134,17 +134,19 @@ class BioSim:
 
         :param num_years: number of years to simulate
         """
+        self.vis.set_up()
+        self.vis.visualize_island(self.island_map)
         # get y data og set y data for å oppdatere (uten å lage nytt plot for hver gang)
         # mean line i randvis = self.herbivore.count
         # imshow kalles en gang, brukt set_data
-        self.vis.set_up(img_years)
-        self.vis.visualize_island(self.island_map)
-        for year in range(num_years):
-            self.vis.animal_count_graph(self.num_animals_per_species[0], self.num_animals_per_species[1], num_years)
-            self.vis.fitness_histogram(self.fitness_histogram_data_herbivores(), self.fitness_histogram_data_carnivores())
-            self.vis.age_histogram(self.age_histogram_data_herbivores(), self.age_histogram_data_carnivores())
-            self.vis.weight_histogram(self.weight_histogram_data_herbivores(), self.weight_histogram_data_carnivores())
-            self.island.annual_cycle()
+        # self.vis.set_up(img_years)
+        # self.vis.visualize_island(self.island_map)
+        # for year in range(num_years):
+        #     self.vis.animal_count_graph(self.num_animals_per_species[0], self.num_animals_per_species[1], num_years)
+        #     self.vis.fitness_histogram(self.fitness_histogram_data_herbivores(), self.fitness_histogram_data_carnivores())
+        #     self.vis.age_histogram(self.age_histogram_data_herbivores(), self.age_histogram_data_carnivores())
+        #     self.vis.weight_histogram(self.weight_histogram_data_herbivores(), self.weight_histogram_data_carnivores())
+        #     self.island.annual_cycle()
             # self.vis.update(vis_year, island_map, sys_mean(we dont have this one)
 
     def add_population(self, population):
