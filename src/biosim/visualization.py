@@ -125,7 +125,7 @@ class Visualization:
         map_rgb = [[rgb_value[column] for column in row]
                    for row in map.splitlines()]
 
-        self._map_figure.imshow(map_rgb)
+        ax_im = fig.add_axes([0.1, 0.1, 0.7, 0.8])  # llx, lly, w, h
 
         ax_lg = self._window.add_axes([0.39, 0.7, 0.05, 0.2])  # llx, lly, w, h
         ax_lg.axis('off')
@@ -150,12 +150,17 @@ class Visualization:
     #     self.years.append(years)
     #
     #     self._herbivore_count # mean line = self._animal_count_figure.plot(self.years, self.herbivores)
+    #     # lage plot object tar lang tid, gjør i setup
     #     self._carnivore_count = self._animal_count_figure.plot(self.years, self.carnivores)
 
     def population_map(self):
         pass
 
     def herbivore_heat_map(self):
+        """takes a dict with cords and number of herbivores
+        :return heat map of herbivores"""
+        # self._heatmap_figure_herb.set_xticks(#is it possible to say the size is last tulpe times each other)
+        # for data in self.island_map.heat_map_data_herbivores():
         pass
 
     def carnivore_heat_map(self):
