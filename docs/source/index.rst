@@ -6,11 +6,17 @@
 Welcome to biosim-a38-anne-mathilde's documentation!
 ====================================================
 
+This is a simulation of
+ * an island
+ * with four types of landscape
+ * containing animal populations of two different species.
+
 .. toctree::
    :maxdepth: 2
    :caption: Contents:
 
-
+   sim_and_island
+   landscape_and_animals
 
 Indices and tables
 ==================
