@@ -84,7 +84,8 @@ class BioSim:
         else:
             self.img_dir = img_dir
 
-
+        self.len_x = self.island.x_axis
+        self.len_y = self.island.y_axis
         self._year = 0
         self._final_year = None
 
@@ -140,7 +141,9 @@ class BioSim:
                 self.vis.update_all_plots(self.island_map,
                                           self._year,
                                           self.num_herbivores,
-                                          self.num_carnivores)
+                                          self.num_carnivores,
+                                          self.distribution_herbivores,
+                                          self.distribution_carnivores)
 
     def add_population(self, population):
         """
@@ -179,6 +182,34 @@ class BioSim:
             num_animals_dict["Herbivore"] += self.island[cell].get_num_herbivores_year()
             num_animals_dict["Carnivore"] += self.island[cell].get_num_carnivores_year()
         return num_animals_dict
+
+    @property
+    def distribution_herbivores(self):
+        nested_list_herb = []
+
+        for x in range(self.island.get_len_x()):
+            nested_list_herb.append([])
+            for y in range(self.island.get_len_y()):
+                nested_list_herb[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_herbivores())
+
+        return nested_list_herb
+
+    @property
+    def distribution_carnivores(self):
+        nested_list_carns = []
+
+        for x in range(self.island.get_len_x()):
+            nested_list_carns.append([])
+            for y in range(self.island.get_len_y()):
+                nested_list_carns[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_carnivores())
+
+        return nested_list_carns
+
+
+
+
+
+
 
     def make_movie(self, movie_fmt=None):
         """
