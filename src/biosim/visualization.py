@@ -63,14 +63,13 @@ class Visualization:
 
         # Heatmap herbivores
         self._heatmap_figure_herb = None
-        self._heatmap_axis_herb = None
         self._heatmap_legend_herb = None
         self._herbivore_distribution = None
 
         # Heatmap carnivores
         self._heatmap_figure_carn = None
-        self._heatmap_axis_carn = None
         self._heatmap_legend_carn = None
+        self._carnivore_distribution = None
 
         # Fitness histogram
         self._fitness_figure = None
@@ -119,12 +118,12 @@ class Visualization:
             self._animal_count_figure.set_title("Animal Count")
             self._animal_count_figure.set_ylabel("Number of animals")
             self._animal_count_figure.set_xlabel("Years simulated")
-            self._animal_count_figure.set_xlim(0, 200)
+            self._animal_count_figure.set_xlim(0, final_year + 1)
             self._animal_count_figure.set_ylim(0, 8000)
 
         if self._herbivore_line is None:
-            herbivore_plot = self._animal_count_figure.plot(np.arange(0, 200),
-                                                            np.full(200, np.nan),
+            herbivore_plot = self._animal_count_figure.plot(np.arange(0, final_year + 1),
+                                                            np.full(final_year + 1, np.nan),
                                                             label="Herbivore",
                                                             color="purple")
             self._herbivore_line = herbivore_plot[0]
@@ -153,12 +152,14 @@ class Visualization:
         ############################################################
         if self._heatmap_figure_herb is None:
             self._heatmap_figure_herb = self._window.add_subplot(3, 3, 4)
+            self._heatmap_figure_herb.set_title("Herbivore distribution")
+            self._heatmap_figure_herb.axis("off")
             self.image_axes = None
-        if self._heatmap_axis_herb is None:
-            self._heatmap_axis_herb = self._window.add_subplot(3, 3, 4)
 
         if self._heatmap_figure_carn is None:
             self._heatmap_figure_carn = self._window.add_subplot(3, 3, 6)
+            self._heatmap_figure_carn.set_title("Carnivore distribution")
+            self._heatmap_figure_carn.axis("off")
             self.image_axes = None
 
         if self._fitness_figure is None:
@@ -172,11 +173,13 @@ class Visualization:
         if self._weight_figure is None:
             self._weight_figure = self._window.add_subplot(3, 3, 9)
 
-    def update_all_plots(self, map, year, herbivores, carnivores):
+    def update_all_plots(self, map, year, herbivores, carnivores, herbivore_distribution, carnivore_distribution):
         self.visualize_island(map)
         self.update_year_count(year)
         self.update_animal_count(herbivores, carnivores, year)
-
+        self.update_herbivore_heat_map(herbivore_distribution)
+        self.update_carnivore_heat_map(carnivore_distribution)
+        plt.pause(1e-6)
 
         self._window.canvas.flush_events()
         pass
@@ -225,33 +228,27 @@ class Visualization:
         # self._herbivore_line = self._animal_count_figure.plot(self.years, self.herbivores)
         # self._carnivore_line = self._animal_count_figure.plot(self.years, self.carnivores)
 
-    # from randvis:
-    def _update_heat_maps(self, sys_map):
-        """Update the heat maps."""
-        if self.image_axes is not None:
-            self.image_axes.set_data(sys_map)
+    def update_herbivore_heat_map(self, herbivore_distribution):
+        if self._herbivore_distribution is not None:
+            self._herbivore_distribution.set_data(herbivore_distribution)
         else:
-            self.image_axes = self._heatmap_axis_herb.imshow(sys_map,
-                                                             interpolation='nearest',
-                                                             vmin=-0.25, vmax=0.25)
-            plt.colorbar(self.image_axes, ax=self._heatmap_axis_herb,
+            self._herbivore_distribution = self._heatmap_figure_herb.imshow(herbivore_distribution,
+                                                                            interpolation='nearest',
+                                                                            vmin=-0.25,
+                                                                            vmax=0.25)
+            plt.colorbar(self._herbivore_distribution, ax=self._heatmap_figure_herb,
                          orientation='horizontal')
 
-    def herbivore_heat_map(self, herbivore_distribution):
-        if self._heatmap_axis_herb is not None:
-            self._heatmap_axis_herb.set_data(herbivore_distribution)
+    def update_carnivore_heat_map(self, carnivore_distribution):
+        if self._carnivore_distribution is not None:
+            self._carnivore_distribution.set_data(carnivore_distribution)
         else:
-            self._heatmap_axis_herb = self._heatmap_axis_herb.imshow(herbivore_distribution,
-                                                                     interpolation='nearest',
-                                                                     vmin=-0.25,
-                                                                     vmax=0.25)
-            plt.colorbar(self._img_axis, ax=self._map_ax,
+            self._carnivore_distribution = self._heatmap_figure_carn.imshow(carnivore_distribution,
+                                                                            interpolation='nearest',
+                                                                            vmin=-0.25,
+                                                                            vmax=0.25)
+            plt.colorbar(self._carnivore_distribution, ax=self._heatmap_figure_carn,
                          orientation='horizontal')
-            self._heatmap_figure_herb.figure.colorbar(self._herbivore_distribution, ax=self._heatmap_figure_herb,
-                                                      orientation="vertical")
-
-    def carnivore_heat_map(self):
-            pass
 
     def _update_histogram_fitness(self):
         pass

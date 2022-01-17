@@ -38,8 +38,12 @@ ini_herbs = [{'loc': (3, 3),
 #vis.visualize_island()
 
 sim = BioSim(geogr, ini_herbs, 1234, vis_steps=1)
+#sim.distribution_herbivores()
 
-sim.simulate(20, vis_steps=1)
+
+sim.simulate(50, vis_steps=1)
+
+
 
 
 #sim.make_movie()
