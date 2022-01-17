@@ -30,5 +30,7 @@ geogr = """\
 geogr_input = textwrap.dedent(geogr)
 
 sim = BioSim(geogr_input, ini_herbs, seed, vis_years=1)
-
 print(sim.island)
+
+num_animals_species = sim.num_animals_per_species()
+print(num_animals_species)

@@ -1,5 +1,5 @@
 """
-Tests for the Herbivore (later Animal) class.
+Tests for the Animal class.
 """
 
 __author__ = 'Mathilde & Anne Celine'

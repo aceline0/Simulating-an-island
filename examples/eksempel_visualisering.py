@@ -57,5 +57,3 @@ plt.rcParams["_figure.figsize"] = 15, 10
 plt.grid()
 plt.show()
 
-
-
