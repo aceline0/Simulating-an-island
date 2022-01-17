@@ -128,8 +128,10 @@ class BioSim:
 
         for _ in range(num_years):
             print("Herbivores: {}, Carnivores: {}, Total: {}, Year: {}"
-                  .format(self.isl.number_of_animals()[0], self.isl.number_of_animals()[1],
-                          self.isl.number_of_animals()[2], self.isl.year))
+                  .format(self.island.get_num_herbivores_year(), self.island.get_num_carnivores_year(),
+                          self.island.get_num_animals_year(), self.island.count_cycles()))
+            self.vis.herbivore_heat_map(self.num_herbivores_per_cell)
+            self.island.annual_cycle()
 
     def add_population(self, population):
         """
@@ -158,6 +160,17 @@ class BioSim:
     def num_carnivores(self):
         """Total number of animals on island."""
         return self.island.get_num_carnivores_year()
+
+    @property
+    def num_herbivores_per_cell(self):
+        num_herbivores_nested = []
+
+        for x in range(self.length_x):
+            num_herbivores_nested.append([])
+            for y in range(self.length_y):
+                num_herbivores_nested[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_herbivores())
+
+        return num_herbivores_nested
 
     @property
     def num_animals_per_species(self):
