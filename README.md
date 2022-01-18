@@ -1,4 +1,4 @@
-# Setting up your BioSim Project on GitLab
+# BioSim Project - A38
 
 1. On your computer, pull all updates from the inf200-course-materials repository.
     - Under `january_block/biosim_template` you will now find several directories (`biosim`, `examples`, `tests` and a `sample.gitignore` file). 

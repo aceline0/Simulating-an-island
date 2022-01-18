@@ -1,8 +1,8 @@
 Landscape and Animals
-===================
+=====================
 
 The landscape module
----------------
+--------------------
 .. automodule:: biosim.landscape
    :members:
 

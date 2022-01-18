@@ -78,8 +78,6 @@ class Landscape:
             if available_fodder >= herbivore_apetite:
                 herbivore.herbivore_eat()
                 available_fodder -= herbivore_apetite
-            elif 0 < available_fodder < herbivore_apetite:
-                herbivore.herbivore_eat()
 
     def carnivore_feeding(self):
         """

@@ -67,14 +67,16 @@ class Island:
             self.island_with_landscape[cell_coord].herbivore_feeding()
             self.island_with_landscape[cell_coord].carnivore_feeding()
             self.island_with_landscape[cell_coord].giving_birth()
+        for cell_coord in self.island_with_landscape:
             self.move_animal(cell_coord)
+        for cell_coord in self.island_with_landscape:
             self.island_with_landscape[cell_coord].aging()
             self.island_with_landscape[cell_coord].weight_loss()
             self.island_with_landscape[cell_coord].death()
-            num_animals = self.get_num_animals_year()
-            self.count_cycles()
+            self.get_num_animals_year()
+        self.count_cycles()
 
-            return num_animals
+        # return num_animals
 
     def count_cycles(self):
         """
@@ -108,7 +110,8 @@ class Island:
         return self.get_num_herbivores_year(), self.get_num_carnivores_year()
 
     def set_pop_in_location(self, pop):
-        """Sets a population in specified location.
+        """
+        Sets a population in specified location.
 
         Takes a list with dictionaries specifying location and population
         Legal keys: "loc" with tuple value
