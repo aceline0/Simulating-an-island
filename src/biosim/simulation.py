@@ -67,12 +67,12 @@ class BioSim:
         random.seed(seed)
 
         if ymax_animals is None:
-            self.ymax_animals = 40000
+            self.ymax_animals = 8000
         else:
             self.ymax_animals = ymax_animals
 
         if cmax_animals is None:
-            self.cmax_animals = {200}
+            self.cmax_animals = {"Herbivore": 200, "Carnivore": 50}
         else:
             self.cmax_animals = cmax_animals
 
@@ -144,7 +144,7 @@ class BioSim:
 
         self._final_year = self._year + num_years
 
-        self.vis.set_up(self._final_year, img_steps)
+        self.vis.set_up(self._final_year, img_steps, self.ymax_animals)
         self.vis.visualize_island(self.island_map)
 
         while self._year < self._final_year:
@@ -200,9 +200,9 @@ class BioSim:
         """Number of animals per species in island, as dictionary."""
         num_animals_dict = {"Herbivore": 0, "Carnivore": 0}
 
-        for cell in self.island.map_with_landscape():
-            num_animals_dict["Herbivore"] += self.island[cell].get_num_herbivores_year()
-            num_animals_dict["Carnivore"] += self.island[cell].get_num_carnivores_year()
+        for cell in self.island.island_with_landscape:
+            num_animals_dict["Herbivore"] += len(self.island.island_with_landscape[cell].herbivores)
+            num_animals_dict["Carnivore"] += len(self.island.island_with_landscape[cell].carnivores)
         return num_animals_dict
 
     @property
