@@ -56,14 +56,6 @@ class BioSim:
         self.island_map = island_map
         self.island = Island(self.island_map)
         random.seed(seed)
-        self.ymax_animals = ymax_animals
-        self.cmax_animals = cmax_animals
-        self.hist_specs = hist_specs
-
-        # properties that were not in template:
-        self.vis = Visualization(self.island)
-        self.add_population(ini_pop)
-        self.vis_steps = vis_years
 
         if ymax_animals is None:
             self.ymax_animals = 40000
@@ -80,6 +72,11 @@ class BioSim:
                                'fitness': {'max': 1.0, 'delta': 0.05}}
         else:
             self.hist_specs = hist_specs
+
+        # properties that were not in template:
+        self.vis = Visualization(self.island)
+        self.add_population(ini_pop)
+        self.vis_steps = vis_years
 
         if img_dir is None:
             pass
@@ -146,6 +143,9 @@ class BioSim:
             self._year += 1
 
             if self._year % vis_steps == 0:
+                print("Herbivores: {}, Carnivores: {}, Total: {}, Year: {}"
+                      .format(self.island.get_num_herbivores_year(), self.island.get_num_carnivores_year(),
+                              self.island.get_num_animals_year(), self.island.cycle))
                 self.vis.update_all_plots(self._year,
                                           self.num_herbivores,
                                           self.num_carnivores,

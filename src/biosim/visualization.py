@@ -35,15 +35,7 @@ class Visualization:
 
         self._img_fmt = img_fmt if img_fmt is not None else _DEFAULT_IMG_FORMAT
 
-        self._img_ctr = 0
-        self._img_step = 1
-
-
-        self.herbivores = []
-        self.carnivores = []
-        self.years = []
-
-        # the following will be initialized by _setup_graphics
+        # The following will be initialized by _setup_graphics
         self._window = None
         self._grids = None
 
@@ -56,6 +48,9 @@ class Visualization:
 
         # Animal Count
         self._animal_count_figure = None
+        self.herbivores = []
+        self.carnivores = []
+        self.years = []
         self._herbivore_line = None
         self._carnivore_line = None
         self._animal_count_x_axis = None
@@ -93,7 +88,7 @@ class Visualization:
         self._img_step = img_step
 
         if self._window is None:
-            self._window = plt.figure(constrained_layout=True, figsize=(9, 7))
+            self._window = plt.figure(constrained_layout=True, figsize=(10, 8))
             self._grids = self._window.add_gridspec(8, 12)
 
         if self._map_figure is None:
