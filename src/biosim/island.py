@@ -57,7 +57,7 @@ class Island:
 
         for line in self.lines:
             if len(self.lines[0]) != len(line):
-                raise ValueError("Inconsistent row length")
+                raise ValueError("All the lines in the island map must have the same length")
 
         for i in range(len(lines)):
             for j in range(len(lines[i])):

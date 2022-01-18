@@ -6,7 +6,6 @@ Parameters are identical for animal of the same species.
 import random
 import math
 
-
 class Animal:
     """
     An animal can be either herbivore or carnivore.
