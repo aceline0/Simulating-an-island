@@ -65,11 +65,13 @@ class Visualization:
         self._heatmap_figure_herb = None
         self._heatmap_legend_herb = None
         self._herbivore_distribution = None
+        self._heatmap_axis_herb = None
 
         # Heatmap carnivores
         self._heatmap_figure_carn = None
         self._heatmap_legend_carn = None
         self._carnivore_distribution = None
+        self._heatmap_axis_carn = None
 
         # Fitness histogram
         self._fitness_figure = None
@@ -98,14 +100,12 @@ class Visualization:
             self._map_figure = self._window.add_subplot(3, 3, 1)
             self._map_figure.axis("off")
             self._map_figure.set_title("Island")
-            self._map_figure.set_ylim(0, 21)
-            self._map_figure.set_xlim(0, 21)
 
         if self._year_count is None:
             axt = self._window.add_axes([0.4, 0.8, 0.2, 0.2])  # llx, lly, w, h
             axt.axis('off')  # turn off coordinate system
 
-            template = 'Count: {:5d}'
+            template = 'Year: {:5d}'
             self._year_txt = axt.text(0.5, 0.5, template.format(0),
                            horizontalalignment='center',
                            verticalalignment='center',
@@ -175,10 +175,10 @@ class Visualization:
 
     def update_all_plots(self, map, year, herbivores, carnivores, herbivore_distribution, carnivore_distribution):
         self.visualize_island(map)
-        self.update_year_count(year)
-        self.update_animal_count(herbivores, carnivores, year)
-        self.update_herbivore_heat_map(herbivore_distribution)
-        self.update_carnivore_heat_map(carnivore_distribution)
+        self._update_year_count(year)
+        self._update_animal_count(herbivores, carnivores, year)
+        self._update_herbivore_heat_map(herbivore_distribution)
+        self._update_carnivore_heat_map(carnivore_distribution)
         plt.pause(1e-6)
 
         self._window.canvas.flush_events()
@@ -204,10 +204,10 @@ class Visualization:
                                           facecolor=rgb_value[name[0]]))
             ax_lg.text(0.35, ix * 0.2, name, transform=ax_lg.transAxes)
 
-    def update_year_count(self, year):
+    def _update_year_count(self, year):
         self._year_txt.set_text(f"Year: {year}")
 
-    def update_animal_count(self, herbivores, carnivores, years):
+    def _update_animal_count(self, herbivores, carnivores, years):
         """Total number of animals by species shown in a line graph with one line for each species.
         :param: herbivores
         :param: carnivores
@@ -228,27 +228,35 @@ class Visualization:
         # self._herbivore_line = self._animal_count_figure.plot(self.years, self.herbivores)
         # self._carnivore_line = self._animal_count_figure.plot(self.years, self.carnivores)
 
-    def update_herbivore_heat_map(self, herbivore_distribution):
+    def _update_herbivore_heat_map(self, herbivore_distribution):
+        self._heatmap_figure_herb.set_xticks(range(len(herbivore_distribution)))
+        labels_x = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(herbivore_distribution))]
+        self._heatmap_figure_herb.set_xticklabels(labels_x)
+
+        self._heatmap_figure_herb.set_yticks(range(len(herbivore_distribution)))
+        labels_y = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(herbivore_distribution))]
+        self._heatmap_figure_herb.set_yticklabels(labels_y)
+
         if self._herbivore_distribution is not None:
             self._herbivore_distribution.set_data(herbivore_distribution)
         else:
             self._herbivore_distribution = self._heatmap_figure_herb.imshow(herbivore_distribution,
                                                                             interpolation='nearest',
-                                                                            vmin=-0.25,
-                                                                            vmax=0.25)
+                                                                            vmin=0,
+                                                                            vmax=200)
             plt.colorbar(self._herbivore_distribution, ax=self._heatmap_figure_herb,
-                         orientation='horizontal')
+                         orientation='vertical')
 
-    def update_carnivore_heat_map(self, carnivore_distribution):
+    def _update_carnivore_heat_map(self, carnivore_distribution):
         if self._carnivore_distribution is not None:
             self._carnivore_distribution.set_data(carnivore_distribution)
         else:
             self._carnivore_distribution = self._heatmap_figure_carn.imshow(carnivore_distribution,
                                                                             interpolation='nearest',
-                                                                            vmin=-0.25,
-                                                                            vmax=0.25)
+                                                                            vmin=0,
+                                                                            vmax=50)
             plt.colorbar(self._carnivore_distribution, ax=self._heatmap_figure_carn,
-                         orientation='horizontal')
+                         orientation='vertical')
 
     def _update_histogram_fitness(self):
         pass
@@ -257,23 +265,6 @@ class Visualization:
         pass
 
     def _update_histogram_weight(self):
-        pass
-
-    def fitness_histogram(self, herbivore_fitness, carnivore_fitness):
-        pass
-
-    def age_histogram(self, herbivore_age, carnivore_age):
-        pass
-
-    def weight_histogram(self, herbivore_weight, carnivore_weight):
-    # weight_histogram = self.weight_figure
-    #     return weight_histogram
-        pass
-
-    def herbivore_histogram(self):
-        pass
-
-    def carnivore_histogram(self):
         pass
 
     # def year(self, years=1, axis_lim_animal_num, color_lim_herb, color_lim_carn, hist_lims):
