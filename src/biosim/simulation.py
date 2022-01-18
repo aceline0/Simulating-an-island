@@ -1,5 +1,11 @@
 """
-The BioSim class simulates an island containing four types of landscapes and two species.
+biosim.simulation provides a class which implements the whole simulation of an island.
+Each simulation is represented by a BioSim instance. The user can simulate a specified number of years.
+
+The simulation is visualized as the simulation runs, at intervals
+that can be chosen. The graphics can also be saved to file at regular
+intervals. By calling :meth:`DVSim.make_movie` after a simulation is complete,
+individual graphics files can be combined into an animation.
 """
 
 # The material in this file is licensed under the BSD 3-clause license
@@ -15,6 +21,9 @@ import matplotlib as plt
 
 
 class BioSim:
+    """
+    The BioSim class simulates an island containing four types of landscapes and two species.
+    """
     def __init__(self, island_map, ini_pop, seed,
                  vis_years=1, ymax_animals=None, cmax_animals=None, hist_specs=None,
                  img_dir=None, img_base=None, img_fmt='png', img_steps=None,
