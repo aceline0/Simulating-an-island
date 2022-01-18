@@ -22,6 +22,7 @@ _DEFAULT_MOVIE_FORMAT = 'mp4'   # alternatives: mp4, gif
 class Visualization:
     """Visualization class for visualization of the biosim simulation."""
     def __init__(self, island_map, img_dir=None, img_name=None, img_fmt=None):
+
         self.island_map = island_map
 
         if img_name is None:
@@ -164,20 +165,31 @@ class Visualization:
 
         if self._fitness_figure is None:
             self._fitness_figure = self._window.add_subplot(3, 3, 7)
+            self._fitness_figure.set_title("Fitness")
             self._fitness_herbivores = None
             self._fitness_carnivores = None
+            self._fitness_figure.set_ylim([0, 4500])
+            self._fitness_figure.set_xlim([0, 1])
 
         if self._age_figure is None:
             self._age_figure = self._window.add_subplot(3, 3, 8)
+            self._age_figure.set_title("Age")
+            self._age_herbivores = None
+            self._age_carnivores = None
 
         if self._weight_figure is None:
             self._weight_figure = self._window.add_subplot(3, 3, 9)
+            self._weight_figure.set_title("Weight")
+            self._weight_herbivores = None
+            self._weight_carnivores = None
 
-    def update_all_plots(self, year, herbivores, carnivores, herbivore_distribution, carnivore_distribution):
+    def update_all_plots(self, year, herbivores, carnivores, herbivore_distribution, carnivore_distribution,
+                         fitness_herbivores, fitness_carnivores):
         self._update_year_count(year)
         self._update_animal_count(herbivores, carnivores, year)
         self._update_herbivore_heat_map(herbivore_distribution)
         self._update_carnivore_heat_map(carnivore_distribution)
+        self._update_histogram_fitness(fitness_herbivores, fitness_carnivores)
         plt.pause(1e-6)
 
         self._window.canvas.flush_events()
@@ -240,6 +252,14 @@ class Visualization:
                          orientation='vertical')
 
     def _update_carnivore_heat_map(self, carnivore_distribution):
+        self._heatmap_figure_carn.set_xticks(range(len(carnivore_distribution)))
+        labels_x = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(carnivore_distribution))]
+        self._heatmap_figure_herb.set_xticklabels(labels_x)
+
+        self._heatmap_figure_carn.set_yticks(range(len(carnivore_distribution)))
+        labels_y = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(carnivore_distribution))]
+        self._heatmap_figure_carn.set_yticklabels(labels_y)
+
         if self._carnivore_distribution is not None:
             self._carnivore_distribution.set_data(carnivore_distribution)
         else:
@@ -250,8 +270,11 @@ class Visualization:
             plt.colorbar(self._carnivore_distribution, ax=self._heatmap_figure_carn,
                          orientation='vertical')
 
-    def _update_histogram_fitness(self):
-        pass
+    def _update_histogram_fitness(self, herbivore_fitness, carnivore_fitness):
+        self._fitness_figure.cla()
+
+        self._fitness_herbivores = self._fitness_figure.hist(herbivore_fitness, histtype='step', color='g', label='Herbivore', bins=25)
+        self._fitness_carnivores = self._fitness_figure.hist(carnivore_fitness, histtype='step', color='r', label='Herbivore', bins=25)
 
     def _update_histogram_age(self):
         pass

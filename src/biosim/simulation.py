@@ -145,7 +145,9 @@ class BioSim:
                                           self.num_herbivores,
                                           self.num_carnivores,
                                           self.distribution_herbivores,
-                                          self.distribution_carnivores)
+                                          self.distribution_carnivores,
+                                          self.fitness_histogram_data_herbivores,
+                                          self.fitness_histogram_data_carnivores)
 
     def add_population(self, population):
         """
@@ -206,6 +208,30 @@ class BioSim:
                 nested_list_carns[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_carnivores())
 
         return nested_list_carns
+
+    @property
+    def fitness_histogram_data_herbivores(self):
+        """
+        Fitness data for visialization.
+        :return: list with fitness data for herbivores in one year.
+        """
+        fitness_herbivores = []
+        for cells in self.island.island_with_landscape:
+            for herbivore in self.island.island_with_landscape[cells].herbivores:
+                fitness_herbivores.append(herbivore.fitness)
+        return fitness_herbivores
+
+    @property
+    def fitness_histogram_data_carnivores(self):
+        """
+        Fitness data for visialization.
+        :return: list with fitness data for herbivores in one year.
+        """
+        fitness_carnivores = []
+        for cells in self.island.island_with_landscape:
+            for carnivore in self.island.island_with_landscape[cells].carnivores:
+                fitness_carnivores.append(carnivore.fitness)
+        return fitness_carnivores
 
     def make_movie(self, movie_fmt=None):
         """

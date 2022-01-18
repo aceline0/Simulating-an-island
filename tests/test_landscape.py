@@ -152,8 +152,21 @@ def test_giving_birth_without_mocker(): # passed...but how and why
            and number_of_carnivores < new_number_of_carnivores
 
 
-def test_migrate_animals():
-    pass
+def test_migrate_animals(mocker):
+    mocker.patch("random.random", return_value=0)
+    cell = Lowland()
+
+    population = [{"species": "Herbivore", "age": 1, "weight": 30.0},
+                  {"species": "Herbivore", "age": 2, "weight": 20.0},
+                  {"species": "Herbivore", "age": 3, "weight": 10.0},
+                  {"species": "Carnivore", "age": 1, "weight": 30.0},
+                  {"species": "Carnivore", "age": 2, "weight": 20.0},
+                  {"species": "Carnivore", "age": 3, "weight": 10.0}]
+    cell.set_population(population)
+    len_before_moving = cell.get_num_herbivores()
+    cell.migrate_herbivores()
+    len_after_moving = cell.get_num_herbivores()
+    assert len_before_moving > len_after_moving
 
 
 def test_aging():
