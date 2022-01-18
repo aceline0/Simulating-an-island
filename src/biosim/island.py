@@ -12,7 +12,7 @@ class Island:
     Class for the island, provides information about the landscape types the island contains, where these are
     and this class creates the island.
     """
-    def __init__(self, geogr_input) -> object:
+    def __init__(self, geogr_input):
         self.geogr = geogr_input
         self.island_with_coordinates = self.map_with_coordinates()
         self.island_with_landscape = self.map_with_landscape()
