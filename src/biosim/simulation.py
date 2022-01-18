@@ -11,10 +11,11 @@ from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.island import Island
 from biosim.visualization import Visualization
 import random
+import matplotlib as plt
 
 class BioSim:
     def __init__(self, island_map, ini_pop, seed,
-                 vis_steps=1, ymax_animals=None, cmax_animals=None, hist_specs=None,
+                 vis_years=1, ymax_animals=None, cmax_animals=None, hist_specs=None,
                  img_dir=None, img_base=None, img_fmt='png', img_steps=None,
                  log_file=None):
 
@@ -25,7 +26,7 @@ class BioSim:
         :param ymax_animals: Number specifying y-axis limit for graph showing animal numbers
         :param cmax_animals: Dict specifying color-code limits for animal densities
         :param hist_specs: Specifications for histograms, see below
-        :param vis_steps: years between visualization updates (if 0, disable graphics)
+        :param vis_years: years between visualization updates (if 0, disable graphics)
         :param img_dir: String with path to directory for figures
         :param img_base: String with beginning of file name for figures
         :param img_fmt: String with file type for figures, e.g. 'png'
@@ -61,7 +62,7 @@ class BioSim:
         # properties that were not added in template:
         self.vis = Visualization(self.island)
         self.add_population(ini_pop)
-        self.vis_steps = vis_steps
+        self.vis_steps = vis_years
 
         if ymax_animals is None:
             self.ymax_animals = 40000
@@ -128,18 +129,19 @@ class BioSim:
             img_steps = vis_steps
 
         if img_steps % vis_steps != 0:
-            raise ValueError('img_steps must be multiple of vis_steps')
+            raise ValueError('img_steps must be multiple of vis_years')
 
         self._final_year = self._year + num_years
+
         self.vis.set_up(self._final_year, img_steps)
+        self.vis.visualize_island(self.island_map)
 
         while self._year < self._final_year:
             self.island.annual_cycle() # et år på øya
             self._year += 1
 
             if self._year % vis_steps == 0:
-                self.vis.update_all_plots(self.island_map,
-                                          self._year,
+                self.vis.update_all_plots(self._year,
                                           self.num_herbivores,
                                           self.num_carnivores,
                                           self.distribution_herbivores,
@@ -189,7 +191,7 @@ class BioSim:
 
         for x in range(self.island.get_len_x()):
             nested_list_herb.append([])
-            for y in range(self.island.get_len_y()):
+            for y in range(self.island.get_len_y() - 1):
                 nested_list_herb[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_herbivores())
 
         return nested_list_herb
@@ -200,16 +202,10 @@ class BioSim:
 
         for x in range(self.island.get_len_x()):
             nested_list_carns.append([])
-            for y in range(self.island.get_len_y()):
+            for y in range(self.island.get_len_y() - 1):
                 nested_list_carns[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_carnivores())
 
         return nested_list_carns
-
-
-
-
-
-
 
     def make_movie(self, movie_fmt=None):
         """
