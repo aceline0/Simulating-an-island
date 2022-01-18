@@ -8,10 +8,6 @@ intervals. By calling :meth:`DVSim.make_movie` after a simulation is complete,
 individual graphics files can be combined into an animation.
 """
 
-# The material in this file is licensed under the BSD 3-clause license
-# https://opensource.org/licenses/BSD-3-Clause
-# (C) Copyright 2021 Hans Ekkehard Plesser / NMBU
-
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
 from biosim.island import Island

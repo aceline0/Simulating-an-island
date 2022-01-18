@@ -1,4 +1,5 @@
 import random
+
 import matplotlib.pyplot as plt
 import numpy as np
 import textwrap
@@ -20,24 +21,19 @@ ini_herbs = [{'loc': (3, 3),
               'pop': [{'species': 'Herbivore',
                        'age': 5,
                        'weight': 20}
-                      for _ in range(150)]}]
+                      for _ in range(20)]}]
 ini_carns = [{'loc': (3, 3),
               'pop': [{'species': 'Carnivore',
                        'age': 5,
                        'weight': 20}
                       for _ in range(20)]}]
 
+# print(island.find_random_neighbour_cell((3, 3)))
+
 island.set_pop_in_location(ini_herbs)
-island.move_animal((3, 3))
+island.set_pop_in_location(ini_carns)
 
 num_years = 10
 for year in range(num_years):
     island.annual_cycle()
-    # print(island.get_num_herbivores_year())
-
-test = island.herb_heat_map_data()
-print(test)
-
-#print(island.num_animals_in_cell((10, 10)))
-#island.move_animal((10,10))
-#print(island.num_animals_in_cell((10, 10)))
+    print(island.get_num_animals_year())

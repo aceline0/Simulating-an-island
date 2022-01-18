@@ -11,7 +11,8 @@ ini_herbs = [{'species': 'Herbivore',
 # print(cell.get_num_animals())
 
 
-landscape = Landscape(800, 10)
+landscape = Lowland()
+
 landscape_params = {'f_max': 650}
 # Landscape.set_parameters_l(landscape_params)
 # print(landscape.landscape_params)
