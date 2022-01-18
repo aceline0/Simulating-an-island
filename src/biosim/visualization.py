@@ -183,17 +183,23 @@ class Visualization:
             self._weight_herbivores = None
             self._weight_carnivores = None
 
-    def update_all_plots(self, year, herbivores, carnivores, herbivore_distribution, carnivore_distribution,
-                         fitness_herbivores, fitness_carnivores):
+    def update_all_plots(self, year,
+                         herbivores, carnivores,
+                         herbivore_distribution, carnivore_distribution,
+                         fitness_herbivores, fitness_carnivores,
+                         age_herbivores, age_carnivores,
+                         weight_herbivores, weight_carnivores):
+
         self._update_year_count(year)
         self._update_animal_count(herbivores, carnivores, year)
         self._update_herbivore_heat_map(herbivore_distribution)
         self._update_carnivore_heat_map(carnivore_distribution)
         self._update_histogram_fitness(fitness_herbivores, fitness_carnivores)
+        self._update_histogram_age(age_herbivores, age_carnivores)
+        self._update_histogram_weight(weight_herbivores, weight_carnivores)
         plt.pause(1e-6)
 
         self._window.canvas.flush_events()
-        pass
 
     def visualize_island(self, map):
         rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
@@ -273,14 +279,44 @@ class Visualization:
     def _update_histogram_fitness(self, herbivore_fitness, carnivore_fitness):
         self._fitness_figure.cla()
 
-        self._fitness_herbivores = self._fitness_figure.hist(herbivore_fitness, histtype='step', color='g', label='Herbivore', bins=25)
-        self._fitness_carnivores = self._fitness_figure.hist(carnivore_fitness, histtype='step', color='r', label='Herbivore', bins=25)
+        self._fitness_herbivores = self._fitness_figure.hist(herbivore_fitness,
+                                                             histtype='step',
+                                                             color='g',
+                                                             label='Herbivore',
+                                                             bins=25)
+        self._fitness_carnivores = self._fitness_figure.hist(carnivore_fitness,
+                                                             histtype='step',
+                                                             color='r',
+                                                             label='Carnivore',
+                                                             bins=25)
 
-    def _update_histogram_age(self):
-        pass
+    def _update_histogram_age(self, herbivore_age, carnivore_age):
+        self._age_figure.cla()
 
-    def _update_histogram_weight(self):
-        pass
+        self._age_herbivores = self._age_figure.hist(herbivore_age,
+                                                             histtype='step',
+                                                             color='g',
+                                                             label='Herbivore',
+                                                             bins=25)
+        self._age_carnivores = self._age_figure.hist(carnivore_age,
+                                                             histtype='step',
+                                                             color='r',
+                                                             label='Carnivore',
+                                                             bins=25)
+
+    def _update_histogram_weight(self, herbivore_weight, carnivore_weight):
+        self._weight_figure.cla()
+
+        self._weight_herbivores = self._weight_figure.hist(herbivore_weight,
+                                                     histtype='step',
+                                                     color='g',
+                                                     label='Herbivore',
+                                                     bins=25)
+        self._weight_herbivores = self._weight_figure.hist(carnivore_weight,
+                                                     histtype='step',
+                                                     color='r',
+                                                     label='Carnivore',
+                                                     bins=25)
 
     # def year(self, years=1, axis_lim_animal_num, color_lim_herb, color_lim_carn, hist_lims):
     #     pass

@@ -8,20 +8,26 @@ import numpy as np
 import textwrap
 import random
 
+# geogr = """\
+#                WWWWWWWWWWWWWWWWWWWWW
+#                WWWWWWWWHWWWWLLLLLLLW
+#                WHHHHHLLLLWWLLLLLLLWW
+#                WHHHHHHHHHWWLLLLLLWWW
+#                WHHHHHLLLLLLLLLLLLWWW
+#                WHHHHHLLLDDLLLHLLLWWW
+#                WHHLLLLLDDDLLLHHHHWWW
+#                WWHHHHLLLDDLLLHWWWWWW
+#                WHHHLLLLLDDLLLLLLLWWW
+#                WHHHHLLLLDDLLLLWWWWWW
+#                WWHHHHLLLLLLLLWWWWWWW
+#                WWWHHHHLLLLLLLWWWWWWW
+#                WWWWWWWWWWWWWWWWWWWWW"""
 geogr = """\
-               WWWWWWWWWWWWWWWWWWWWW
-               WWWWWWWWHWWWWLLLLLLLW
-               WHHHHHLLLLWWLLLLLLLWW
-               WHHHHHHHHHWWLLLLLLWWW
-               WHHHHHLLLLLLLLLLLLWWW
-               WHHHHHLLLDDLLLHLLLWWW
-               WHHLLLLLDDDLLLHHHHWWW
-               WWHHHHLLLDDLLLHWWWWWW
-               WHHHLLLLLDDLLLLLLLWWW
-               WHHHHLLLLDDLLLLWWWWWW
-               WWHHHHLLLLLLLLWWWWWWW
-               WWWHHHHLLLLLLLWWWWWWW
-               WWWWWWWWWWWWWWWWWWWWW"""
+           WWWWW
+           WLLLW
+           WLLWW
+           WLLLW
+           WWWWW"""
 geogr = textwrap.dedent(geogr)
 
 ini_herbs = [{'loc': (3, 3),
@@ -37,7 +43,7 @@ ini_herbs = [{'loc': (3, 3),
 #vis.set_up()
 #vis.visualize_island()
 
-sim = BioSim(geogr, ini_herbs, 1234, vis_steps=1)
+sim = BioSim(geogr, ini_herbs, 1234, vis_years=1)
 #sim.distribution_herbivores()
 
 

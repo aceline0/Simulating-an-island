@@ -144,10 +144,14 @@ class BioSim:
                 self.vis.update_all_plots(self._year,
                                           self.num_herbivores,
                                           self.num_carnivores,
-                                          self.distribution_herbivores,
-                                          self.distribution_carnivores,
-                                          self.fitness_histogram_data_herbivores,
-                                          self.fitness_histogram_data_carnivores)
+                                          self.distribution_data[0],
+                                          self.distribution_data[1],
+                                          self.fitness_histogram_data[0],
+                                          self.fitness_histogram_data[1],
+                                          self.age_histogram_data[0],
+                                          self.age_histogram_data[1],
+                                          self.weight_historgram_data[0],
+                                          self.weight_historgram_data[1])
 
     def add_population(self, population):
         """
@@ -188,7 +192,7 @@ class BioSim:
         return num_animals_dict
 
     @property
-    def distribution_herbivores(self):
+    def distribution_data(self):
         nested_list_herb = []
 
         for x in range(self.island.get_len_x()):
@@ -196,10 +200,6 @@ class BioSim:
             for y in range(self.island.get_len_y() - 1):
                 nested_list_herb[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_herbivores())
 
-        return nested_list_herb
-
-    @property
-    def distribution_carnivores(self):
         nested_list_carns = []
 
         for x in range(self.island.get_len_x()):
@@ -207,10 +207,10 @@ class BioSim:
             for y in range(self.island.get_len_y() - 1):
                 nested_list_carns[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_carnivores())
 
-        return nested_list_carns
+        return nested_list_herb, nested_list_carns
 
     @property
-    def fitness_histogram_data_herbivores(self):
+    def fitness_histogram_data(self):
         """
         Fitness data for visialization.
         :return: list with fitness data for herbivores in one year.
@@ -219,19 +219,49 @@ class BioSim:
         for cells in self.island.island_with_landscape:
             for herbivore in self.island.island_with_landscape[cells].herbivores:
                 fitness_herbivores.append(herbivore.fitness)
-        return fitness_herbivores
 
-    @property
-    def fitness_histogram_data_carnivores(self):
-        """
-        Fitness data for visialization.
-        :return: list with fitness data for herbivores in one year.
-        """
         fitness_carnivores = []
         for cells in self.island.island_with_landscape:
             for carnivore in self.island.island_with_landscape[cells].carnivores:
                 fitness_carnivores.append(carnivore.fitness)
-        return fitness_carnivores
+
+        return fitness_herbivores, fitness_carnivores
+
+    @property
+    def age_histogram_data(self):
+        """
+        Fitness data for visialization.
+        :return: list with fitness data for herbivores in one year.
+        """
+        age_herbivores = []
+        for cells in self.island.island_with_landscape:
+            for herbivore in self.island.island_with_landscape[cells].herbivores:
+                age_herbivores.append(herbivore.age)
+
+        age_carnivores = []
+        for cells in self.island.island_with_landscape:
+            for carnivore in self.island.island_with_landscape[cells].carnivores:
+                age_carnivores.append(carnivore.age)
+
+        return age_herbivores, age_carnivores
+
+    @property
+    def weight_historgram_data(self):
+        """
+        Fitness data for visialization.
+        :return: list with fitness data for herbivores in one year.
+        """
+        weight_herbivores = []
+        for cells in self.island.island_with_landscape:
+            for herbivore in self.island.island_with_landscape[cells].herbivores:
+                weight_herbivores.append(herbivore.weight)
+
+        weight_carnivores = []
+        for cells in self.island.island_with_landscape:
+            for carnivore in self.island.island_with_landscape[cells].carnivores:
+                weight_carnivores.append(carnivore.weight)
+
+        return weight_herbivores, weight_carnivores
 
     def make_movie(self, movie_fmt=None):
         """
