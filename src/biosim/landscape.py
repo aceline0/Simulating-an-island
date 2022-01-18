@@ -17,7 +17,7 @@ class Landscape:
     def set_parameters_l(cls, new_parameters_l):
         """
         Set class parameters that apply to all members of the Landscape class.
-        ############################## does it update too?###################
+        Updates parameters as well.
         :param new_parameters_l : dict
                                 Legal key is:
                                 "f_max"
