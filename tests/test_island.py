@@ -15,14 +15,10 @@ SEED = 12345678
 
 def test_map_with_coord():
     """Invalid landscape type must raise error"""
-    with pytest.raises(KeyError):
-        geogr = """\
-                   NOT
-                   VAL
-                   LID"""
-        geogr = textwrap.dedent(geogr)
-        island = Island(geogr)
-        island.map_with_coordinates()
+    with pytest.raises(ValueError):
+        island_map = "{}WW\nWLW\nWWW"
+        island = Island(island_map)
+        island.island_with_coordinates()
 
 
 def test_map_with_cord_lenght():
