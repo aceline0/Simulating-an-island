@@ -39,6 +39,16 @@ class Island:
         """
         island_coord_and_landscape = {}
         lines = self.geogr.splitlines()
+        for cell in range(len(lines)):
+            if lines[cell][-1] != "W":
+                raise ValueError("Island must be surrounded by water")
+            elif lines[cell][0] != "W":
+                raise ValueError("Boundary, Island is not surrounded by water")
+
+        for lines in range(len(lines)):
+            for letter in lines:
+                if letter not in self.island_with_coordinates.keys():
+                    raise ValueError("Invalid landscape type")
 
         for i in range(len(lines)):
             # if len(i) != len(1 +1):

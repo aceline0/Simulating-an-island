@@ -31,14 +31,13 @@ def close_figures():
     yield
     plt.close("all")
 
-
 def test_empty_island():
     """Empty island can be created"""
     BioSim(island_map="WW\nWW", ini_pop=[], seed=1, vis_years=0)
 
 
 def test_minimal_island():
-    """Island of single jungle cell"""
+    """island of single jungle cell"""
     BioSim(island_map="WWW\nWLW\nWWW", ini_pop=[], seed=1, vis_years=0)
 
 
