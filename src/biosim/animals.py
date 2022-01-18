@@ -123,8 +123,6 @@ class Animal:
             return None
 
         prob_birth = min(1, self.animal_parameters["gamma"] * self.fitness * (number_of_animals_in_cell - 1))
-        if not 0 <= prob_birth <= 1:
-            raise ValueError('prob_birth must be in [0, 1] for an animal to give birth')
 
         if random.random() < prob_birth:
             newborn_weight = self.calc_birth_weight()
