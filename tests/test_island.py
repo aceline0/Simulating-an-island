@@ -12,6 +12,7 @@ import textwrap
 
 SEED = 12345678
 
+
 def test_map_with_coord():
     """Invalid landscape type must raise error"""
     with pytest.raises(KeyError):
@@ -57,10 +58,10 @@ def test_annual_cycle():
     geogr = textwrap.dedent(geogr)
     island = Island(geogr)
     ini_herbs = [{'loc': (2, 2),
-                          'pop': [{'species': 'Herbivore',
-                                   'age': 5,
-                                   'weight': 20}
-                                  for _ in range(150)]}]
+                  'pop': [{'species': 'Herbivore',
+                           'age': 5,
+                           'weight': 20}
+                          for _ in range(150)]}]
     island.set_pop_in_location(ini_herbs)
 
     num_animals = island.get_num_animals_year()
@@ -71,22 +72,21 @@ def test_annual_cycle():
 
 def test_num_herbivores_year():
     geogr = """\
-               WWWW
-               WLLW
-               WLLW
-               WWWW"""
+               WWW
+               WLW
+               WWW"""
     geogr = textwrap.dedent(geogr)
     island = Island(geogr)
     ini_herbs = [{'loc': (2, 2),
-                          'pop': [{'species': 'Herbivore',
-                                   'age': 5,
-                                   'weight': 20}
-                                  for _ in range(150)]}]
+                  'pop': [{'species': 'Herbivore',
+                           'age': 5,
+                           'weight': 0}
+                          for _ in range(150)]}]
     island.set_pop_in_location(ini_herbs)
 
-    first_count = island.get_num_animals_year()
+    first_count = island.get_num_herbivores_year()
     island.annual_cycle()
-    second_count = island.get_num_animals_year()
+    second_count = island.get_num_herbivores_year()
     assert first_count != second_count
 
 
@@ -103,3 +103,20 @@ def test_find_random_neighbour_cell(mocker):
     next_cell = island.find_random_neighbour_cell(coord)
 
     assert coord != next_cell
+
+
+def test_something():
+    geogr = """\
+                   WWW
+                   WLW
+                   WWW"""
+    geogr = textwrap.dedent(geogr)
+    island = Island(geogr)
+    ini_herbs = [{'loc': (2, 2),
+                  'pop': [{'species': 'Herbivore',
+                           'age': 5,
+                           'weight': 10}
+                          for _ in range(150)]}]
+    island.set_pop_in_location(ini_herbs)
+    fit = island.fitness_histogram_data_herbivores()
+    assert fit[0] == fit[1]

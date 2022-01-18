@@ -41,7 +41,9 @@ class Island:
         return island_coord_and_landscape
 
     def map_with_landscape(self):
-        """Takes the values from island_geography, returns map with corresponding landscape class"""
+        """
+        Takes the values from island_geography, returns map with corresponding landscape class.
+        """
         map_with_landscape = {}
         island_geo = self.map_with_coordinates()
 
@@ -58,7 +60,9 @@ class Island:
         return map_with_landscape
 
     def annual_cycle(self):
-        """Update all landscape by one cycle"""
+        """
+        Update all landscape by one cycle.
+        """
         for cell_coord in self.island_with_landscape:
             self.island_with_landscape[cell_coord].herbivore_feeding()
             self.island_with_landscape[cell_coord].carnivore_feeding()
@@ -73,26 +77,44 @@ class Island:
             return num_animals
 
     def count_cycles(self):
-        """Count the number of cycles"""
+        """
+        Count the number of cycles.
+        """
         self.cycle += 1
 
     def get_num_herbivores_year(self):
+        """
+        Count the number of herbivores at the island.
+        """
         num_herbivores_year = 0
         for cell in self.island_with_landscape:
             num_herbivores_year += self.island_with_landscape[cell].get_num_herbivores()
         return num_herbivores_year
 
     def get_num_carnivores_year(self):
+        """
+        Count the number of carnivores at the island.
+        """
         num_carnivores_year = 0
         for cell in self.island_with_landscape:
             num_carnivores_year += self.island_with_landscape[cell].get_num_carnivores()
         return num_carnivores_year
 
     def get_num_animals_year(self):
+        """
+        Count all animals at the island.
+        :return: number of animals
+        """
         return self.get_num_herbivores_year(), self.get_num_carnivores_year()
 
     def set_pop_in_location(self, pop):
+        """Sets a population in specified location.
 
+        Takes a list with dictionaries specifying location and population
+        Legal keys: "loc" with tuple value
+                    "pop" with a list with dictionaries
+                    Legal keys: "species", "age", "weight"
+        """
         for animal in pop:
             pop = animal["pop"]
             loc = animal["loc"]
@@ -101,6 +123,10 @@ class Island:
 
     # histogram data
     def fitness_histogram_data_herbivores(self):
+        """
+        Fitness data for visialization.
+        :return: list with fitness data for herbivores in one year.
+        """
         fitness_herbivores = []
         for cells in self.island_with_landscape:
             landscape = self.island_with_landscape[cells]
@@ -109,6 +135,10 @@ class Island:
         return fitness_herbivores
 
     def fitness_histogram_data_carnivores(self):
+        """
+        Fitness data for visialization.
+        :return: list with fitness data for carnivores in one year.
+        """
         fitness_carnivores = []
         for cells in self.island_with_landscape:
             landscape = self.island_with_landscape[cells]
@@ -117,6 +147,10 @@ class Island:
         return fitness_carnivores
 
     def age_histogram_data_herbivores(self):
+        """
+        Age data for visualization.
+        :return: list with age data for herbivores in one year.
+        """
         age_herbivores = []
         for cells in self.island_with_landscape:
             landscape = self.island_with_landscape[cells]
@@ -125,6 +159,10 @@ class Island:
         return age_herbivores
 
     def age_histogram_data_carnivores(self):
+        """
+        Age data for visualization.
+        :return: list with age data for carnivores in one year.
+        """
         age_carnivores = []
         for cells in self.island_with_landscape:
             landscape = self.island_with_landscape[cells]
@@ -133,6 +171,10 @@ class Island:
         return age_carnivores
 
     def weight_histogram_data_herbivores(self):
+        """
+        Weight data for visualization.
+        :return: list with weight data for herbivores in one year.
+        """
         weight_herbivores = []
         for cells in self.island_with_landscape:
             landscape = self.island_with_landscape[cells]
@@ -141,6 +183,10 @@ class Island:
         return weight_herbivores
 
     def weight_histogram_data_carnivores(self):
+        """
+        Weight data for visualization.
+        :return: list with weight data for carnivores in one year.
+        """
         weight_carnivores = []
         for cells in self.island_with_landscape:
             landscape = self.island_with_landscape[cells]
@@ -150,7 +196,9 @@ class Island:
 
     #heatmap data
     def heat_map_data_herbivores(self):
-        """Extracting heat map data for visualization"""
+        """Heat map data for visualization.
+        :return: nested list with number of herbivores in each cell.
+        """
         # is it easier if i store this in a numpy array instead?
         data = np.zeros(self.island_with_coordinates.keys()[-1])
         heat_map_data_herbivores = {}
@@ -159,7 +207,9 @@ class Island:
         return heat_map_data_herbivores
 
     def heat_map_data_carnivore(self):
-        """Extracting heat map data for visualization"""
+        """Heat map data for visualization.
+        :return: nested list with number of carnivores in each cell.
+        """
         heat_map_data_carnivores = {}
         for keys in self.island_with_coordinates.keys():
             heat_map_data_carnivores[keys] = self.island_with_landscape[keys].get_num_carnivores()
@@ -168,7 +218,10 @@ class Island:
 
     @staticmethod
     def find_random_neighbour_cell(coordinate):
-        """Find which cell each migrating animal will move to"""
+        """
+        Find which cell each migrating animal wants to move to.
+        :return: the cell migrating animal wants to move to.
+        """
         x = coordinate[1]
         y = coordinate[0]
 
@@ -179,7 +232,11 @@ class Island:
         return random_neighbour_cell
 
     def move_animal(self, current_position):
-
+        """
+        Adds animal to one of the neighbour cell and removes it from current cell.
+        :param current_position: the coordinate of the animals current position.
+        :return: updated island
+        """
         herbivores_wants_to_move = self.island_with_landscape[current_position].migrate_herbivores()
         for herbivore in herbivores_wants_to_move:
             target_cell = self.find_random_neighbour_cell(current_position)

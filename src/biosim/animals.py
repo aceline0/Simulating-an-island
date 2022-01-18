@@ -112,7 +112,8 @@ class Animal:
         return birth_weight
 
     def give_birth(self, number_of_animals_in_cell):
-        """Decide whether animal gives birth.
+        """
+        Decide whether animal gives birth.
         :return: True if new animal is born
         """
         check_weight_demand = (self.animal_parameters["zeta"]
