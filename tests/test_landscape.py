@@ -109,25 +109,6 @@ def test_carnivore_feeding():
     assert number_of_herbivores > new_number_of_herbivores
 
 
-def test_carnivore_feeding_satisfied_appetite():
-    """Test that number of herbivores is the same when carnivore does not
-    eat because of satisfied appetite."""
-    cell = Lowland()
-    population = [{"species": "Herbivore", "age": 20, "weight": 15},
-                  {"species": "Herbivore", "age": 20, "weight": 15},
-                  {"species": "Herbivore", "age": 20, "weight": 15},
-                  {"species": "Carnivore", "age": 1, "weight": 10.0},
-                  {"species": "Carnivore", "age": 2, "weight": 20.0},
-                  {"species": "Carnivore", "age": 3, "weight": 10.0}]
-    cell.set_population(population)
-    cell.carnivores.animal_parameter["F"] = 1
-    number_of_herbivores = cell.get_num_herbivores()
-    cell.carnivore_feeding()
-    cell.carnivore_feeding()
-    new_number_of_herbivores = cell.get_num_herbivores()
-    assert number_of_herbivores == new_number_of_herbivores
-
-
 def test_giving_birth(mocker):
     """Test that giving_birth works"""
     mocker.patch('random.random', return_value=0)
