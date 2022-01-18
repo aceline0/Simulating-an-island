@@ -1,18 +1,11 @@
-# BioSim Project - A38
+# BioSim Project - by Celine & Mathilde
 
-### BioSim provides a simulation of an island containing four types of landscapes and two species.
+### BioSim provides a simulation of an island containing four types of landscapes and two types species.
 The simulation will run for a given number of years. After that, it is possible to investigate the island’s status, 
-change parameters, set out more animals, and resume the simulation for further years.
+change parameters, set out more animals, and resume the simulation for further years. When the simulation is stopped, 
+it is possible to obtain information about how many years that is simulated, the number of animals on the island,
+where the two species is located around the isalnd. The island itself can be visualized, along with a line graph 
+showing total number of animals by species.
 
-
-## Contents
-- src: The source code chutes Python package
-- reference examples: Some examples for using the package
-- tests: A testsuite
-- docs: documentation
-- LICENSE
-- pyproject.toml
-- README.md
-- setup.cfg
-- setup.py
-- tox.ini
+BioSim is useful when for example studying an ecosystem. 
+To use BioSim, go to documentation or see examples in the project repository.

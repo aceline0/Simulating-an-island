@@ -117,14 +117,14 @@ class Landscape:
         n_herb = self.get_num_herbivores()
         for herbivore in self.herbivores:
             newborn_herbivore_baby = herbivore.give_birth(n_herb)
-            if newborn_herbivore_baby is not None:
+            if newborn_herbivore_baby:
                 newborn_herbivores.append(newborn_herbivore_baby)
         self.herbivores.extend(newborn_herbivores)
 
         n_carn = self.get_num_carnivores()
         for carnivore in self.carnivores:
             newborn_carnivore_baby = carnivore.give_birth(n_carn)
-            if newborn_carnivore_baby is not None:
+            if newborn_carnivore_baby:
                 newborn_carnivores.append(newborn_carnivore_baby)
         self.carnivores.extend(newborn_carnivores)
 
