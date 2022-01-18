@@ -1,5 +1,25 @@
 # BioSim Project - A38
 
+### BioSim provides a simulation of an island containing four types of landscapes and two species.
+
+## Contents
+- src: The source code chutes Python package
+- reference examples: Some examples for using the package
+- tests: A testsuite
+- docs: documentation
+- LICENSE
+- pyproject.toml
+- README.md
+- setup.cfg
+- setup.py
+- tox.ini
+
+
+
+
+
+
+
 1. On your computer, pull all updates from the inf200-course-materials repository.
     - Under `january_block/biosim_template` you will now find several directories (`biosim`, `examples`, `tests` and a `sample.gitignore` file). 
 1. One of the two partners, shall now do the following on GitLab

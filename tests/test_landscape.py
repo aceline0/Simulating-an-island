@@ -132,28 +132,42 @@ def test_giving_birth(mocker):
     assert True
 
 
-def test_giving_birth_without_mocker(): # passed...but how and why
+def test_giving_birth_without_mocker(mocker):
+    """When probanility is set to one, all animals should give birth and the population must grow."""
+    mocker.patch('random.random', return_value=0)
     cell = Lowland()
-    population = [{"species": "Herbivore", "age": 1, "weight": 30.0},
-                  {"species": "Herbivore", "age": 2, "weight": 20.0},
-                  {"species": "Herbivore", "age": 3, "weight": 10.0},
-                  {"species": "Carnivore", "age": 1, "weight": 30.0},
-                  {"species": "Carnivore", "age": 2, "weight": 20.0},
-                  {"species": "Carnivore", "age": 3, "weight": 10.0}]
+    population = [{'species': 'Herbivore',
+                   'age': 5,
+                   'weight': 20}
+                  for _ in range(50)]
     cell.set_population(population)
     number_of_herbivores = cell.get_num_herbivores()
-    number_of_carnivores = cell.get_num_carnivores()
 
     cell.giving_birth()
     new_number_of_herbivores = cell.get_num_herbivores()
-    new_number_of_carnivores = cell.get_num_carnivores()
 
-    assert number_of_herbivores < new_number_of_herbivores \
-           and number_of_carnivores < new_number_of_carnivores
+    assert number_of_herbivores < new_number_of_herbivores
 
 
-def test_migrate_animals():
-    pass
+def test_migrate_animals(mocker):
+    """Animal that migrates must be added to list."""
+    mocker.patch("random.random", return_value=0)
+    cell = Lowland()
+    herbs = [{'species': 'Herbivore',
+                   'age': 5,
+                   'weight': 20}
+                  for _ in range(50)]
+    carns = [{'species': 'Carnivore',
+                   'age': 5,
+                   'weight': 20}
+                  for _ in range(50)]
+    cell.set_population(herbs)
+    num_herb_before_moving = len(cell.migrate_herbivores())
+    cell.set_population(carns)
+    num_carn_before_moving = len(cell.migrate_carnivores())
+
+    assert num_herb_before_moving == cell.get_num_herbivores()
+    assert num_carn_before_moving == cell.get_num_carnivores()
 
 
 def test_aging():
