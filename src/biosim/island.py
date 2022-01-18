@@ -1,11 +1,10 @@
 """
-This module provides a class implenting an island.
+This module provides a class which implements an island.
 The island consists of four different landscape types.
 """
 
 from biosim.landscape import Lowland, Highland, Desert, Water
 import random
-import numpy as np
 
 class Island:
     """
@@ -23,11 +22,19 @@ class Island:
         self.cycle = 0
 
     def get_len_x(self):
+        """
+        Get the length of the map's x-axis.
+        :return: int, length
+        """
         lines = self.geogr.splitlines()
         x_axis = len(lines)
         return x_axis
 
     def get_len_y(self):
+        """
+        Get the length of the map's y-axis.
+        :return: int, length
+        """
         lines = self.geogr.splitlines()
         y_axis = len(lines)
         return y_axis
@@ -39,7 +46,6 @@ class Island:
                 Legal keys: 'L', 'H', 'D', 'W' and value coordinates
                 Values: Two-element tuple representing coordinates
         """
-
         island_coord_and_landscape = {}
         lines = self.geogr.splitlines()
 
@@ -101,7 +107,6 @@ class Island:
             self.get_num_animals_year()
         self.count_cycles()
 
-        # return num_animals
 
     def count_cycles(self):
         """
@@ -199,7 +204,8 @@ class Island:
     def find_random_neighbour_cell(coordinate):
         """
         Find which cell each migrating animal wants to move to.
-        :return: the cell migrating animal wants to move to.
+        :param: current position
+        :return: the cell migrating animal wants to move to
         """
         x = coordinate[1]
         y = coordinate[0]

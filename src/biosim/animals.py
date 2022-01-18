@@ -9,6 +9,7 @@ import math
 
 class Animal:
     """
+    Parent class for the two types of animal.
     An animal can be either herbivore or carnivore.
     """
 
@@ -19,7 +20,7 @@ class Animal:
         """
         Set class parameters.
 
-        :param new_parameters_a : dict
+        :param: new_parameters_a : dict
                                 Legal keys are:
                                 'w_birth', 'sigma_birth', 'beta', 'eta', 'a_half',
                                 'phi_age', 'w_half', 'phi_weight','mu', 'gamma',
