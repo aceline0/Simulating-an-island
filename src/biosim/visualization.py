@@ -173,8 +173,7 @@ class Visualization:
         if self._weight_figure is None:
             self._weight_figure = self._window.add_subplot(3, 3, 9)
 
-    def update_all_plots(self, map, year, herbivores, carnivores, herbivore_distribution, carnivore_distribution):
-        self.visualize_island(map)
+    def update_all_plots(self, year, herbivores, carnivores, herbivore_distribution, carnivore_distribution):
         self._update_year_count(year)
         self._update_animal_count(herbivores, carnivores, year)
         self._update_herbivore_heat_map(herbivore_distribution)
@@ -220,13 +219,6 @@ class Visualization:
         y_data_carnivores = self._carnivore_line.get_ydata()
         y_data_carnivores[years] = carnivores
         self._carnivore_line.set_ydata(y_data_carnivores)
-
-        # self.herbivores.append(herbivores)
-        # self.carnivores.append(carnivores)
-        # self.years.append(years)
-        #
-        # self._herbivore_line = self._animal_count_figure.plot(self.years, self.herbivores)
-        # self._carnivore_line = self._animal_count_figure.plot(self.years, self.carnivores)
 
     def _update_herbivore_heat_map(self, herbivore_distribution):
         self._heatmap_figure_herb.set_xticks(range(len(herbivore_distribution)))

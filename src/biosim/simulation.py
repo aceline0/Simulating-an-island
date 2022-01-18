@@ -134,21 +134,14 @@ class BioSim:
         self._final_year = self._year + num_years
 
         self.vis.set_up(self._final_year, img_steps)
-
-        # for _ in range(num_years):
-        #     print("Herbivores: {}, Carnivores: {}, Total: {}, Year: {}"
-        #           .format(self.island.get_num_herbivores_year(), self.island.get_num_carnivores_year(),
-        #                   self.island.get_num_animals_year(), self.island.cycle))
-        #     #plt.pause(10e-2)
-        #     self.island.annual_cycle()
+        self.vis.visualize_island(self.island_map)
 
         while self._year < self._final_year:
             self.island.annual_cycle() # et år på øya
             self._year += 1
 
             if self._year % vis_steps == 0:
-                self.vis.update_all_plots(self.island_map,
-                                          self._year,
+                self.vis.update_all_plots(self._year,
                                           self.num_herbivores,
                                           self.num_carnivores,
                                           self.distribution_herbivores,
@@ -198,7 +191,7 @@ class BioSim:
 
         for x in range(self.island.get_len_x()):
             nested_list_herb.append([])
-            for y in range(self.island.get_len_y()):
+            for y in range(self.island.get_len_y() - 1):
                 nested_list_herb[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_herbivores())
 
         return nested_list_herb
@@ -209,7 +202,7 @@ class BioSim:
 
         for x in range(self.island.get_len_x()):
             nested_list_carns.append([])
-            for y in range(self.island.get_len_y()):
+            for y in range(self.island.get_len_y() - 1):
                 nested_list_carns[x].append(self.island.island_with_landscape[(x + 1, y + 1)].get_num_carnivores())
 
         return nested_list_carns
