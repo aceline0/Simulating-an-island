@@ -1,5 +1,5 @@
 """
-biosim.simulation provides a class which implements the whole simulation of an island.
+The biosim.simulation provides a class which implements the whole simulation of an island.
 Each simulation is represented by a BioSim instance. The user can simulate a specified number of years.
 
 The simulation is visualized as the simulation runs, at intervals

@@ -157,7 +157,7 @@ class Landscape:
     def aging(self):
         """
         Age all animals age by one cycle/year.
-        :return animal with its new age?
+        :return animal with its new age
         """
         for herbivore in self.herbivores:
             herbivore.age_animal()
@@ -168,7 +168,7 @@ class Landscape:
     def weight_loss(self):
         """
         Every year, the weight of an animal decreases.
-        :return weight updated.
+        :return weight updated
         """
         for herbivore in self.herbivores:
             herbivore.lose_weight()
@@ -179,7 +179,6 @@ class Landscape:
     def death(self):
         """
         Remove dying animals.
-        :return list with dead animals
         """
         for herbi in self.herbivores:
             if herbi.dies():
