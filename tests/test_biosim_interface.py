@@ -254,7 +254,6 @@ def figfile_base():
     for f in glob.glob(f"{fbase}_0*.png"):
         os.remove(f)
 
-
 def test_figure_saved(figfile_base):
     """Test that figures are saved during simulation"""
 

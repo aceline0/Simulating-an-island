@@ -128,8 +128,8 @@ class BioSim:
         Run simulation while visualizing the result.
 
         :param num_years: number of years to simulate
-        :param vis_steps:
-        :param img_steps:
+        :param vis_steps: year interval to simulate
+        :param img_steps: interval between saving image to file
         """
         if img_steps is None:
             img_steps = vis_steps
@@ -177,17 +177,17 @@ class BioSim:
 
     @property
     def num_animals(self):
-        """Total number of animals on island."""
+        """Total number of animals on island at a specific year."""
         return self.island.get_num_animals_year()
 
     @property
     def num_herbivores(self):
-        """Total number of animals on island."""
+        """Total number of herbivores on island at a specific year."""
         return self.island.get_num_herbivores_year()
 
     @property
     def num_carnivores(self):
-        """Total number of animals on island."""
+        """Total number of carnivores on island at a specific year."""
         return self.island.get_num_carnivores_year()
 
     @property
@@ -202,6 +202,10 @@ class BioSim:
 
     @property
     def distribution_data(self):
+        """
+        Data for making heat map.
+        :return: nested list with amount of animals per coordinate
+        """
         nested_list_herb = []
 
         for x in range(self.island.get_len_x()):
@@ -221,7 +225,7 @@ class BioSim:
     @property
     def fitness_histogram_data(self):
         """
-        Fitness data for visialization.
+        Fitness data for visualization.
         :return: list with fitness data for herbivores in one year.
         """
         fitness_herbivores = []
@@ -239,8 +243,8 @@ class BioSim:
     @property
     def age_histogram_data(self):
         """
-        Fitness data for visialization.
-        :return: list with fitness data for herbivores in one year.
+        Age data for visualization.
+        :return: list with age data for herbivores in one year.
         """
         age_herbivores = []
         for cells in self.island.island_with_landscape:
@@ -257,8 +261,8 @@ class BioSim:
     @property
     def weight_historgram_data(self):
         """
-        Fitness data for visialization.
-        :return: list with fitness data for herbivores in one year.
+        Fitness data for visualization.
+        :return: list with weight data for herbivores in one year.
         """
         weight_herbivores = []
         for cells in self.island.island_with_landscape:
@@ -283,9 +287,3 @@ class BioSim:
         """
 
         self.vis.make_movie(movie_fmt)
-
-        # in lecture 07Jan_Part2: one hour and three minutes into the lecture
-        # make_movie from graphics (Randvis) can be copied as it is
-        # since the code is under MIT license, we have to refer to this as a source
-        # 1:07:30 - about taking inspiration from his code and have it as a source
-
