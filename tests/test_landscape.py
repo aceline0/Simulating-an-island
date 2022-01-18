@@ -132,8 +132,8 @@ def test_giving_birth(mocker):
     assert True
 
 
-def test_giving_birth_without_mocker(mocker):
-    """When probanility is set to one, all animals should give birth and the population must grow."""
+def test_giving_birth_2(mocker):
+    """When probability is set to one, all animals should give birth and the population must grow."""
     mocker.patch('random.random', return_value=0)
     cell = Lowland()
     population = [{'species': 'Herbivore',
@@ -196,32 +196,23 @@ def test_weight_loss():
     assert weight_before > weight_after
 
 
-# def test_death(mocker):
-#     mocker.patch('random.random', return_value=0)
-#
-#     lowland = Lowland()
-#
-#     population = [{'age': 8, 'weight': 31.0},
-#                   {'age': 4, 'weight': 29.0},
-#                   {'age': 7, 'weight': 24.0}]
-#
-#     lowland.set_population(population)
-#     lowland.herbivores[0].weight = 0
-#     population_before_death = lowland.get_num_herbivores()
-#     lowland.death()
-#     population_after_death = lowland.get_num_herbivores()
-#     assert population_before_death > population_after_death
+def test_death(mocker):
+    """Setting probability to one, must lead to death."""
+    mocker.patch('random.random', return_value=0)
+    cell = Lowland()
+    herbs = [{'species': 'Herbivore',
+              'age': 5,
+              'weight': 20}
+             for _ in range(50)]
+    carns = [{'species': 'Carnivore',
+              'age': 5,
+              'weight': 20}
+             for _ in range(50)]
+    cell.set_population(herbs)
+    cell.set_population(carns)
 
+    num_herb_before_death = cell.get_num_herbivores() + cell.get_num_carnivores()
+    cell.death()
+    num_carn_before_death = cell.get_num_herbivores() + cell.get_num_carnivores()
 
-@pytest.mark.parametrize('p_death', [0.1, 0.9, 0.5])
-def test_death(self, reset_to_defaults, p_death):
-    # cell = Lowland()
-    # population = [{"species": "Herbivore", "age": 1, "weight": 30.0},
-    #               {"species": "Herbivore", "age": 2, "weight": 20.0},
-    #               {"species": "Herbivore", "age": 3, "weight": 10.0},
-    #               {"species": "Carnivore", "age": 1, "weight": 30.0},
-    #               {"species": "Carnivore", "age": 2, "weight": 20.0},
-    #               {"species": "Carnivore", "age": 3, "weight": 10.0}]
-    # cell.set_population(population)
-    # p_death = death().dies()
-    pass
+    assert num_herb_before_death > num_carn_before_death
