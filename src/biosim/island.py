@@ -12,11 +12,23 @@ class Island:
     Class for the island, provides information about the landscape types the island contains, where these are
     and this class creates the island.
     """
-    def __init__(self, geogr_input):
+    def __init__(self, geogr_input) -> object:
         self.geogr = geogr_input
         self.island_with_coordinates = self.map_with_coordinates()
         self.island_with_landscape = self.map_with_landscape()
+        self.x_axis = None
+        self.y_axis = None
         self.cycle = 0
+
+    def get_len_x(self):
+        lines = self.geogr.splitlines()
+        x_axis = len(lines)
+        return x_axis
+
+    def get_len_y(self):
+        lines = self.geogr.splitlines()
+        y_axis = len(lines)
+        return y_axis
 
     def map_with_coordinates(self):
         """
@@ -107,7 +119,7 @@ class Island:
         Count all animals at the island.
         :return: number of animals
         """
-        return self.get_num_herbivores_year(), self.get_num_carnivores_year()
+        return self.get_num_herbivores_year() + self.get_num_carnivores_year()
 
     def set_pop_in_location(self, pop):
         """
@@ -122,32 +134,6 @@ class Island:
             pop = animal["pop"]
             loc = animal["loc"]
             self.island_with_landscape[loc].set_population(pop)
-
-
-    # histogram data
-    def fitness_histogram_data_herbivores(self):
-        """
-        Fitness data for visialization.
-        :return: list with fitness data for herbivores in one year.
-        """
-        fitness_herbivores = []
-        for cells in self.island_with_landscape:
-            landscape = self.island_with_landscape[cells]
-            for herbivore in landscape.herbivores:
-                fitness_herbivores.append(herbivore.fitness)
-        return fitness_herbivores
-
-    def fitness_histogram_data_carnivores(self):
-        """
-        Fitness data for visialization.
-        :return: list with fitness data for carnivores in one year.
-        """
-        fitness_carnivores = []
-        for cells in self.island_with_landscape:
-            landscape = self.island_with_landscape[cells]
-            for carnivore in landscape.carnivores:
-                fitness_carnivores.append(carnivore.fitness)
-        return fitness_carnivores
 
     def age_histogram_data_herbivores(self):
         """
@@ -196,28 +182,6 @@ class Island:
             for carnivore in landscape.carnivores:
                 weight_carnivores.append(carnivore.weight)
         return weight_carnivores
-
-    #heatmap data
-    def heat_map_data_herbivores(self):
-        """Heat map data for visualization.
-        :return: nested list with number of herbivores in each cell.
-        """
-        # is it easier if i store this in a numpy array instead?
-        data = np.zeros(self.island_with_coordinates.keys()[-1])
-        heat_map_data_herbivores = {}
-        for keys in self.island_with_coordinates.keys():
-            heat_map_data_herbivores[keys] = self.island_with_landscape[keys].get_num_herbivores()
-        return heat_map_data_herbivores
-
-    def heat_map_data_carnivore(self):
-        """Heat map data for visualization.
-        :return: nested list with number of carnivores in each cell.
-        """
-        heat_map_data_carnivores = {}
-        for keys in self.island_with_coordinates.keys():
-            heat_map_data_carnivores[keys] = self.island_with_landscape[keys].get_num_carnivores()
-        return heat_map_data_carnivores
-
 
     @staticmethod
     def find_random_neighbour_cell(coordinate):
