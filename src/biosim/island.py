@@ -133,8 +133,7 @@ class Island:
     def set_pop_in_location(self, pop):
         """
         Sets a population in specified location.
-
-        Takes a list with dictionaries specifying location and population
+        :param: list with dictionaries specifying location and population
         Legal keys: "loc" with tuple value
                     "pop" with a list with dictionaries
                     Legal keys: "species", "age", "weight"

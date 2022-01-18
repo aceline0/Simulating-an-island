@@ -93,30 +93,14 @@ def test_num_herbivores_year():
 def test_find_random_neighbour_cell(mocker):
     mocker.patch("random.choice", return_value=1)
     geogr = """\
-               WWWWWW
-               WDHHDW
-               WDDDDW
-               WWWWWW"""
-
+               WWWWW
+               WLLLW
+               WLLLW
+               WLLLW
+               WWWWW"""
+    geogr = textwrap.dedent(geogr)
     island = Island(geogr)
-    coord = (2, 3)
+    coord = (3, 3)
     next_cell = island.find_random_neighbour_cell(coord)
 
     assert coord != next_cell
-
-
-def test_something():
-    geogr = """\
-                   WWW
-                   WLW
-                   WWW"""
-    geogr = textwrap.dedent(geogr)
-    island = Island(geogr)
-    ini_herbs = [{'loc': (2, 2),
-                  'pop': [{'species': 'Herbivore',
-                           'age': 5,
-                           'weight': 10}
-                          for _ in range(150)]}]
-    island.set_pop_in_location(ini_herbs)
-    fit = island.fitness_histogram_data_herbivores()
-    assert fit[0] == fit[1]
