@@ -169,12 +169,6 @@ def test_give_birth_when_weight_is_too_little():
     birth_herbivore = animal.give_birth(number_of_animals)
     assert birth_herbivore is None
 
-def test_give_birth_value_error():
-    with pytest.raises(ValueError):
-        herb = Herbivore()
-        animal.set_parameters_a({"gamma": 8})
-        herb.give_birth(20)
-        # how do i refer to the local variable prob_birth
 
 def test_give_birth_with_one_animal():
     """Testing if the give_baby function returns None if the number animal is 1 or less."""
