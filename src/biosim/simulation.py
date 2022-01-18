@@ -1,5 +1,5 @@
 """
-Template for BioSim class.
+The BioSim class simulates an island containing four types of landscapes and two species.
 """
 
 # The material in this file is licensed under the BSD 3-clause license
@@ -30,7 +30,7 @@ class BioSim:
         :param img_dir: String with path to directory for figures
         :param img_base: String with beginning of file name for figures
         :param img_fmt: String with file type for figures, e.g. 'png'
-        :param img_years: years between visualizations saved to files (default: vis_steps)
+        :param img_years: years between visualizations saved to files (default: vis_years)
         :param log_file: If given, write animal counts to this file
 
         If ymax_animals is None, the y-axis limit should be adjusted automatically.
@@ -59,7 +59,7 @@ class BioSim:
         self.cmax_animals = cmax_animals
         self.hist_specs = hist_specs
 
-        # properties that were not added in template:
+        # properties that were not in template:
         self.vis = Visualization(self.island)
         self.add_population(ini_pop)
         self.vis_steps = vis_years
@@ -155,7 +155,7 @@ class BioSim:
 
     def add_population(self, population):
         """
-        Add a population to the island
+        Add a population to the island.
 
         :param population: List of dictionaries specifying population
         """
