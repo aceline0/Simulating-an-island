@@ -12,6 +12,8 @@ class Island:
     Class for the island, provides information about the landscape types the island contains, where these are
     and this class creates the island.
     """
+    landscapes = {"W": Water, "D": Desert, "H": Highland, "L": Lowland}
+
     def __init__(self, geogr_input):
         self.geogr = geogr_input
         self.island_with_coordinates = self.map_with_coordinates()
@@ -37,28 +39,25 @@ class Island:
                 Legal keys: 'L', 'H', 'D', 'W' and value coordinates
                 Values: Two-element tuple representing coordinates
         """
+
         island_coord_and_landscape = {}
         lines = self.geogr.splitlines()
-        for cell in range(len(lines)):
-            if lines[cell][-1] != "W":
-                raise ValueError("Island must be surrounded by water")
-            elif lines[cell][0] != "W":
-                raise ValueError("Boundary, Island is not surrounded by water")
 
-        for lines in range(len(lines)):
-            for letter in lines:
-                if letter not in self.island_with_coordinates.keys():
-                    raise ValueError("Invalid landscape type")
+        self.lines = self.geogr.splitlines()
+        for cell in range(len(self.lines)):
+            if self.lines[cell][-1] != "W":
+                raise ValueError("Island must be surrounded by water")
+            elif self.lines[cell][0] != "W":
+                raise ValueError("Island must be surrounded by water")
+
+        for line in self.lines:
+            for letter in line:
+                if letter not in self.landscapes:
+                    raise ValueError("Invalid lanscape type")
 
         for i in range(len(lines)):
-            # if len(i) != len(1 +1):
-            #     raise ValueError
             for j in range(len(lines[i])):
                 island_coord_and_landscape[(i + 1, j + 1)] = [character for character in lines[i]][j]
-
-        # for key in self.island_with_coordinates():
-        #     if key not in self.island_with_coordinates.keys():
-        #         raise KeyError('Invalid name: ' + key)
 
         return island_coord_and_landscape
 
