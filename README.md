@@ -1,6 +1,7 @@
 # BioSim Project - by Celine & Mathilde
+Project in INF200, Advanced Programming at REALTEK / NMBU, January 2022
 
-### BioSim provides a simulation of an island containing four types of landscapes and two types species.
+### BioSim provides a simulation of an island containing four types of landscapes and two types of species.
 The simulation will run for a given number of years. After that, it is possible to investigate the island’s status, 
 change parameters, set out more animals, and resume the simulation for further years. When the simulation is stopped, 
 it is possible to obtain information about how many years that is simulated, the number of animals on the island,
