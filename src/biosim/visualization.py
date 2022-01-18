@@ -6,18 +6,13 @@ import numpy as np
 import random
 import os
 
-# Update these variables to point to your ffmpeg and convert binaries
-# If you installed ffmpeg using conda or installed both softwares in
-# standard ways on your computer, no changes should be required.
 _FFMPEG_BINARY = 'ffmpeg'
 _MAGICK_BINARY = 'magick'
 
-# update this to the directory and file-name beginning
-# for the graphics files
 _DEFAULT_GRAPHICS_DIR = os.path.join('../..', 'data')
 _DEFAULT_GRAPHICS_NAME = 'dv'
 _DEFAULT_IMG_FORMAT = 'png'
-_DEFAULT_MOVIE_FORMAT = 'mp4'   # alternatives: mp4, gif
+_DEFAULT_MOVIE_FORMAT = 'mp4'
 
 class Visualization:
     """Visualization class for visualization of the biosim simulation."""
@@ -83,16 +78,16 @@ class Visualization:
         self._weight_herbivores = None
         self._weight_carnivores = None
 
-    def set_up(self, final_year, img_step):
+    def set_up(self, final_year, img_step, ymax_animals):
 
         self._img_step = img_step
 
         if self._window is None:
-            self._window = plt.figure(constrained_layout=True, figsize=(10, 8))
+            self._window = plt.figure(constrained_layout=True, figsize=(7, 5))
             self._grids = self._window.add_gridspec(8, 12)
 
         if self._map_figure is None:
-            self._map_figure = self._window.add_subplot(3, 3, 1)
+            self._map_figure = self._window.add_subplot(self._grids[0:3, :4])
             self._map_figure.axis("off")
             self._map_figure.set_title("Island")
 
@@ -114,7 +109,7 @@ class Visualization:
             self._animal_count_figure.set_ylabel("Number of animals")
             self._animal_count_figure.set_xlabel("Years simulated")
             self._animal_count_figure.set_xlim(0, final_year + 1)
-            self._animal_count_figure.set_ylim(0, 8000)
+            self._animal_count_figure.set_ylim(0, ymax_animals + 100)
 
         if self._herbivore_line is None:
             herbivore_plot = self._animal_count_figure.plot(np.arange(0, final_year + 1),
@@ -149,7 +144,6 @@ class Visualization:
             self._heatmap_figure_herb = self._window.add_subplot(3, 3, 4)
             self._heatmap_figure_herb.set_title("Herbivore distribution")
             self._heatmap_figure_herb.axis("off")
-            self.image_axes = None
 
         if self._heatmap_figure_carn is None:
             self._heatmap_figure_carn = self._window.add_subplot(3, 3, 6)
@@ -158,22 +152,26 @@ class Visualization:
             self.image_axes = None
 
         if self._fitness_figure is None:
-            self._fitness_figure = self._window.add_subplot(3, 3, 7)
-            self._fitness_figure.set_title("Fitness")
+            self._fitness_figure = self._window.add_subplot(self._grids[7:9, :3])
+            self._fitness_figure.title.set_text("Fitness")
+            self._fitness_figure.set_ylim([0, 2000])
+            self._fitness_figure.set_xlim([0, 1])
             self._fitness_herbivores = None
             self._fitness_carnivores = None
-            self._fitness_figure.set_ylim([0, 4500])
-            self._fitness_figure.set_xlim([0, 1])
 
         if self._age_figure is None:
-            self._age_figure = self._window.add_subplot(3, 3, 8)
+            self._age_figure = self._window.add_subplot(self._grids[7:9, 4:7])
             self._age_figure.set_title("Age")
+            self._age_figure.set_ylim([0, 2000])
+            self._age_figure.set_xlim([0, 60])
             self._age_herbivores = None
             self._age_carnivores = None
 
         if self._weight_figure is None:
-            self._weight_figure = self._window.add_subplot(3, 3, 9)
+            self._weight_figure = self._window.add_subplot(self._grids[7:9, 8:11])
             self._weight_figure.set_title("Weight")
+            self._weight_figure.set_ylim([0, 1000])
+            self._weight_figure.set_xlim([0, 60])
             self._weight_herbivores = None
             self._weight_carnivores = None
 
@@ -312,46 +310,57 @@ class Visualization:
                                                      label='Carnivore',
                                                      bins=25)
 
-    # def make_movie(self, movie_fmt=None):  #
-    #     """
-    #     Creates MPEG4 movie from visualization images saved.
-    #
-    #     .. :note:
-    #         Requires ffmpeg for MP4 and magick for GIF
-    #
-    #     The movie is stored as img_base + movie_fmt
-    #     """
-    #
-    #     if self._img_base is None:
-    #         #raise RuntimeError("No filename defined.")
-    #         pass
-    #
-    #     if movie_fmt is None:
-    #         movie_fmt = _DEFAULT_MOVIE_FORMAT
-    #
-    #     if movie_fmt == 'mp4':
-    #         try:
-    #             # Parameters chosen according to http://trac.ffmpeg.org/wiki/Encode/H.264,
-    #             # section "Compatibility"
-    #             subprocess.check_call([_FFMPEG_BINARY,
-    #                                    '-i', '{}_%05d.png'.format(self._img_base),
-    #                                    '-y',
-    #                                    '-profile:v', 'baseline',
-    #                                    '-level', '3.0',
-    #                                    '-pix_fmt', 'yuv420p',
-    #                                    '{}.{}'.format(self._img_base, movie_fmt)])
-    #         except subprocess.CalledProcessError as err:
-    #             raise RuntimeError('ERROR: ffmpeg failed with: {}'.format(err))
-    #     elif movie_fmt == 'gif':
-    #         try:
-    #             subprocess.check_call([_MAGICK_BINARY,
-    #                                    '-delay', '1',
-    #                                    '-loop', '0',
-    #                                    '{}_*.png'.format(self._img_base),
-    #                                    '{}.{}'.format(self._img_base, movie_fmt)])
-    #         except subprocess.CalledProcessError as err:
-    #             raise RuntimeError('ERROR: convert failed with: {}'.format(err))
-    #     else:
-    #         raise ValueError('Unknown movie format: ' + movie_fmt)
+    def make_movie(self, movie_fmt=None):  #
+        """
+        Creates MPEG4 movie from visualization images saved.
+
+        .. :note:
+            Requires ffmpeg for MP4 and magick for GIF
+
+        The movie is stored as img_base + movie_fmt
+        """
+
+        if self._img_base is None:
+            #raise RuntimeError("No filename defined.")
+            pass
+
+        if movie_fmt is None:
+            movie_fmt = _DEFAULT_MOVIE_FORMAT
+
+        if movie_fmt == 'mp4':
+            try:
+                # Parameters chosen according to http://trac.ffmpeg.org/wiki/Encode/H.264,
+                # section "Compatibility"
+                subprocess.check_call([_FFMPEG_BINARY,
+                                       '-i', '{}_%05d.png'.format(self._img_base),
+                                       '-y',
+                                       '-profile:v', 'baseline',
+                                       '-level', '3.0',
+                                       '-pix_fmt', 'yuv420p',
+                                       '{}.{}'.format(self._img_base, movie_fmt)])
+            except subprocess.CalledProcessError as err:
+                raise RuntimeError('ERROR: ffmpeg failed with: {}'.format(err))
+        elif movie_fmt == 'gif':
+            try:
+                subprocess.check_call([_MAGICK_BINARY,
+                                       '-delay', '1',
+                                       '-loop', '0',
+                                       '{}_*.png'.format(self._img_base),
+                                       '{}.{}'.format(self._img_base, movie_fmt)])
+            except subprocess.CalledProcessError as err:
+                raise RuntimeError('ERROR: convert failed with: {}'.format(err))
+        else:
+            raise ValueError('Unknown movie format: ' + movie_fmt)
+
+    def _save_graphics(self, step):
+        """Saves graphics to file if file name given."""
+
+        if self._img_base is None or step % self._img_step != 0:
+            return
+
+        plt.savefig('{base}_{num:05d}.{type}'.format(base=self._img_base,
+                                                     num=self._img_ctr,
+                                                     type=self._img_fmt))
+        self._img_ctr += 1
 
 
