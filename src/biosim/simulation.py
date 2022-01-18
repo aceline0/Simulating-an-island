@@ -13,6 +13,7 @@ from biosim.visualization import Visualization
 import random
 import matplotlib as plt
 
+
 class BioSim:
     def __init__(self, island_map, ini_pop, seed,
                  vis_years=1, ymax_animals=None, cmax_animals=None, hist_specs=None,
@@ -78,7 +79,7 @@ class BioSim:
             self.hist_specs = {'weight': {'max': 80, 'delta': 2},
                                'fitness': {'max': 1.0, 'delta': 0.05}}
         else:
-           self.hist_specs = hist_specs
+            self.hist_specs = hist_specs
 
         if img_dir is None:
             pass
@@ -90,7 +91,8 @@ class BioSim:
         self._year = 0
         self._final_year = None
 
-    def set_animal_parameters(self, species, params):
+    @staticmethod
+    def set_animal_parameters(species, params):
         """
         Set parameters for animal species.
 
@@ -103,7 +105,8 @@ class BioSim:
         if species == "Carnivores":
             Carnivore.set_parameters_a(params)
 
-    def set_landscape_parameters(self, landscape, params):
+    @staticmethod
+    def set_landscape_parameters(landscape, params):
         """
         Set parameters for landscape type.
 
@@ -124,6 +127,8 @@ class BioSim:
         Run simulation while visualizing the result.
 
         :param num_years: number of years to simulate
+        :param vis_steps:
+        :param img_steps:
         """
         if img_steps is None:
             img_steps = vis_steps
@@ -137,7 +142,7 @@ class BioSim:
         self.vis.visualize_island(self.island_map)
 
         while self._year < self._final_year:
-            self.island.annual_cycle() # et år på øya
+            self.island.annual_cycle()
             self._year += 1
 
             if self._year % vis_steps == 0:
@@ -184,7 +189,7 @@ class BioSim:
     @property
     def num_animals_per_species(self):
         """Number of animals per species in island, as dictionary."""
-        num_animals_dict = {"Herbivore": 0, "Carnivore": 0} # is there a more general way to do this, f.ex. with if statemants?
+        num_animals_dict = {"Herbivore": 0, "Carnivore": 0}
 
         for cell in self.island.map_with_landscape():
             num_animals_dict["Herbivore"] += self.island[cell].get_num_herbivores_year()
@@ -280,4 +285,3 @@ class BioSim:
         # since the code is under MIT license, we have to refer to this as a source
         # 1:07:30 - about taking inspiration from his code and have it as a source
 
-        #comment

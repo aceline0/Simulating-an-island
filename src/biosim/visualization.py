@@ -53,7 +53,6 @@ class Visualization:
 
         # Year count
         self._year_count = None
-        self._year_txt = None
 
         # Animal Count
         self._animal_count_figure = None
@@ -107,7 +106,7 @@ class Visualization:
             axt.axis('off')  # turn off coordinate system
 
             template = 'Year: {:5d}'
-            self._year_txt = axt.text(0.5, 0.5, template.format(0),
+            self._year_count = axt.text(0.5, 0.5, template.format(0),
                            horizontalalignment='center',
                            verticalalignment='center',
                            transform=axt.transAxes)  # relative coordinates
@@ -130,21 +129,21 @@ class Visualization:
             self._herbivore_line = herbivore_plot[0]
         else:
             x_data, y_data = self._herbivore_line.get_data()
-            x_new = np.arange(x_data[-1] + 1, 200)
+            x_new = np.arange(x_data[-1] + 1, final_year + 1)
             if len(x_new) > 0:
                 y_new = np.full(x_new.shape, np.nan)
                 self._herbivore_line.set_data(np.hstack((x_data, x_new)),
                                               np.hstack((y_data, y_new)))
 
         if self._carnivore_line is None:
-            carnivore_plot = self._animal_count_figure.plot(np.arange(0, 200),
-                                                            np.full(200, np.nan),
+            carnivore_plot = self._animal_count_figure.plot(np.arange(0, final_year + 1),
+                                                            np.full(final_year + 1, np.nan),
                                                             label="Carnivore",
                                                             color="green")
             self._carnivore_line = carnivore_plot[0]
         else:
             x_data, y_data = self._carnivore_line.get_data()
-            x_new = np.arange(x_data[-1] + 1, 200)
+            x_new = np.arange(x_data[-1] + 1, final_year + 1)
             if len(x_new) > 0:
                 y_new = np.full(x_new.shape, np.nan)
                 self._carnivore_line.set_data(np.hstack((x_data, x_new)),
@@ -222,7 +221,7 @@ class Visualization:
             ax_lg.text(0.35, ix * 0.2, name, transform=ax_lg.transAxes)
 
     def _update_year_count(self, year):
-        self._year_txt.set_text(f"Year: {year}")
+        self._year_count.set_text(f"Year: {year}")
 
     def _update_animal_count(self, herbivores, carnivores, years):
         """Total number of animals by species shown in a line graph with one line for each species.
@@ -318,9 +317,6 @@ class Visualization:
                                                      label='Carnivore',
                                                      bins=25)
 
-    # def year(self, years=1, axis_lim_animal_num, color_lim_herb, color_lim_carn, hist_lims):
-    #     pass
-
     # def make_movie(self, movie_fmt=None):  #
     #     """
     #     Creates MPEG4 movie from visualization images saved.
@@ -364,4 +360,3 @@ class Visualization:
     #         raise ValueError('Unknown movie format: ' + movie_fmt)
 
 
-    #comment
