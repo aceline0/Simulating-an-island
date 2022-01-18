@@ -5,7 +5,7 @@ __author__ = 'Mathilde & Anne Celine'
 __email__ = ''
 
 import pytest
-import pytest_mock
+#import pytest_mock
 from biosim.animals import Herbivore, Carnivore
 from biosim.landscape import Lowland, Highland, Desert, Water
 
@@ -92,13 +92,17 @@ def test_herbivore_feeding():
 def test_carnivore_feeding():
     """Test that number of herbivores decreases after carnivore has eaten."""
     cell = Lowland()
-    population = [{"species": "Herbivore", "age": 20, "weight": 15},
-                  {"species": "Herbivore", "age": 20, "weight": 15},
-                  {"species": "Herbivore", "age": 20, "weight": 15},
-                  {"species": "Carnivore", "age": 1, "weight": 10.0},
-                  {"species": "Carnivore", "age": 2, "weight": 20.0},
-                  {"species": "Carnivore", "age": 3, "weight": 10.0}]
-    cell.set_population(population)
+    ini_herbs = [{'species': 'Herbivore',
+                           'age': 5,
+                           'weight': 20}
+                          for _ in range(150)]
+
+    ini_carns = [{'species': 'Carnivore', 'age': 5,
+                               'weight': 20}
+                              for _ in range(40)]
+
+    cell.set_population(ini_herbs)
+    cell.set_population(ini_carns)
     number_of_herbivores = cell.get_num_herbivores()
     cell.carnivore_feeding()
     new_number_of_herbivores = cell.get_num_herbivores()
