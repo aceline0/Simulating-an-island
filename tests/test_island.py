@@ -21,18 +21,6 @@ def test_map_with_coord():
         island.island_with_coordinates()
 
 
-def test_map_with_cord_lenght():
-    """Inconsistent line length must raise error"""
-    with pytest.raises(KeyError):
-        geogr = """\
-                   NOTT
-                   VAL
-                   LID"""
-        geogr = textwrap.dedent(geogr)
-        island = Island(geogr)
-        island.map_with_coordinates()
-
-
 def test_map_with_landscape():
     """Map_with_landscape should return a dict,
     keys: tuples, values: landscape object from Landscape class"""

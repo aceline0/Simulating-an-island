@@ -55,6 +55,10 @@ class Island:
                 if letter not in self.landscapes:
                     raise ValueError("Invalid lanscape type")
 
+        for line in self.lines:
+            if len(self.lines[0]) != len(line):
+                raise ValueError("Inconsistent row length")
+
         for i in range(len(lines)):
             for j in range(len(lines[i])):
                 island_coord_and_landscape[(i + 1, j + 1)] = [character for character in lines[i]][j]
