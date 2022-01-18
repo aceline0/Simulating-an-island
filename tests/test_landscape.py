@@ -122,7 +122,7 @@ def test_carnivore_feeding_satisfied_appetite():
     cell.carnivore_feeding()
     new_number_of_herbivores = cell.get_num_herbivores()
     assert number_of_herbivores == new_number_of_herbivores
-###############################################
+
 
 def test_giving_birth(mocker):
     """Test that giving_birth works"""
@@ -138,7 +138,7 @@ def test_giving_birth_2(mocker):
     cell = Lowland()
     population = [{'species': 'Herbivore',
                    'age': 5,
-                   'weight': 20}
+                   'weight': 40}
                   for _ in range(50)]
     cell.set_population(population)
     number_of_herbivores = cell.get_num_herbivores()
