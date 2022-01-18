@@ -8,6 +8,6 @@ The landscape module
 
 The animals module
 -------------------
-.. automodule:: biosim.animal
+.. automodule:: biosim.animals
    :members:
 
