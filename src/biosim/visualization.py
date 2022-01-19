@@ -83,12 +83,12 @@ class Visualization:
         self._img_step = img_step
 
         if self._window is None:
-            self._window = plt.figure(constrained_layout=True, figsize=(7, 5))
-            self._grids = self._window.add_gridspec(8, 12)
+            self._window = plt.figure(constrained_layout=True, figsize=(9, 7))
+            self._grids = self._window.add_gridspec(3, 3)
 
         if self._map_figure is None:
-            self._map_figure = self._window.add_subplot(self._grids[0:3, :4])
-            self._map_figure.axis("off")
+            self._map_figure = self._window.add_subplot(self._grids[0:1, 0:1])
+            #self._map_figure.axis("off")
             self._map_figure.set_title("Island")
 
         if self._year_count is None:
@@ -104,12 +104,13 @@ class Visualization:
             plt.pause(0.01)  # pause required to make figure visible
 
         if self._animal_count_figure is None:
-            self._animal_count_figure = self._window.add_subplot(3, 3, 3)
+            self._animal_count_figure = self._window.add_subplot(self._grids[0:2, 2:])
             self._animal_count_figure.set_title("Animal Count")
             self._animal_count_figure.set_ylabel("Number of animals")
             self._animal_count_figure.set_xlabel("Years simulated")
-            self._animal_count_figure.set_xlim(0, final_year + 1)
-            self._animal_count_figure.set_ylim(0, ymax_animals + 100)
+
+        self._animal_count_figure.set_ylim(0, ymax_animals + 100)
+        self._animal_count_figure.set_xlim(0, final_year + 1)
 
         if self._herbivore_line is None:
             herbivore_plot = self._animal_count_figure.plot(np.arange(0, final_year + 1),
@@ -141,18 +142,17 @@ class Visualization:
 
         ############################################################
         if self._heatmap_figure_herb is None:
-            self._heatmap_figure_herb = self._window.add_subplot(3, 3, 4)
+            self._heatmap_figure_herb = self._window.add_subplot(self._grids[1:2, 0:1])
             self._heatmap_figure_herb.set_title("Herbivore distribution")
-            self._heatmap_figure_herb.axis("off")
+            #self._heatmap_figure_herb.axis("off")
 
         if self._heatmap_figure_carn is None:
-            self._heatmap_figure_carn = self._window.add_subplot(3, 3, 6)
+            self._heatmap_figure_carn = self._window.add_subplot(self._grids[1:2, 1:2])
             self._heatmap_figure_carn.set_title("Carnivore distribution")
-            self._heatmap_figure_carn.axis("off")
-            self.image_axes = None
+            #self._heatmap_figure_carn.axis("off")
 
         if self._fitness_figure is None:
-            self._fitness_figure = self._window.add_subplot(self._grids[7:9, :3])
+            self._fitness_figure = self._window.add_subplot(self._grids[2:, 0:1])
             self._fitness_figure.title.set_text("Fitness")
             self._fitness_figure.set_ylim([0, 2000])
             self._fitness_figure.set_xlim([0, 1])
@@ -160,7 +160,7 @@ class Visualization:
             self._fitness_carnivores = None
 
         if self._age_figure is None:
-            self._age_figure = self._window.add_subplot(self._grids[7:9, 4:7])
+            self._age_figure = self._window.add_subplot(self._grids[2:, 1:2])
             self._age_figure.set_title("Age")
             self._age_figure.set_ylim([0, 2000])
             self._age_figure.set_xlim([0, 60])
@@ -168,7 +168,7 @@ class Visualization:
             self._age_carnivores = None
 
         if self._weight_figure is None:
-            self._weight_figure = self._window.add_subplot(self._grids[7:9, 8:11])
+            self._weight_figure = self._window.add_subplot(self._grids[2:, 2:])
             self._weight_figure.set_title("Weight")
             self._weight_figure.set_ylim([0, 1000])
             self._weight_figure.set_xlim([0, 60])
