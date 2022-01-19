@@ -154,24 +154,24 @@ class Visualization:
         if self._fitness_figure is None:
             self._fitness_figure = self._window.add_subplot(self._grids[2:, 0:1])
             self._fitness_figure.title.set_text("Fitness")
-            self._fitness_figure.set_ylim([0, 2000])
-            self._fitness_figure.set_xlim([0, 1])
+            self._fitness_figure.set_ylim(0, 2000)
+            self._fitness_figure.set_xlim(0, 1)
             self._fitness_herbivores = None
             self._fitness_carnivores = None
 
         if self._age_figure is None:
             self._age_figure = self._window.add_subplot(self._grids[2:, 1:2])
             self._age_figure.set_title("Age")
-            self._age_figure.set_ylim([0, 2000])
-            self._age_figure.set_xlim([0, 60])
+            self._age_figure.set_ylim(0, 2000)
+            self._age_figure.set_xlim(0, 60)
             self._age_herbivores = None
             self._age_carnivores = None
 
         if self._weight_figure is None:
             self._weight_figure = self._window.add_subplot(self._grids[2:, 2:])
             self._weight_figure.set_title("Weight")
-            self._weight_figure.set_ylim([0, 1000])
-            self._weight_figure.set_xlim([0, 60])
+            self._weight_figure.set_ylim(0, 1000)
+            self._weight_figure.set_xlim(0, 60)
             self._weight_herbivores = None
             self._weight_carnivores = None
 
@@ -275,12 +275,14 @@ class Visualization:
                                                              histtype='step',
                                                              color='g',
                                                              label='Herbivore',
-                                                             bins=25)
+                                                             bins=25,
+                                                             range=(0, 1))
         self._fitness_carnivores = self._fitness_figure.hist(carnivore_fitness,
                                                              histtype='step',
                                                              color='r',
                                                              label='Carnivore',
-                                                             bins=25)
+                                                             bins=25,
+                                                             range=(0, 1))
 
     def _update_histogram_age(self, herbivore_age, carnivore_age):
         self._age_figure.cla()
@@ -289,12 +291,14 @@ class Visualization:
                                                              histtype='step',
                                                              color='g',
                                                              label='Herbivore',
-                                                             bins=25)
+                                                             bins=25,
+                                                             range=(0, 60))
         self._age_carnivores = self._age_figure.hist(carnivore_age,
                                                              histtype='step',
                                                              color='r',
                                                              label='Carnivore',
-                                                             bins=25)
+                                                             bins=25,
+                                                             range=(0, 60))
 
     def _update_histogram_weight(self, herbivore_weight, carnivore_weight):
         self._weight_figure.cla()
@@ -303,12 +307,14 @@ class Visualization:
                                                      histtype='step',
                                                      color='g',
                                                      label='Herbivore',
-                                                     bins=25)
+                                                     bins=25,
+                                                     range=(0, 60))
         self._weight_herbivores = self._weight_figure.hist(carnivore_weight,
                                                      histtype='step',
                                                      color='r',
                                                      label='Carnivore',
-                                                     bins=25)
+                                                     bins=25,
+                                                     range=(0, 60))
 
     def make_movie(self, movie_fmt=None):  #
         """
