@@ -37,6 +37,7 @@ class Visualization:
         # Island map
         self._map_figure = None
         self._map_axis = None
+        self._map_legend = None
 
         # Year count
         self._year_count = None
@@ -143,6 +144,7 @@ class Visualization:
         if self._heatmap_figure_herb is None:
             self._heatmap_figure_herb = self._window.add_subplot(self._grids[3:6, :3])
             self._heatmap_figure_herb.set_title("Herbivore distribution")
+
             #self._heatmap_figure_herb.axis("off")
 
         if self._heatmap_figure_carn is None:
@@ -193,25 +195,25 @@ class Visualization:
         self._window.canvas.flush_events()
 
     def visualize_island(self, map):
-        rgb_value = {'W': (0.0, 0.0, 1.0),  # blue
-                     'L': (0.0, 0.6, 0.0),  # dark green
-                     'H': (0.5, 1.0, 0.5),  # light green
-                     'D': (1.0, 1.0, 0.5)}  # light yellow
+        color_codes = {'W': (0.0, 0.0, 1.0),  # blue
+                       'L': (0.0, 0.6, 0.0),  # dark green
+                       'H': (0.5, 1.0, 0.5),  # light green
+                       'D': (1.0, 1.0, 0.5)}  # light yellow
 
-        map_rgb = [[rgb_value[column] for column in row]
+        map_with_colors = [[color_codes[column] for column in row]
                    for row in map.splitlines()]
 
-        self._map_figure.imshow(map_rgb)
+        self._map_figure.imshow(map_with_colors)
 
-        ax_lg = self._window.add_axes([0.39, 0.7, 0.05, 0.2])  # llx, lly, w, h
-        ax_lg.axis('off')
+        self._map_legend = self._window.add_axes([0.39, 0.7, 0.05, 0.2])  # llx, lly, w, h
+        self._map_legend.axis('off')
 
         for ix, name in enumerate(('Water', 'Lowland',
                                    'Highland', 'Desert')):
-            ax_lg.add_patch(plt.Rectangle((0., ix * 0.2), 0.3, 0.1,
+            self._map_legend.add_patch(plt.Rectangle((0., ix * 0.2), 0.3, 0.1,
                                           edgecolor='none',
-                                          facecolor=rgb_value[name[0]]))
-            ax_lg.text(0.35, ix * 0.2, name, transform=ax_lg.transAxes)
+                                          facecolor=color_codes[name[0]]))
+            self._map_legend.text(0.35, ix * 0.2, name, transform=self._map_legend.transAxes)
 
     def _update_year_count(self, year):
         self._year_count.set_text(f"Year: {year}")
@@ -240,12 +242,13 @@ class Visualization:
         # self._heatmap_figure_herb.set_yticklabels(labels_y)
 
         if self._herbivore_distribution is not None:
-            self._herbivore_distribution.set_data(herbivore_distribution)
+            self._herbivore_distribution.set_data(np.array(herbivore_distribution))
         else:
             self._herbivore_distribution = self._heatmap_figure_herb.imshow(herbivore_distribution,
                                                                             interpolation='nearest',
                                                                             vmin=0,
                                                                             vmax=200)
+
             plt.colorbar(self._herbivore_distribution, ax=self._heatmap_figure_herb,
                          orientation='vertical')
 
