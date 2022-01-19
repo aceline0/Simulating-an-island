@@ -83,12 +83,11 @@ class Visualization:
         self._img_step = img_step
 
         if self._window is None:
-            self._window = plt.figure(constrained_layout=True, figsize=(9, 7))
-            self._grids = self._window.add_gridspec(3, 3)
+            self._window = plt.figure(constrained_layout=True, figsize=(10, 7))
+            self._grids = self._window.add_gridspec(9, 9)
 
         if self._map_figure is None:
-            self._map_figure = self._window.add_subplot(self._grids[0:1, 0:1])
-            #self._map_figure.axis("off")
+            self._map_figure = self._window.add_subplot(self._grids[:3, :3])
             self._map_figure.set_title("Island")
 
         if self._year_count is None:
@@ -104,7 +103,7 @@ class Visualization:
             plt.pause(0.01)  # pause required to make figure visible
 
         if self._animal_count_figure is None:
-            self._animal_count_figure = self._window.add_subplot(self._grids[0:2, 2:])
+            self._animal_count_figure = self._window.add_subplot(self._grids[0:6, 6:])
             self._animal_count_figure.set_title("Animal Count")
             self._animal_count_figure.set_ylabel("Number of animals")
             self._animal_count_figure.set_xlabel("Years simulated")
@@ -142,17 +141,17 @@ class Visualization:
 
         ############################################################
         if self._heatmap_figure_herb is None:
-            self._heatmap_figure_herb = self._window.add_subplot(self._grids[1:2, 0:1])
+            self._heatmap_figure_herb = self._window.add_subplot(self._grids[3:6, :3])
             self._heatmap_figure_herb.set_title("Herbivore distribution")
             #self._heatmap_figure_herb.axis("off")
 
         if self._heatmap_figure_carn is None:
-            self._heatmap_figure_carn = self._window.add_subplot(self._grids[1:2, 1:2])
+            self._heatmap_figure_carn = self._window.add_subplot(self._grids[3:6, 3:6])
             self._heatmap_figure_carn.set_title("Carnivore distribution")
             #self._heatmap_figure_carn.axis("off")
 
         if self._fitness_figure is None:
-            self._fitness_figure = self._window.add_subplot(self._grids[2:, 0:1])
+            self._fitness_figure = self._window.add_subplot(self._grids[6:, 0:3])
             self._fitness_figure.title.set_text("Fitness")
             self._fitness_figure.set_ylim(0, 2000)
             self._fitness_figure.set_xlim(0, 1)
@@ -160,7 +159,7 @@ class Visualization:
             self._fitness_carnivores = None
 
         if self._age_figure is None:
-            self._age_figure = self._window.add_subplot(self._grids[2:, 1:2])
+            self._age_figure = self._window.add_subplot(self._grids[6:, 3:6])
             self._age_figure.set_title("Age")
             self._age_figure.set_ylim(0, 2000)
             self._age_figure.set_xlim(0, 60)
@@ -168,7 +167,7 @@ class Visualization:
             self._age_carnivores = None
 
         if self._weight_figure is None:
-            self._weight_figure = self._window.add_subplot(self._grids[2:, 2:])
+            self._weight_figure = self._window.add_subplot(self._grids[6:, 6:])
             self._weight_figure.set_title("Weight")
             self._weight_figure.set_ylim(0, 1000)
             self._weight_figure.set_xlim(0, 60)
@@ -206,6 +205,7 @@ class Visualization:
 
         ax_lg = self._window.add_axes([0.39, 0.7, 0.05, 0.2])  # llx, lly, w, h
         ax_lg.axis('off')
+
         for ix, name in enumerate(('Water', 'Lowland',
                                    'Highland', 'Desert')):
             ax_lg.add_patch(plt.Rectangle((0., ix * 0.2), 0.3, 0.1,
@@ -231,13 +231,13 @@ class Visualization:
         self._carnivore_line.set_ydata(y_data_carnivores)
 
     def _update_herbivore_heat_map(self, herbivore_distribution):
-        self._heatmap_figure_herb.set_xticks(range(len(herbivore_distribution)))
-        labels_x = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(herbivore_distribution))]
-        self._heatmap_figure_herb.set_xticklabels(labels_x)
-
-        self._heatmap_figure_herb.set_yticks(range(len(herbivore_distribution)))
-        labels_y = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(herbivore_distribution))]
-        self._heatmap_figure_herb.set_yticklabels(labels_y)
+        # self._heatmap_figure_herb.set_xticks(range(len(herbivore_distribution)))
+        # labels_x = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(herbivore_distribution))]
+        # self._heatmap_figure_herb.set_xticklabels(labels_x)
+        #
+        # self._heatmap_figure_herb.set_yticks(range(len(herbivore_distribution)))
+        # labels_y = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(herbivore_distribution))]
+        # self._heatmap_figure_herb.set_yticklabels(labels_y)
 
         if self._herbivore_distribution is not None:
             self._herbivore_distribution.set_data(herbivore_distribution)
@@ -250,13 +250,13 @@ class Visualization:
                          orientation='vertical')
 
     def _update_carnivore_heat_map(self, carnivore_distribution):
-        self._heatmap_figure_carn.set_xticks(range(len(carnivore_distribution)))
-        labels_x = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(carnivore_distribution))]
-        self._heatmap_figure_herb.set_xticklabels(labels_x)
-
-        self._heatmap_figure_carn.set_yticks(range(len(carnivore_distribution)))
-        labels_y = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(carnivore_distribution))]
-        self._heatmap_figure_carn.set_yticklabels(labels_y)
+        # self._heatmap_figure_carn.set_xticks(range(len(carnivore_distribution)))
+        # labels_x = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(carnivore_distribution))]
+        # self._heatmap_figure_herb.set_xticklabels(labels_x)
+        #
+        # self._heatmap_figure_carn.set_yticks(range(len(carnivore_distribution)))
+        # labels_y = [i + 1 if (i == 0 or i % 5 == 4) else None for i in range(len(carnivore_distribution))]
+        # self._heatmap_figure_carn.set_yticklabels(labels_y)
 
         if self._carnivore_distribution is not None:
             self._carnivore_distribution.set_data(carnivore_distribution)
