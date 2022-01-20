@@ -62,7 +62,7 @@ class BioSim:
         random.seed(seed)
 
         if ymax_animals is None:
-            self.ymax_animals = 8000
+            self.ymax_animals = 20000
         else:
             self.ymax_animals = ymax_animals
 
@@ -80,7 +80,7 @@ class BioSim:
         # properties that were not in template:
         self.vis = Visualization(self.island)
         self.add_population(ini_pop)
-        self.vis_steps = vis_years
+        self.vis_years = vis_years
 
         if img_dir is None:
             pass
@@ -123,7 +123,7 @@ class BioSim:
         if landscape == "W":
             Water.set_parameters_l(params)
 
-    def simulate(self, num_years, vis_steps=1, img_steps=None):
+    def simulate(self, num_years, vis_years, img_steps=None):
         """
         Run simulation while visualizing the result.
 
@@ -132,9 +132,9 @@ class BioSim:
         :param img_steps: interval between saving image to file
         """
         if img_steps is None:
-            img_steps = vis_steps
+            img_steps = vis_years
 
-        if img_steps % vis_steps != 0:
+        if img_steps % vis_years != 0:
             raise ValueError('img_years must be multiple of vis_years')
 
         self._final_year = self._year + num_years
@@ -146,7 +146,7 @@ class BioSim:
             self.island.annual_cycle()
             self._year += 1
 
-            if self._year % vis_steps == 0:
+            if self._year % vis_years == 0:
                 print("Herbivores: {}, Carnivores: {}, Total: {}, Year: {}"
                       .format(self.island.get_num_herbivores_year(), self.island.get_num_carnivores_year(),
                               self.island.get_num_animals_year(), self.island.cycle))

@@ -200,10 +200,10 @@ class Visualization:
                        'H': (0.5, 1.0, 0.5),  # light green
                        'D': (1.0, 1.0, 0.5)}  # light yellow
 
-        map_with_colors = [[color_codes[column] for column in row]
+        map_rgb = [[color_codes[column] for column in row]
                    for row in map.splitlines()]
 
-        self._map_figure.imshow(map_with_colors)
+        self._map_figure.imshow(map_rgb)
 
         self._map_legend = self._window.add_axes([0.39, 0.7, 0.05, 0.2])  # llx, lly, w, h
         self._map_legend.axis('off')
