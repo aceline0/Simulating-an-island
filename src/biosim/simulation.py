@@ -20,7 +20,7 @@ class BioSim:
     The BioSim class simulates an island containing four types of landscapes and two species.
     """
     def __init__(self, island_map, ini_pop, seed,
-                 vis_years=1, ymax_animals=None, cmax_animals=None, hist_specs=None,
+                 vis_years=10, ymax_animals=None, cmax_animals=None, hist_specs=None,
                  img_dir=None, img_base=None, img_fmt='png', img_years=None,
                  log_file=None):
 
@@ -62,7 +62,7 @@ class BioSim:
         random.seed(seed)
 
         if ymax_animals is None:
-            self.ymax_animals = 20000
+            self.ymax_animals = 8000
         else:
             self.ymax_animals = ymax_animals
 
@@ -78,7 +78,7 @@ class BioSim:
             self.hist_specs = hist_specs
 
         # properties that were not in template:
-        self.vis = Visualization(self.island)
+        self.vis = Visualization(self.island, img_dir, img_base, img_fmt)
         self.add_population(ini_pop)
         self.vis_years = vis_years
 
@@ -128,7 +128,7 @@ class BioSim:
         Run simulation while visualizing the result.
 
         :param num_years: number of years to simulate
-        :param vis_steps: year interval to simulate
+        :param vis_years: year interval to simulate
         :param img_steps: interval between saving image to file
         """
         if img_steps is None:
