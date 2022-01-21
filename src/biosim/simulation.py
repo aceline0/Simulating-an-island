@@ -62,7 +62,7 @@ class BioSim:
         random.seed(seed)
 
         if ymax_animals is None:
-            self.ymax_animals = 8000
+            self.ymax_animals = 10000
         else:
             self.ymax_animals = ymax_animals
 
@@ -76,6 +76,9 @@ class BioSim:
                                'fitness': {'max': 1.0, 'delta': 0.05}}
         else:
             self.hist_specs = hist_specs
+
+        if img_years is None:
+            img_years = vis_years
 
         # properties that were not in template:
         self.vis = Visualization(self.island, img_dir, img_base, img_fmt)

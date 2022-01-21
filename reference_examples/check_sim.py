@@ -58,6 +58,7 @@ if __name__ == '__main__':
                                             'DeltaPhiMax': 9.})
     sim.set_landscape_parameters('L', {'f_max': 700})
 
-    sim.simulate(num_years=50)
-    sim.add_population(population=ini_carns)
-    sim.simulate(num_years=100)
+    sim.simulate(num_years=10)
+    # sim.add_population(population=ini_carns)
+    # sim.simulate(num_years=100)
+    # sim.vis.set_up(final_year=100, ymax_animals=3000)
