@@ -3,6 +3,7 @@ from biosim.animals import Herbivore, Carnivore
 from biosim.island import Island
 import matplotlib.pyplot as plt
 import numpy as np
+import subprocess
 import random
 import os
 import subprocess
@@ -30,6 +31,9 @@ class Visualization:
             self._img_base = None
 
         self._img_fmt = img_fmt if img_fmt is not None else _DEFAULT_IMG_FORMAT
+
+        self._img_ctr = 0
+        self._img_step = 1
 
         # The following will be initialized by _setup_graphics
         self._window = None
@@ -116,7 +120,7 @@ class Visualization:
             herbivore_plot = self._animal_count_figure.plot(np.arange(0, final_year + 1),
                                                             np.full(final_year + 1, np.nan),
                                                             label="Herbivore",
-                                                            color="purple")
+                                                            color="green")
             self._herbivore_line = herbivore_plot[0]
         else:
             x_data, y_data = self._herbivore_line.get_data()
@@ -130,7 +134,7 @@ class Visualization:
             carnivore_plot = self._animal_count_figure.plot(np.arange(0, final_year + 1),
                                                             np.full(final_year + 1, np.nan),
                                                             label="Carnivore",
-                                                            color="green")
+                                                            color="red")
             self._carnivore_line = carnivore_plot[0]
         else:
             x_data, y_data = self._carnivore_line.get_data()
@@ -317,7 +321,7 @@ class Visualization:
                                                      bins=25,
                                                      range=(0, 60))
 
-    def make_movie(self, movie_fmt=None):  #
+    def make_movie(self, movie_fmt=None):
         """
         Creates MPEG4 movie from visualization images saved.
 

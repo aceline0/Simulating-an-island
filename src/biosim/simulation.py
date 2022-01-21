@@ -161,6 +161,7 @@ class BioSim:
                                           self.age_histogram_data[1],
                                           self.weight_historgram_data[0],
                                           self.weight_historgram_data[1])
+                self.vis._save_graphics(self._year)
 
     def add_population(self, population):
         """
